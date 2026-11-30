@@ -1,0 +1,71 @@
+# Local / staging deployment: Qdrant + Redis (with RediSearch for fast
+# cache lookups) + the app. Copy example.env to .env and fill in provider
+# keys before running `docker compose up`.
+#
+# The app image currently runs the startup health checks (python -m
+# project6_1) and exits — swap `command:` for your API server once the
+# interface layer exposes one.
+
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    restart: unless-stopped
+
+  redis:
+    # redis-stack-server ships the RediSearch module, so the semantic
+    # cache can use KNN vector search instead of the bounded-scan
+    # fallback (plain `redis` works too — just slower lookups).
+    image: redis/redis-stack-server:latest
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  app:
+    build: .
+    env_file:
+      # required: false so `docker compose run tests` works without a .env
+      - path: .env
+        required: false
+    environment:
+      APP_ENV: "dev"
+      # Point the app at the compose services, not localhost.
+      QDRANT_URL: "http://qdrant:6333"
+      REDIS_URL: "redis://redis:6379/0"
+    depends_on:
+      redis:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+    volumes:
+      - ./uploads:/app/uploads
+
+  # One-off test runner: `docker compose run --rm tests`
+  tests:
+    build: .
+    profiles: ["tests"]
+    environment:
+      APP_ENV: "dev"
+      QDRANT_URL: "http://qdrant:6333"
+      REDIS_URL: "redis://redis:6379/0"
+    depends_on:
+      redis:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+    command: ["python", "-m", "pytest", "tests", "-q"]
+
+volumes:
+  qdrant_data:
+  redis_data:
