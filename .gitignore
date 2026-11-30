@@ -221,4 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
-.run.sh
+.run.sh.env
+.DS_Store
+.env
+.DS_Store
+.env
+.DS_Store

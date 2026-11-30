@@ -1,39 +1,73 @@
+"""Console reporting for per-file and final results."""
+
 from __future__ import annotations
-import json
+
 from pathlib import Path
-from .types import EvalResult
-from .metrics import aggregate_results
 
-class Reporter:
-    def __init__(self, results: list[EvalResult]):
-        self.results = results
-        self.stats = aggregate_results(results)
+from .results import FileRecord, FinalRecord, MetricRecord
 
-    def print_table(self) -> None:
-        print("=" * 80)
-        print(f"{'Metric':<30} {'Avg Score':>10} {'Pass Rate':>10} {'Passed/Total':>15}")
-        print("-" * 80)
-        
-        for _, stat in self.stats.items():
-            avg = f"{stat.average_score:.3f}" if stat.average_score is not None else "N/A"
-            rate = f"{stat.pass_rate * 100:.1f}%" if stat.pass_rate is not None else "N/A"
-            count = f"{stat.passed}/{stat.total}"
-            
-            print(f"{stat.display_name:<30} {avg:>10} {rate:>10} {count:>15}")
-        
-        print("=" * 80)
+_LINE = "=" * 88
+_ROW = "{:<28} {:>9} {:>8} {:>9} {:>14} {:>9}"
 
-    def save_experiment(self, path: Path, name: str) -> None:
-        data = {
-            "experiment_name": name,
-            "metrics": {
-                k: {
-                    "average_score": v.average_score,
-                    "pass_rate": v.pass_rate,
-                    "total": v.total
-                } for k, v in self.stats.items()
-            },
-            "overall_cases": len(self.results)
-        }
-        path.write_text(json.dumps(data, indent=2))
-        print(f"Experiment saved to {path}")
+
+def print_file_summary(record: FileRecord) -> None:
+    """Print the summary table for one dataset file."""
+    print(_LINE)
+    status = f" [{record.status}]" if record.status != "ok" else ""
+    print(f"Dataset: {record.dataset_name}{status}")
+    print(f"Source:  {record.source_file}")
+    print(
+        f"Mode: {record.scoring_mode} | Cases: {record.total_cases} "
+        f"| Judge: {record.judge_model or 'none'} "
+        f"| Duration: {record.duration_seconds:.2f}s"
+    )
+    if record.load_error:
+        print(f"Load error: {record.load_error}")
+        print(_LINE)
+        return
+    _print_table(record.summary)
+    print(_LINE)
+
+
+def print_final_summary(record: FinalRecord) -> None:
+    """Print the combined summary across every dataset of the run."""
+    print(_LINE)
+    print(f"FINAL RESULTS - run {record.run_id}")
+    print(
+        f"Mode: {record.mode} | Cases: {record.total_cases} "
+        f"| Judge: {record.judge_model or 'none'} "
+        f"| Duration: {record.duration_seconds:.2f}s"
+    )
+    print(f"Datasets: {len(record.datasets)}")
+    for dataset in record.datasets:
+        print(
+            f"  - {dataset.dataset_name} ({dataset.status}, {dataset.total_cases} cases)"
+            f" -> {dataset.results_file}"
+        )
+    _print_table(record.overall)
+    print(_LINE)
+
+
+def _print_table(summary: dict[str, MetricRecord]) -> None:
+    """Print the metric table (header + rows) for a summary."""
+    print(_ROW.format("Metric", "Thr", "Avg", "Pass %", "Passed/Total", "Unscored"))
+    print("-" * 88)
+    for metric in summary.values():
+        avg = f"{metric.average_score:.3f}" if metric.average_score is not None else "N/A"
+        rate = f"{metric.pass_rate * 100:.1f}%" if metric.pass_rate is not None else "N/A"
+        count = f"{metric.passed}/{metric.total}"
+        print(
+            _ROW.format(
+                metric.display_name,
+                f"{metric.threshold:g}",
+                avg,
+                rate,
+                count,
+                metric.unscored,
+            )
+        )
+
+
+def print_history_note(path: Path, run_index: int) -> None:
+    """Point at the cumulative history file after a run."""
+    print(f"History: run #{run_index} appended to {path} (all runs kept, in order)")

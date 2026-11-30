@@ -1,4 +1,0 @@
-# Eval layer dependencies (install inside the repo environment: `uv pip install -r requirements.txt`)
-# The pipeline itself (qdrant-client, gemini/openai/cohere SDKs, structlog, …)
-# comes from the repo's own pyproject.toml — these are only the eval extras.
-deepeval>=1.0
