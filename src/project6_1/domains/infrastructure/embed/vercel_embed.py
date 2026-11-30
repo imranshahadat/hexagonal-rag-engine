@@ -39,7 +39,6 @@ class VercelEmbeddingModel(BaseLangChainEmbed):
             check_embedding_ctx_length=False,
             # The gateway docs recommend identifying your app.
             default_headers={"X-Title": "project6-1"},
-            
         )
 
     def _get_configured_model_name(self) -> str:

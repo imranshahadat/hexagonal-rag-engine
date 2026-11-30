@@ -63,9 +63,7 @@ class Evaluator:
 
         # 1. Retriever evaluation (always runs)
         if case.expected_evidence_keywords:
-            keyword_match = self._check_keywords(
-                response.context, case.expected_evidence_keywords
-            )
+            keyword_match = self._check_keywords(response.context, case.expected_evidence_keywords)
             scores["retrieval_keyword"] = 1.0 if keyword_match else 0.0
             pass_fail["retrieval_keyword"] = keyword_match
 
@@ -117,9 +115,7 @@ class Evaluator:
                 factory()
         except Exception as exc:
             self._judge_active = False
-            logger.warning(
-                "LLM-judge metrics disabled for this run (judge unavailable): %s", exc
-            )
+            logger.warning("LLM-judge metrics disabled for this run (judge unavailable): %s", exc)
 
     async def _run_judge_metrics(self, case: TestCase, response: AgentResponse) -> MetricRunResult:
         return await calculate_deepeval_metrics(

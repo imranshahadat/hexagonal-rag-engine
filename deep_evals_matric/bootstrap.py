@@ -5,14 +5,14 @@ constructs the same components production uses:
 
 1. ``get_settings()`` — loads ``.env`` (QDRANT_URL, QDRANT_COLLECTION_NAME,
    EMBED_PROVIDER, LLM_PROVIDER, API keys, ...);
-2. ``build_embed(settings)`` — the configured embedding provider;
+2. ``build_embed(settings)`` — the configured embedding provider (wrapped in
+   ``CachedEmbed`` when enabled);
 3. ``build_vector_store(settings)`` — the configured Qdrant vector store
    holding the real ingested documents;
 4. ``build_llm(settings)`` — the configured chat LLM that writes answers.
 
-The application objects enter through the structural protocols in
-``agents.py``, so this module never imports the application at
-type-check time and the evaluation package stays strictly typed. A
+The agent under test is the real ``PipelineRagAgent`` from the application
+source (``project6_1.evaluation.agent``), re-exported by ``agents.py``. A
 ``LLM_PROVIDER=fake`` configuration is rejected explicitly: the harness
 must never evaluate scripted answers.
 """
@@ -27,13 +27,7 @@ from pathlib import Path
 from types import ModuleType
 from typing import Any, cast
 
-from .agents import (
-    PipelineRagAgent,
-    RagAgentProtocol,
-    SupportsChat,
-    SupportsEmbedding,
-    SupportsVectorSearch,
-)
+from .agents import PipelineRagAgent, RagAgentProtocol
 from .config import EvalConfigError
 
 logger = logging.getLogger(__name__)
@@ -72,13 +66,7 @@ def build_default_agent(top_k: int = 4, mode: str = "dataset") -> RagAgentProtoc
     )
     llm = _build_component("chat LLM", _LLM_FACTORY_MODULE, "build_llm", settings)
 
-    agent = PipelineRagAgent(
-        embedder=cast(SupportsEmbedding, embedder),
-        store=cast(SupportsVectorSearch, store),
-        llm=cast(SupportsChat, llm),
-        top_k=top_k,
-        mode=mode,
-    )
+    agent = PipelineRagAgent(embedder=embedder, store=store, llm=llm, top_k=top_k, mode=mode)
     logger.info(
         "Real pipeline wired: llm=%s embed=%s store=%s collection=%s top_k=%d",
         _setting_text(settings, "llm_provider") or "unknown",

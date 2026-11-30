@@ -77,7 +77,9 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Rebuild <results-dir>/history.json from existing run directories "
         "(no evaluation, no API calls), then exit",
     )
-    parser.add_argument("--concurrency", type=int, default=4, help="Max cases evaluated in parallel")
+    parser.add_argument(
+        "--concurrency", type=int, default=4, help="Max cases evaluated in parallel"
+    )
     parser.add_argument("--retries", type=int, default=2, help="Attempts per metric measurement")
     parser.add_argument(
         "--no-case-details",
@@ -131,9 +133,7 @@ async def _run(args: argparse.Namespace) -> int:
             return 1
 
     try:
-        judge_config = JudgeConfig.from_env(
-            provider=args.judge, model_override=args.judge_model
-        )
+        judge_config = JudgeConfig.from_env(provider=args.judge, model_override=args.judge_model)
     except EvalConfigError as exc:
         logger.error("Judge configuration error: %s", exc)
         return 2

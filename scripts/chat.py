@@ -57,8 +57,8 @@ from project6_1.domains.interfaces.vector_store.base import (  # noqa: E402
 )
 
 BANNER = r"""
-│  RAG Terminal Chat — ask anything about your documents      
-│  /help for commands · /quit to exit                         
+│  RAG Terminal Chat — ask anything about your documents
+│  /help for commands · /quit to exit
 """
 
 # How many past turns the LLM sees (keep small: chunks already eat context).

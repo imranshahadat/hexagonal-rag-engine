@@ -141,15 +141,18 @@ class RedisSemanticCache(BaseSemanticCache):
     # ---- storage helpers -----------------------------------------------------
 
     async def _scan_keys(self, scope: str, *, limit: int | None = None) -> list[bytes]:
-        """Collect cache keys in one scope as plain bytes.
+        """Collect cache *entry* keys in one scope as plain bytes.
 
         ``limit`` bounds the scan (default: ``cache_max_scan_keys``) so a
         lookup can never walk an unbounded keyspace; pass ``limit=None``
         for admin operations (clear, cap enforcement) that must see all.
+
+        Internal bookkeeping keys (the ``cap-lock``) share the scope
+        prefix but are not entries; they are excluded here so every
+        consumer counts entries only.
         """
         max_keys = self._settings.cache_max_scan_keys if limit is None else limit
-        # redis-py ships partial type stubs: cast the iterator once so the
-        # rest of the file works with concrete `bytes` keys.
+        lock_key = f"{self._key(scope)}:cap-lock".encode()
         iterator = cast(
             "Any",
             self._client.scan_iter(  # pyright: ignore[reportUnknownMemberType]
@@ -159,6 +162,8 @@ class RedisSemanticCache(BaseSemanticCache):
         keys: list[bytes] = []
         truncated = False
         async for key in iterator:
+            if key == lock_key:
+                continue
             if len(keys) >= max_keys:
                 truncated = True
                 break
@@ -171,6 +176,23 @@ class RedisSemanticCache(BaseSemanticCache):
                 limit=max_keys,
             )
         return keys
+
+    async def _release_lock(self, lock_key: str, token: str) -> None:
+        """Release the cap lock only if this worker still owns it.
+
+        Primary path is the compare-and-delete Lua script; some Redis
+        deployments and test fakes don't support EVAL, so fall back to a
+        token-guarded GET+DEL (non-atomic but still ownership-checked).
+        """
+        with suppress(Exception):
+            released = await cast("Any", self._client.eval(_RELEASE_LOCK_LUA, 1, lock_key, token))
+            if int(released) == 1:
+                return
+        # EVAL unavailable (or returned 0 = not ours anymore): fallback.
+        with suppress(Exception):
+            current = await cast("Any", self._client).get(lock_key)
+            if current in (token, token.encode()):
+                await self._client.delete(lock_key)
 
     async def _load_entries(self, keys: list[bytes]) -> list[dict[str, Any] | None]:
         """Read one entry per key. Handles HASH (current) and STRING (legacy)."""
@@ -416,10 +438,9 @@ class RedisSemanticCache(BaseSemanticCache):
         finally:
             # Release only if we still own the lock (a TTL-expired lock may
             # have been taken over by another worker). Best-effort: a failed
-            # release costs nothing but the lock's own TTL. The stubs type
-            # eval() as sync; the async client awaits it fine.
+            # release costs nothing but the lock's own TTL.
             with suppress(Exception):
-                await cast("Any", self._client.eval(_RELEASE_LOCK_LUA, 1, lock_key, token))
+                await self._release_lock(lock_key, token)
 
     async def _enforce_scope_cap(self, scope: str) -> None:
         """Evict closest-to-expiry entries when a scope exceeds its cap."""

@@ -97,9 +97,7 @@ async def run_evaluation(
 
         saved = save_file_record(run_dir, record)
         saved_paths[record.source_file] = saved
-        logger.info(
-            "Saved %s (%d cases)", saved, len(results) if record.load_error is None else 0
-        )
+        logger.info("Saved %s (%d cases)", saved, len(results) if record.load_error is None else 0)
 
     finished = _utc_now()
     final = _build_final_record(
@@ -117,9 +115,7 @@ async def run_evaluation(
     logger.info("Final results saved to %s", final_path)
 
     history_entry = _record_history(opts, final, file_records, saved_paths)
-    history_path = (
-        opts.results_dir / HISTORY_FILENAME if history_entry is not None else None
-    )
+    history_path = opts.results_dir / HISTORY_FILENAME if history_entry is not None else None
 
     return PipelineResult(
         final=final,

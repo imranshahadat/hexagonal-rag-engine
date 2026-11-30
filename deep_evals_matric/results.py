@@ -357,9 +357,7 @@ def append_run_history(
     path = results_dir / HISTORY_FILENAME
     with _history_lock(results_dir):
         runs = _read_history_runs(path)
-        entry = build_history_entry(
-            final, file_records, saved_paths, run_index=len(runs) + 1
-        )
+        entry = build_history_entry(final, file_records, saved_paths, run_index=len(runs) + 1)
         payload: dict[str, object] = {
             "schema_version": HISTORY_SCHEMA_VERSION,
             "total_runs": len(runs) + 1,
@@ -386,9 +384,7 @@ def sync_run_history(results_dir: Path) -> HistorySyncResult:
     path = results_dir / HISTORY_FILENAME
     with _history_lock(results_dir):
         existing = _read_history_runs(path)
-        existing_ids = {
-            run_id for raw in existing if (run_id := _run_id_of(raw)) is not None
-        }
+        existing_ids = {run_id for raw in existing if (run_id := _run_id_of(raw)) is not None}
         entries: list[HistoryRunEntry] = []
         skipped: list[str] = []
         for run_dir in _iter_run_dirs(results_dir):
@@ -453,9 +449,7 @@ def _history_lock(results_dir: Path) -> Generator[None, None, None]:
             os.close(fd)
             acquired = True
     if not acquired:
-        logger.warning(
-            "History lock busy for %.0fs; appending without it.", HISTORY_LOCK_TIMEOUT
-        )
+        logger.warning("History lock busy for %.0fs; appending without it.", HISTORY_LOCK_TIMEOUT)
     try:
         yield
     finally:
@@ -735,9 +729,7 @@ def _backup_history(path: Path, reason: str) -> None:
     except OSError as exc:
         logger.error("History file unreadable (%s) and not backed up: %s", reason, exc)
     else:
-        logger.error(
-            "History file unreadable (%s); backed up to %s and restarted", reason, backup
-        )
+        logger.error("History file unreadable (%s); backed up to %s and restarted", reason, backup)
 
 
 def _agent_label(agent: object) -> str:

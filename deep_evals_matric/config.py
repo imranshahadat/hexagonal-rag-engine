@@ -44,7 +44,8 @@ class EvalConfigError(Exception):
 
 class JudgeProvider(StrEnum):
     """Supported judge providers (all OpenAI-compatible, all real LLMs)."""
-    CENT="cent"
+
+    CENT = "cent"
     OPENROUTER = "openrouter"
     VERCEL = "vercel"
 

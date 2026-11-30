@@ -14,8 +14,10 @@ store.
 
 ## The agent under test: your real pipeline
 
-`PipelineRagAgent` (in `agents.py`) reproduces the production flow for every
-question, using the exact components your app configures in `.env`:
+`PipelineRagAgent` — defined in the application source
+(`src/project6_1/evaluation/agent.py`, re-exported by `agents.py`) —
+reproduces the production flow for every question, using the exact
+components your app configures in `.env`:
 
 1. **Embed** the question with `build_embed(settings)` (your
    `EMBED_PROVIDER`).

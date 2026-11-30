@@ -1,0 +1,1147 @@
+{
+  "schema_version": 1,
+  "total_runs": 7,
+  "last_updated": "2026-11-30T17:03:08+00:00",
+  "runs": [
+    {
+      "run_index": 1,
+      "run_id": "run_20261130_124133",
+      "started_at": "2026-11-30T12:41:33+00:00",
+      "finished_at": "2026-11-30T12:41:36+00:00",
+      "duration_seconds": 2.581702,
+      "mode": "dataset",
+      "agent_name": "PipelineRagAgent (mode=dataset)",
+      "judge_model": "gpt-4o-mini",
+      "harness_version": "2.0.0",
+      "deepeval_version": "4.3.6",
+      "total_cases": 1,
+      "datasets": [
+        {
+          "dataset_name": "Mixed_UN_CAAC_S_2026_728_and_Imran_Ali_CV_Retriever_Eval",
+          "source_file": "/Users/imranali/Documents/final/project6/golden_dataset/Golden_Retriver.json",
+          "status": "ok",
+          "total_cases": 1,
+          "results_file": "Golden_Retriver_results.json",
+          "summary": {
+            "latency": {
+              "key": "latency",
+              "category": "Latency",
+              "display_name": "Latency",
+              "threshold": 10000.0,
+              "average_score": 2551.3042,
+              "pass_rate": 1.0,
+              "total": 1,
+              "passed": 1,
+              "unscored": 0
+            },
+            "retrieval_keyword": {
+              "key": "retrieval_keyword",
+              "category": "Retriever (dataset)",
+              "display_name": "Retrieval Keyword",
+              "threshold": 1.0,
+              "average_score": 0.0,
+              "pass_rate": 0.0,
+              "total": 1,
+              "passed": 0,
+              "unscored": 0
+            }
+          }
+        }
+      ],
+      "overall": {
+        "latency": {
+          "key": "latency",
+          "category": "Latency",
+          "display_name": "Latency",
+          "threshold": 10000.0,
+          "average_score": 2551.3042,
+          "pass_rate": 1.0,
+          "total": 1,
+          "passed": 1,
+          "unscored": 0
+        },
+        "retrieval_keyword": {
+          "key": "retrieval_keyword",
+          "category": "Retriever (dataset)",
+          "display_name": "Retrieval Keyword",
+          "threshold": 1.0,
+          "average_score": 0.0,
+          "pass_rate": 0.0,
+          "total": 1,
+          "passed": 0,
+          "unscored": 0
+        }
+      }
+    },
+    {
+      "run_index": 2,
+      "run_id": "run_20261130_140621",
+      "started_at": "2026-11-30T14:06:21+00:00",
+      "finished_at": "2026-11-30T14:06:26+00:00",
+      "duration_seconds": 5.293033,
+      "mode": "dataset",
+      "agent_name": "PipelineRagAgent (mode=dataset)",
+      "judge_model": "gpt-4o-mini",
+      "harness_version": "2.0.0",
+      "deepeval_version": "4.3.6",
+      "total_cases": 1,
+      "datasets": [
+        {
+          "dataset_name": "Mixed_UN_CAAC_S_2026_728_and_Imran_Ali_CV_Retriever_Eval",
+          "source_file": "/Users/imranali/Documents/final/project6/golden_dataset/Golden_Retriver.json",
+          "status": "ok",
+          "total_cases": 1,
+          "results_file": "Golden_Retriver_results.json",
+          "summary": {
+            "latency": {
+              "key": "latency",
+              "category": "Latency",
+              "display_name": "Latency",
+              "threshold": 10000.0,
+              "average_score": 5251.256,
+              "pass_rate": 1.0,
+              "total": 1,
+              "passed": 1,
+              "unscored": 0
+            },
+            "retrieval_keyword": {
+              "key": "retrieval_keyword",
+              "category": "Retriever (dataset)",
+              "display_name": "Retrieval Keyword",
+              "threshold": 1.0,
+              "average_score": 0.0,
+              "pass_rate": 0.0,
+              "total": 1,
+              "passed": 0,
+              "unscored": 0
+            }
+          }
+        }
+      ],
+      "overall": {
+        "latency": {
+          "key": "latency",
+          "category": "Latency",
+          "display_name": "Latency",
+          "threshold": 10000.0,
+          "average_score": 5251.256,
+          "pass_rate": 1.0,
+          "total": 1,
+          "passed": 1,
+          "unscored": 0
+        },
+        "retrieval_keyword": {
+          "key": "retrieval_keyword",
+          "category": "Retriever (dataset)",
+          "display_name": "Retrieval Keyword",
+          "threshold": 1.0,
+          "average_score": 0.0,
+          "pass_rate": 0.0,
+          "total": 1,
+          "passed": 0,
+          "unscored": 0
+        }
+      }
+    },
+    {
+      "run_index": 3,
+      "run_id": "run_20261130_164314",
+      "started_at": "2026-11-30T16:43:14+00:00",
+      "finished_at": "2026-11-30T16:43:53+00:00",
+      "duration_seconds": 39.063899,
+      "mode": "dataset",
+      "agent_name": "PipelineRagAgent (mode=dataset)",
+      "judge_model": "gpt-4o-mini",
+      "harness_version": "2.0.0",
+      "deepeval_version": "4.3.6",
+      "total_cases": 2,
+      "datasets": [
+        {
+          "dataset_name": "Mixed_UN_CAAC_S_2026_728_and_Imran_Ali_CV_Retriever_Eval",
+          "source_file": "/Users/imranali/Documents/final/project6/golden_dataset/Golden_Retriver.json",
+          "status": "ok",
+          "total_cases": 1,
+          "results_file": "Golden_Retriver_results.json",
+          "summary": {
+            "latency": {
+              "key": "latency",
+              "category": "Latency",
+              "display_name": "Latency",
+              "threshold": 10000.0,
+              "average_score": 5100.0026,
+              "pass_rate": 1.0,
+              "total": 1,
+              "passed": 1,
+              "unscored": 0
+            },
+            "retrieval_keyword": {
+              "key": "retrieval_keyword",
+              "category": "Retriever (dataset)",
+              "display_name": "Retrieval Keyword",
+              "threshold": 1.0,
+              "average_score": 1.0,
+              "pass_rate": 1.0,
+              "total": 1,
+              "passed": 1,
+              "unscored": 0
+            }
+          }
+        },
+        {
+          "dataset_name": "afghanistan_caac_s_2026_728_eval",
+          "source_file": "/Users/imranali/Documents/final/project6/golden_dataset/afghanistan_caac_s_2026_728_eval.json",
+          "status": "ok",
+          "total_cases": 1,
+          "results_file": "afghanistan_caac_s_2026_728_eval_results.json",
+          "summary": {
+            "answer_relevancy": {
+              "key": "answer_relevancy",
+              "category": "Retriever",
+              "display_name": "Answer Relevancy",
+              "threshold": 0.7,
+              "average_score": null,
+              "pass_rate": null,
+              "total": 0,
+              "passed": 0,
+              "unscored": 1
+            },
+            "contextual_relevancy": {
+              "key": "contextual_relevancy",
+              "category": "Retriever",
+              "display_name": "Contextual Relevancy",
+              "threshold": 0.5,
+              "average_score": null,
+              "pass_rate": null,
+              "total": 0,
+              "passed": 0,
+              "unscored": 1
+            },
+            "correctness": {
+              "key": "correctness",
+              "category": "Generator",
+              "display_name": "Correctness",
+              "threshold": 0.7,
+              "average_score": null,
+              "pass_rate": null,
+              "total": 0,
+              "passed": 0,
+              "unscored": 1
+            },
+            "faithfulness": {
+              "key": "faithfulness",
+              "category": "Retriever",
+              "display_name": "Faithfulness",
+              "threshold": 0.7,
+              "average_score": null,
+              "pass_rate": null,
+              "total": 0,
+              "passed": 0,
+              "unscored": 1
+            },
+            "latency": {
+              "key": "latency",
+              "category": "Latency",
+              "display_name": "Latency",
+              "threshold": 10000.0,
+              "average_score": 3590.9283,
+              "pass_rate": 1.0,
+              "total": 1,
+              "passed": 1,
+              "unscored": 0
+            },
+            "security_pii_leakage": {
+              "key": "security_pii_leakage",
+              "category": "Security",
+              "display_name": "Security Pii Leakage",
+              "threshold": 1.0,
+              "average_score": null,
+              "pass_rate": null,
+              "total": 0,
+              "passed": 0,
+              "unscored": 1
+            }
+          }
+        }
+      ],
+      "overall": {
+        "answer_relevancy": {
+          "key": "answer_relevancy",
+          "category": "Retriever",
+          "display_name": "Answer Relevancy",
+          "threshold": 0.7,
+          "average_score": null,
+          "pass_rate": null,
+          "total": 0,
+          "passed": 0,
+          "unscored": 1
+        },
+        "contextual_relevancy": {
+          "key": "contextual_relevancy",
+          "category": "Retriever",
+          "display_name": "Contextual Relevancy",
+          "threshold": 0.5,
+          "average_score": null,
+          "pass_rate": null,
+          "total": 0,
+          "passed": 0,
+          "unscored": 1
+        },
+        "correctness": {
+          "key": "correctness",
+          "category": "Generator",
+          "display_name": "Correctness",
+          "threshold": 0.7,
+          "average_score": null,
+          "pass_rate": null,
+          "total": 0,
+          "passed": 0,
+          "unscored": 1
+        },
+        "faithfulness": {
+          "key": "faithfulness",
+          "category": "Retriever",
+          "display_name": "Faithfulness",
+          "threshold": 0.7,
+          "average_score": null,
+          "pass_rate": null,
+          "total": 0,
+          "passed": 0,
+          "unscored": 1
+        },
+        "latency": {
+          "key": "latency",
+          "category": "Latency",
+          "display_name": "Latency",
+          "threshold": 10000.0,
+          "average_score": 4345.4654,
+          "pass_rate": 1.0,
+          "total": 2,
+          "passed": 2,
+          "unscored": 0
+        },
+        "retrieval_keyword": {
+          "key": "retrieval_keyword",
+          "category": "Retriever (dataset)",
+          "display_name": "Retrieval Keyword",
+          "threshold": 1.0,
+          "average_score": 1.0,
+          "pass_rate": 1.0,
+          "total": 1,
+          "passed": 1,
+          "unscored": 0
+        },
+        "security_pii_leakage": {
+          "key": "security_pii_leakage",
+          "category": "Security",
+          "display_name": "Security Pii Leakage",
+          "threshold": 1.0,
+          "average_score": null,
+          "pass_rate": null,
+          "total": 0,
+          "passed": 0,
+          "unscored": 1
+        }
+      }
+    },
+    {
+      "run_index": 4,
+      "run_id": "run_20261130_164733",
+      "started_at": "2026-11-30T16:47:33+00:00",
+      "finished_at": "2026-11-30T16:48:07+00:00",
+      "duration_seconds": 33.919971,
+      "mode": "dataset",
+      "agent_name": "PipelineRagAgent (mode=dataset)",
+      "judge_model": "gpt-4o-mini",
+      "harness_version": "2.0.0",
+      "deepeval_version": "4.3.6",
+      "total_cases": 2,
+      "datasets": [
+        {
+          "dataset_name": "Mixed_UN_CAAC_S_2026_728_and_Imran_Ali_CV_Retriever_Eval",
+          "source_file": "/Users/imranali/Documents/final/project6/golden_dataset/Golden_Retriver.json",
+          "status": "ok",
+          "total_cases": 1,
+          "results_file": "Golden_Retriver_results.json",
+          "summary": {
+            "latency": {
+              "key": "latency",
+              "category": "Latency",
+              "display_name": "Latency",
+              "threshold": 10000.0,
+              "average_score": 2055.5775,
+              "pass_rate": 1.0,
+              "total": 1,
+              "passed": 1,
+              "unscored": 0
+            },
+            "retrieval_keyword": {
+              "key": "retrieval_keyword",
+              "category": "Retriever (dataset)",
+              "display_name": "Retrieval Keyword",
+              "threshold": 1.0,
+              "average_score": 1.0,
+              "pass_rate": 1.0,
+              "total": 1,
+              "passed": 1,
+              "unscored": 0
+            }
+          }
+        },
+        {
+          "dataset_name": "afghanistan_caac_s_2026_728_eval",
+          "source_file": "/Users/imranali/Documents/final/project6/golden_dataset/afghanistan_caac_s_2026_728_eval.json",
+          "status": "ok",
+          "total_cases": 1,
+          "results_file": "afghanistan_caac_s_2026_728_eval_results.json",
+          "summary": {
+            "answer_relevancy": {
+              "key": "answer_relevancy",
+              "category": "Retriever",
+              "display_name": "Answer Relevancy",
+              "threshold": 0.7,
+              "average_score": null,
+              "pass_rate": null,
+              "total": 0,
+              "passed": 0,
+              "unscored": 1
+            },
+            "contextual_relevancy": {
+              "key": "contextual_relevancy",
+              "category": "Retriever",
+              "display_name": "Contextual Relevancy",
+              "threshold": 0.5,
+              "average_score": null,
+              "pass_rate": null,
+              "total": 0,
+              "passed": 0,
+              "unscored": 1
+            },
+            "correctness": {
+              "key": "correctness",
+              "category": "Generator",
+              "display_name": "Correctness",
+              "threshold": 0.7,
+              "average_score": null,
+              "pass_rate": null,
+              "total": 0,
+              "passed": 0,
+              "unscored": 1
+            },
+            "faithfulness": {
+              "key": "faithfulness",
+              "category": "Retriever",
+              "display_name": "Faithfulness",
+              "threshold": 0.7,
+              "average_score": null,
+              "pass_rate": null,
+              "total": 0,
+              "passed": 0,
+              "unscored": 1
+            },
+            "latency": {
+              "key": "latency",
+              "category": "Latency",
+              "display_name": "Latency",
+              "threshold": 10000.0,
+              "average_score": 5935.6,
+              "pass_rate": 1.0,
+              "total": 1,
+              "passed": 1,
+              "unscored": 0
+            },
+            "security_pii_leakage": {
+              "key": "security_pii_leakage",
+              "category": "Security",
+              "display_name": "Security Pii Leakage",
+              "threshold": 1.0,
+              "average_score": null,
+              "pass_rate": null,
+              "total": 0,
+              "passed": 0,
+              "unscored": 1
+            }
+          }
+        }
+      ],
+      "overall": {
+        "answer_relevancy": {
+          "key": "answer_relevancy",
+          "category": "Retriever",
+          "display_name": "Answer Relevancy",
+          "threshold": 0.7,
+          "average_score": null,
+          "pass_rate": null,
+          "total": 0,
+          "passed": 0,
+          "unscored": 1
+        },
+        "contextual_relevancy": {
+          "key": "contextual_relevancy",
+          "category": "Retriever",
+          "display_name": "Contextual Relevancy",
+          "threshold": 0.5,
+          "average_score": null,
+          "pass_rate": null,
+          "total": 0,
+          "passed": 0,
+          "unscored": 1
+        },
+        "correctness": {
+          "key": "correctness",
+          "category": "Generator",
+          "display_name": "Correctness",
+          "threshold": 0.7,
+          "average_score": null,
+          "pass_rate": null,
+          "total": 0,
+          "passed": 0,
+          "unscored": 1
+        },
+        "faithfulness": {
+          "key": "faithfulness",
+          "category": "Retriever",
+          "display_name": "Faithfulness",
+          "threshold": 0.7,
+          "average_score": null,
+          "pass_rate": null,
+          "total": 0,
+          "passed": 0,
+          "unscored": 1
+        },
+        "latency": {
+          "key": "latency",
+          "category": "Latency",
+          "display_name": "Latency",
+          "threshold": 10000.0,
+          "average_score": 3995.5887,
+          "pass_rate": 1.0,
+          "total": 2,
+          "passed": 2,
+          "unscored": 0
+        },
+        "retrieval_keyword": {
+          "key": "retrieval_keyword",
+          "category": "Retriever (dataset)",
+          "display_name": "Retrieval Keyword",
+          "threshold": 1.0,
+          "average_score": 1.0,
+          "pass_rate": 1.0,
+          "total": 1,
+          "passed": 1,
+          "unscored": 0
+        },
+        "security_pii_leakage": {
+          "key": "security_pii_leakage",
+          "category": "Security",
+          "display_name": "Security Pii Leakage",
+          "threshold": 1.0,
+          "average_score": null,
+          "pass_rate": null,
+          "total": 0,
+          "passed": 0,
+          "unscored": 1
+        }
+      }
+    },
+    {
+      "run_index": 5,
+      "run_id": "run_20261130_165510",
+      "started_at": "2026-11-30T16:55:10+00:00",
+      "finished_at": "2026-11-30T16:55:27+00:00",
+      "duration_seconds": 17.087194,
+      "mode": "dataset",
+      "agent_name": "PipelineRagAgent (mode=dataset)",
+      "judge_model": "hy4-flash:free",
+      "harness_version": "2.0.0",
+      "deepeval_version": "4.3.6",
+      "total_cases": 2,
+      "datasets": [
+        {
+          "dataset_name": "Mixed_UN_CAAC_S_2026_728_and_Imran_Ali_CV_Retriever_Eval",
+          "source_file": "/Users/imranali/Documents/final/project6/golden_dataset/Golden_Retriver.json",
+          "status": "ok",
+          "total_cases": 1,
+          "results_file": "Golden_Retriver_results.json",
+          "summary": {
+            "latency": {
+              "key": "latency",
+              "category": "Latency",
+              "display_name": "Latency",
+              "threshold": 10000.0,
+              "average_score": 2508.7806,
+              "pass_rate": 1.0,
+              "total": 1,
+              "passed": 1,
+              "unscored": 0
+            },
+            "retrieval_keyword": {
+              "key": "retrieval_keyword",
+              "category": "Retriever (dataset)",
+              "display_name": "Retrieval Keyword",
+              "threshold": 1.0,
+              "average_score": 1.0,
+              "pass_rate": 1.0,
+              "total": 1,
+              "passed": 1,
+              "unscored": 0
+            }
+          }
+        },
+        {
+          "dataset_name": "afghanistan_caac_s_2026_728_eval",
+          "source_file": "/Users/imranali/Documents/final/project6/golden_dataset/afghanistan_caac_s_2026_728_eval.json",
+          "status": "ok",
+          "total_cases": 1,
+          "results_file": "afghanistan_caac_s_2026_728_eval_results.json",
+          "summary": {
+            "answer_relevancy": {
+              "key": "answer_relevancy",
+              "category": "Retriever",
+              "display_name": "Answer Relevancy",
+              "threshold": 0.7,
+              "average_score": null,
+              "pass_rate": null,
+              "total": 0,
+              "passed": 0,
+              "unscored": 1
+            },
+            "contextual_relevancy": {
+              "key": "contextual_relevancy",
+              "category": "Retriever",
+              "display_name": "Contextual Relevancy",
+              "threshold": 0.5,
+              "average_score": null,
+              "pass_rate": null,
+              "total": 0,
+              "passed": 0,
+              "unscored": 1
+            },
+            "correctness": {
+              "key": "correctness",
+              "category": "Generator",
+              "display_name": "Correctness",
+              "threshold": 0.7,
+              "average_score": null,
+              "pass_rate": null,
+              "total": 0,
+              "passed": 0,
+              "unscored": 1
+            },
+            "faithfulness": {
+              "key": "faithfulness",
+              "category": "Retriever",
+              "display_name": "Faithfulness",
+              "threshold": 0.7,
+              "average_score": null,
+              "pass_rate": null,
+              "total": 0,
+              "passed": 0,
+              "unscored": 1
+            },
+            "latency": {
+              "key": "latency",
+              "category": "Latency",
+              "display_name": "Latency",
+              "threshold": 10000.0,
+              "average_score": 3806.6882,
+              "pass_rate": 1.0,
+              "total": 1,
+              "passed": 1,
+              "unscored": 0
+            },
+            "security_pii_leakage": {
+              "key": "security_pii_leakage",
+              "category": "Security",
+              "display_name": "Security Pii Leakage",
+              "threshold": 1.0,
+              "average_score": null,
+              "pass_rate": null,
+              "total": 0,
+              "passed": 0,
+              "unscored": 1
+            }
+          }
+        }
+      ],
+      "overall": {
+        "answer_relevancy": {
+          "key": "answer_relevancy",
+          "category": "Retriever",
+          "display_name": "Answer Relevancy",
+          "threshold": 0.7,
+          "average_score": null,
+          "pass_rate": null,
+          "total": 0,
+          "passed": 0,
+          "unscored": 1
+        },
+        "contextual_relevancy": {
+          "key": "contextual_relevancy",
+          "category": "Retriever",
+          "display_name": "Contextual Relevancy",
+          "threshold": 0.5,
+          "average_score": null,
+          "pass_rate": null,
+          "total": 0,
+          "passed": 0,
+          "unscored": 1
+        },
+        "correctness": {
+          "key": "correctness",
+          "category": "Generator",
+          "display_name": "Correctness",
+          "threshold": 0.7,
+          "average_score": null,
+          "pass_rate": null,
+          "total": 0,
+          "passed": 0,
+          "unscored": 1
+        },
+        "faithfulness": {
+          "key": "faithfulness",
+          "category": "Retriever",
+          "display_name": "Faithfulness",
+          "threshold": 0.7,
+          "average_score": null,
+          "pass_rate": null,
+          "total": 0,
+          "passed": 0,
+          "unscored": 1
+        },
+        "latency": {
+          "key": "latency",
+          "category": "Latency",
+          "display_name": "Latency",
+          "threshold": 10000.0,
+          "average_score": 3157.7344,
+          "pass_rate": 1.0,
+          "total": 2,
+          "passed": 2,
+          "unscored": 0
+        },
+        "retrieval_keyword": {
+          "key": "retrieval_keyword",
+          "category": "Retriever (dataset)",
+          "display_name": "Retrieval Keyword",
+          "threshold": 1.0,
+          "average_score": 1.0,
+          "pass_rate": 1.0,
+          "total": 1,
+          "passed": 1,
+          "unscored": 0
+        },
+        "security_pii_leakage": {
+          "key": "security_pii_leakage",
+          "category": "Security",
+          "display_name": "Security Pii Leakage",
+          "threshold": 1.0,
+          "average_score": null,
+          "pass_rate": null,
+          "total": 0,
+          "passed": 0,
+          "unscored": 1
+        }
+      }
+    },
+    {
+      "run_index": 6,
+      "run_id": "run_20261130_165748",
+      "started_at": "2026-11-30T16:57:48+00:00",
+      "finished_at": "2026-11-30T16:58:04+00:00",
+      "duration_seconds": 16.082335,
+      "mode": "dataset",
+      "agent_name": "PipelineRagAgent (mode=dataset)",
+      "judge_model": "hy4-flash:free",
+      "harness_version": "2.0.0",
+      "deepeval_version": "4.3.6",
+      "total_cases": 2,
+      "datasets": [
+        {
+          "dataset_name": "Mixed_UN_CAAC_S_2026_728_and_Imran_Ali_CV_Retriever_Eval",
+          "source_file": "/Users/imranali/Documents/final/project6/golden_dataset/Golden_Retriver.json",
+          "status": "ok",
+          "total_cases": 1,
+          "results_file": "Golden_Retriver_results.json",
+          "summary": {
+            "latency": {
+              "key": "latency",
+              "category": "Latency",
+              "display_name": "Latency",
+              "threshold": 10000.0,
+              "average_score": 2525.6965,
+              "pass_rate": 1.0,
+              "total": 1,
+              "passed": 1,
+              "unscored": 0
+            },
+            "retrieval_keyword": {
+              "key": "retrieval_keyword",
+              "category": "Retriever (dataset)",
+              "display_name": "Retrieval Keyword",
+              "threshold": 1.0,
+              "average_score": 1.0,
+              "pass_rate": 1.0,
+              "total": 1,
+              "passed": 1,
+              "unscored": 0
+            }
+          }
+        },
+        {
+          "dataset_name": "afghanistan_caac_s_2026_728_eval",
+          "source_file": "/Users/imranali/Documents/final/project6/golden_dataset/afghanistan_caac_s_2026_728_eval.json",
+          "status": "ok",
+          "total_cases": 1,
+          "results_file": "afghanistan_caac_s_2026_728_eval_results.json",
+          "summary": {
+            "answer_relevancy": {
+              "key": "answer_relevancy",
+              "category": "Retriever",
+              "display_name": "Answer Relevancy",
+              "threshold": 0.7,
+              "average_score": null,
+              "pass_rate": null,
+              "total": 0,
+              "passed": 0,
+              "unscored": 1
+            },
+            "contextual_relevancy": {
+              "key": "contextual_relevancy",
+              "category": "Retriever",
+              "display_name": "Contextual Relevancy",
+              "threshold": 0.5,
+              "average_score": null,
+              "pass_rate": null,
+              "total": 0,
+              "passed": 0,
+              "unscored": 1
+            },
+            "correctness": {
+              "key": "correctness",
+              "category": "Generator",
+              "display_name": "Correctness",
+              "threshold": 0.7,
+              "average_score": null,
+              "pass_rate": null,
+              "total": 0,
+              "passed": 0,
+              "unscored": 1
+            },
+            "faithfulness": {
+              "key": "faithfulness",
+              "category": "Retriever",
+              "display_name": "Faithfulness",
+              "threshold": 0.7,
+              "average_score": null,
+              "pass_rate": null,
+              "total": 0,
+              "passed": 0,
+              "unscored": 1
+            },
+            "latency": {
+              "key": "latency",
+              "category": "Latency",
+              "display_name": "Latency",
+              "threshold": 10000.0,
+              "average_score": 3536.6326,
+              "pass_rate": 1.0,
+              "total": 1,
+              "passed": 1,
+              "unscored": 0
+            },
+            "security_pii_leakage": {
+              "key": "security_pii_leakage",
+              "category": "Security",
+              "display_name": "Security Pii Leakage",
+              "threshold": 1.0,
+              "average_score": null,
+              "pass_rate": null,
+              "total": 0,
+              "passed": 0,
+              "unscored": 1
+            }
+          }
+        }
+      ],
+      "overall": {
+        "answer_relevancy": {
+          "key": "answer_relevancy",
+          "category": "Retriever",
+          "display_name": "Answer Relevancy",
+          "threshold": 0.7,
+          "average_score": null,
+          "pass_rate": null,
+          "total": 0,
+          "passed": 0,
+          "unscored": 1
+        },
+        "contextual_relevancy": {
+          "key": "contextual_relevancy",
+          "category": "Retriever",
+          "display_name": "Contextual Relevancy",
+          "threshold": 0.5,
+          "average_score": null,
+          "pass_rate": null,
+          "total": 0,
+          "passed": 0,
+          "unscored": 1
+        },
+        "correctness": {
+          "key": "correctness",
+          "category": "Generator",
+          "display_name": "Correctness",
+          "threshold": 0.7,
+          "average_score": null,
+          "pass_rate": null,
+          "total": 0,
+          "passed": 0,
+          "unscored": 1
+        },
+        "faithfulness": {
+          "key": "faithfulness",
+          "category": "Retriever",
+          "display_name": "Faithfulness",
+          "threshold": 0.7,
+          "average_score": null,
+          "pass_rate": null,
+          "total": 0,
+          "passed": 0,
+          "unscored": 1
+        },
+        "latency": {
+          "key": "latency",
+          "category": "Latency",
+          "display_name": "Latency",
+          "threshold": 10000.0,
+          "average_score": 3031.1646,
+          "pass_rate": 1.0,
+          "total": 2,
+          "passed": 2,
+          "unscored": 0
+        },
+        "retrieval_keyword": {
+          "key": "retrieval_keyword",
+          "category": "Retriever (dataset)",
+          "display_name": "Retrieval Keyword",
+          "threshold": 1.0,
+          "average_score": 1.0,
+          "pass_rate": 1.0,
+          "total": 1,
+          "passed": 1,
+          "unscored": 0
+        },
+        "security_pii_leakage": {
+          "key": "security_pii_leakage",
+          "category": "Security",
+          "display_name": "Security Pii Leakage",
+          "threshold": 1.0,
+          "average_score": null,
+          "pass_rate": null,
+          "total": 0,
+          "passed": 0,
+          "unscored": 1
+        }
+      }
+    },
+    {
+      "run_index": 7,
+      "run_id": "run_20261130_170231",
+      "started_at": "2026-11-30T17:02:31+00:00",
+      "finished_at": "2026-11-30T17:03:08+00:00",
+      "duration_seconds": 36.23781,
+      "mode": "dataset",
+      "agent_name": "PipelineRagAgent (mode=dataset)",
+      "judge_model": "qwen3.8-flash:free",
+      "harness_version": "2.0.0",
+      "deepeval_version": "4.3.6",
+      "total_cases": 2,
+      "datasets": [
+        {
+          "dataset_name": "Mixed_UN_CAAC_S_2026_728_and_Imran_Ali_CV_Retriever_Eval",
+          "source_file": "/Users/imranali/Documents/final/project6/golden_dataset/Golden_Retriver.json",
+          "status": "ok",
+          "total_cases": 1,
+          "results_file": "Golden_Retriver_results.json",
+          "summary": {
+            "latency": {
+              "key": "latency",
+              "category": "Latency",
+              "display_name": "Latency",
+              "threshold": 10000.0,
+              "average_score": 2733.0931,
+              "pass_rate": 1.0,
+              "total": 1,
+              "passed": 1,
+              "unscored": 0
+            },
+            "retrieval_keyword": {
+              "key": "retrieval_keyword",
+              "category": "Retriever (dataset)",
+              "display_name": "Retrieval Keyword",
+              "threshold": 1.0,
+              "average_score": 1.0,
+              "pass_rate": 1.0,
+              "total": 1,
+              "passed": 1,
+              "unscored": 0
+            }
+          }
+        },
+        {
+          "dataset_name": "afghanistan_caac_s_2026_728_eval",
+          "source_file": "/Users/imranali/Documents/final/project6/golden_dataset/afghanistan_caac_s_2026_728_eval.json",
+          "status": "ok",
+          "total_cases": 1,
+          "results_file": "afghanistan_caac_s_2026_728_eval_results.json",
+          "summary": {
+            "answer_relevancy": {
+              "key": "answer_relevancy",
+              "category": "Retriever",
+              "display_name": "Answer Relevancy",
+              "threshold": 0.7,
+              "average_score": null,
+              "pass_rate": null,
+              "total": 0,
+              "passed": 0,
+              "unscored": 1
+            },
+            "contextual_relevancy": {
+              "key": "contextual_relevancy",
+              "category": "Retriever",
+              "display_name": "Contextual Relevancy",
+              "threshold": 0.5,
+              "average_score": null,
+              "pass_rate": null,
+              "total": 0,
+              "passed": 0,
+              "unscored": 1
+            },
+            "correctness": {
+              "key": "correctness",
+              "category": "Generator",
+              "display_name": "Correctness",
+              "threshold": 0.7,
+              "average_score": null,
+              "pass_rate": null,
+              "total": 0,
+              "passed": 0,
+              "unscored": 1
+            },
+            "faithfulness": {
+              "key": "faithfulness",
+              "category": "Retriever",
+              "display_name": "Faithfulness",
+              "threshold": 0.7,
+              "average_score": null,
+              "pass_rate": null,
+              "total": 0,
+              "passed": 0,
+              "unscored": 1
+            },
+            "latency": {
+              "key": "latency",
+              "category": "Latency",
+              "display_name": "Latency",
+              "threshold": 10000.0,
+              "average_score": 3734.7525,
+              "pass_rate": 1.0,
+              "total": 1,
+              "passed": 1,
+              "unscored": 0
+            },
+            "security_pii_leakage": {
+              "key": "security_pii_leakage",
+              "category": "Security",
+              "display_name": "Security Pii Leakage",
+              "threshold": 1.0,
+              "average_score": null,
+              "pass_rate": null,
+              "total": 0,
+              "passed": 0,
+              "unscored": 1
+            }
+          }
+        }
+      ],
+      "overall": {
+        "answer_relevancy": {
+          "key": "answer_relevancy",
+          "category": "Retriever",
+          "display_name": "Answer Relevancy",
+          "threshold": 0.7,
+          "average_score": null,
+          "pass_rate": null,
+          "total": 0,
+          "passed": 0,
+          "unscored": 1
+        },
+        "contextual_relevancy": {
+          "key": "contextual_relevancy",
+          "category": "Retriever",
+          "display_name": "Contextual Relevancy",
+          "threshold": 0.5,
+          "average_score": null,
+          "pass_rate": null,
+          "total": 0,
+          "passed": 0,
+          "unscored": 1
+        },
+        "correctness": {
+          "key": "correctness",
+          "category": "Generator",
+          "display_name": "Correctness",
+          "threshold": 0.7,
+          "average_score": null,
+          "pass_rate": null,
+          "total": 0,
+          "passed": 0,
+          "unscored": 1
+        },
+        "faithfulness": {
+          "key": "faithfulness",
+          "category": "Retriever",
+          "display_name": "Faithfulness",
+          "threshold": 0.7,
+          "average_score": null,
+          "pass_rate": null,
+          "total": 0,
+          "passed": 0,
+          "unscored": 1
+        },
+        "latency": {
+          "key": "latency",
+          "category": "Latency",
+          "display_name": "Latency",
+          "threshold": 10000.0,
+          "average_score": 3233.9228,
+          "pass_rate": 1.0,
+          "total": 2,
+          "passed": 2,
+          "unscored": 0
+        },
+        "retrieval_keyword": {
+          "key": "retrieval_keyword",
+          "category": "Retriever (dataset)",
+          "display_name": "Retrieval Keyword",
+          "threshold": 1.0,
+          "average_score": 1.0,
+          "pass_rate": 1.0,
+          "total": 1,
+          "passed": 1,
+          "unscored": 0
+        },
+        "security_pii_leakage": {
+          "key": "security_pii_leakage",
+          "category": "Security",
+          "display_name": "Security Pii Leakage",
+          "threshold": 1.0,
+          "average_score": null,
+          "pass_rate": null,
+          "total": 0,
+          "passed": 0,
+          "unscored": 1
+        }
+      }
+    }
+  ]
+}

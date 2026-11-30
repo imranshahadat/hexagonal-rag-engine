@@ -17,7 +17,23 @@ from enum import StrEnum
 from pathlib import Path
 from typing import Any, cast
 
+from project6_1.evaluation.agent import AgentResponse, ChunkMetadata
+
 logger = logging.getLogger(__name__)
+
+__all__ = [
+    "AgentResponse",
+    "ChunkMetadata",
+    "Dataset",
+    "DatasetError",
+    "EvalResult",
+    "MetricCategory",
+    "MetricStats",
+    "ScoringMode",
+    "TestCase",
+    "load_dataset",
+    "load_dataset_from_source",
+]
 
 
 class DatasetError(Exception):
@@ -37,24 +53,9 @@ class MetricCategory(StrEnum):
     DATASET_RETRIEVER = "Retriever (dataset)"
 
 
-@dataclass(frozen=True)
-class ChunkMetadata:
-    id: str | None = None
-    score: float | None = None
-    source: str | None = None
-    page: int | None = None
-    kind: str | None = None
-
-
-@dataclass
-class AgentResponse:
-    input_query: str
-    actual_answer: str
-    context: list[str]
-    context_metadata: list[ChunkMetadata]
-    latency_ms: float
-    latency_breakdown: dict[str, float]
-    error: str | None = None
+# ``AgentResponse`` and ``ChunkMetadata`` are re-exported from the
+# application source (``project6_1.evaluation.agent``) so the harness and
+# the pytest suite share one class object for the agent under test.
 
 
 @dataclass

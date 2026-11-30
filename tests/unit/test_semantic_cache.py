@@ -54,9 +54,7 @@ class TestLookup:
         hit = await cache.lookup(E1)
         assert hit is not None
         assert hit["answer"] == "a1"
-        assert hit["similarity"] == pytest.approx(  # pyright: ignore[reportUnknownMemberType]
-            1.0, abs=1e-6
-        )
+        assert hit["similarity"] == pytest.approx(1.0, abs=1e-6)
 
     async def test_near_match_within_threshold_is_hit(self, cache: RedisSemanticCache) -> None:
         await cache.store(query="q1", answer="a1", embedding=E1)

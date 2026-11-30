@@ -1,0 +1,70 @@
+{
+  "source_file": "/Users/imranali/Documents/final/project6/golden_dataset/Golden_Retriver.json",
+  "dataset_name": "Mixed_UN_CAAC_S_2026_728_and_Imran_Ali_CV_Retriever_Eval",
+  "scoring_mode": "retrieval_only",
+  "status": "ok",
+  "agent": {
+    "agent": "PipelineRagAgent",
+    "mode": "dataset",
+    "top_k": 4,
+    "embedder": "CachedEmbed",
+    "vector_store": "QdrantVectorStore",
+    "llm": "VercelRouterLLM"
+  },
+  "judge_model": "gpt-4o-mini",
+  "started_at": "2026-11-30T12:41:33+00:00",
+  "finished_at": "2026-11-30T12:41:36+00:00",
+  "duration_seconds": 2.564242,
+  "total_cases": 1,
+  "summary": {
+    "latency": {
+      "key": "latency",
+      "category": "Latency",
+      "display_name": "Latency",
+      "threshold": 10000.0,
+      "average_score": 2551.3042,
+      "pass_rate": 1.0,
+      "total": 1,
+      "passed": 1,
+      "unscored": 0
+    },
+    "retrieval_keyword": {
+      "key": "retrieval_keyword",
+      "category": "Retriever (dataset)",
+      "display_name": "Retrieval Keyword",
+      "threshold": 1.0,
+      "average_score": 0.0,
+      "pass_rate": 0.0,
+      "total": 1,
+      "passed": 0,
+      "unscored": 0
+    }
+  },
+  "cases": [
+    {
+      "case_id": "M01",
+      "tier": "A_verbatim_single_fact",
+      "test_type": "Direct Entity & Role Lookup",
+      "question": "What is Vanessa Frazier's official title in the UN report?",
+      "expected_answer": "Special Representative of the Secretary-General for Children and Armed Conflict.",
+      "actual_answer": "",
+      "latency_ms": 2551.304232001712,
+      "context": [
+        "observed from 2024 to 2025 followed local engagement from the United Nations with\nthe Taliban on the release of children from the ranks of their forces. Violations\n__________________\n3  United Nations Children’s Fund (UNICEF), “UNICEF in Afghanistan: annual report 2025”.\n4  Office of the United Nations High Commissioner for Refugees (UNHCR), Afghanistan situation\nupdate, March 2026.\n5  The previous country specific report covered a two-year period only, from 1 January 2021 to\n31 December 2022. As this report covers a three-year period, from 1 January 2023 to\n31 December 2025, the comparative data used cover the preceding three years, from 1 January\n2020 to 31 December 2022.\n26-13343\n4/12",
+        "for attacks on schools and/or hospitals. The Taliban forces and affiliated groups,\nincluding the Haqqani Network,1 are listed for recruitment and use and killing and\nmaiming of children, attacks on schools and/or hospitals and abduction of children.\n3.\nThe country task force on monitoring and reporting, co-chaired by the United\nNations Assistance Mission in Afghanistan (UNAMA) and the United Nations\nChildren’s Fund (UNICEF), documented and verified the information contained in\nthe present report. When possible, the parties responsible for grave violations against\nchildren are identified. The report highlights areas of action to strengthen the\nprotection of children and prevent further violations, including recommendations to\nthe parties. Owing to monitoring and verification constraints, the information\npresented herein does not represent the full extent of grave violations committed\nagainst children in Afghanistan. Additionally, decreased funding over the reporting\nperiod affected the country task force’s capability to implement the monitoring and\nreporting mechanism.\nII. Overview of the political, security and humanitarian situation\n4.",
+        "United Nations\nS/2026/728\nSecurity Council\nDistr.: General\n10 September 2026\nOriginal: English\nChildren and armed conflict in Afghanistan\nReport of the Secretary-General\nMandate source:\nS/RES/1612 (2005)\nReporting period:\n1 January 2023–31 December 2025\nPrevious report:\nS/2023/893\nKey topics:\nChildren in armed conflicts; Afghanistan\nSummary\nThe present report, submitted pursuant to Security Council resolution 1612\n(2005) and subsequent resolutions, is the seventh report of the Secretary-General on\nchildren and armed conflict in Afghanistan. It covers the period from 1 January 2023\nto 31 December 2025.\nThe report contains information on the six grave violations committed against\nchildren in Afghanistan, namely the recruitment and use of children, the killing and\nmaiming of children, rape and other forms of sexual violence against children, attacks\non schools, hospitals and protected persons in relation to schools and/or hospitals, the\nabduction of children and the denial of humanitarian access.\nThe report provides an overview of the trends of the six grave violations\ncommitted against children in Afghanistan and the context in which they took place,",
+        "non-compliance with the requirements of the Law, such as those concerning dress and\nphysical segregation according to sex in offices, classrooms or hospitals.\n__________________\n7  For the purposes of the present report, the phrase “protected persons in relation to schools\nand/or hospitals”, used in Security Council resolutions 1998 (2011), 2143 (2014) and 2427\n(2018), as well as in the statements by the President of the Security Council of 17 June 2013\n(S/PRST/2013/8) and 31 October 2017 (S/PRST/2017/21), refers to teachers, doctors, other\neducational personnel, students and patients.\n26-13343\n6/12"
+      ],
+      "scores": {
+        "retrieval_keyword": 0.0,
+        "latency": 2551.304232001712
+      },
+      "pass_fail": {
+        "retrieval_keyword": false,
+        "latency": true
+      },
+      "errors": {}
+    }
+  ],
+  "load_error": null
+}
