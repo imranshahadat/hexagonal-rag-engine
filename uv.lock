@@ -623,6 +623,21 @@ wheels = [
 ]
 
 [[package]]
+name = "confident-ai"
+version = "0.3.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "aiohttp" },
+    { name = "pydantic" },
+    { name = "requests" },
+    { name = "tenacity" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/32/2a/77a10f7f27c05043a9836812fa8ddcc9cfa7c3ba88748c21deb949fe15f1/confident_ai-0.3.0.tar.gz", hash = "sha256:29bd6f9d3029eece094d086b75948ba2d173d83acdc6be8140ae2adb8e07eb9a", size = 157765, upload-time = "2026-10-19T18:40:37.858Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/0f/bd/e143baa25340fd44aff0769a7b2512a7a0c1cf271550ac84293a5e8f04ac/confident_ai-0.3.0-py3-none-any.whl", hash = "sha256:a1896a72d07cd77ecb321d591c62a89671c888c9a23e995ac9041d3ce156390f", size = 250212, upload-time = "2026-10-19T18:40:41.577Z" },
+]
+
+[[package]]
 name = "confident-trace"
 version = "0.1.15"
 source = { registry = "https://pypi.org/simple" }
@@ -3312,6 +3327,7 @@ source = { editable = "." }
 dependencies = [
     { name = "asyncpg" },
     { name = "cohere" },
+    { name = "confident-ai" },
     { name = "cryptography" },
     { name = "deepeval" },
     { name = "langchain" },
@@ -3392,6 +3408,7 @@ requires-dist = [
     { name = "cohere", specifier = ">=5.21.1" },
     { name = "cohere", marker = "extra == 'all'", specifier = ">=5.21.1" },
     { name = "cohere", marker = "extra == 'cohere'", specifier = ">=5.21.1" },
+    { name = "confident-ai", specifier = ">=0.3.0" },
     { name = "cryptography", specifier = "<45" },
     { name = "deepeval", specifier = ">=4.3.6" },
     { name = "google-generativeai", marker = "extra == 'all'", specifier = ">=0.8" },

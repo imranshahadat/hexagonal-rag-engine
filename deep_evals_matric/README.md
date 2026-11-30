@@ -1,24 +1,54 @@
 # deep_evals_matric — RAG Evaluation Harness (DeepEval + GEval)
 
 Production-grade evaluation for RAG pipelines. Loads golden datasets, runs
-your agent, scores it with built-in DeepEval metrics plus GEval guardrails
+your **real pipeline** (embedding provider -> Qdrant vector store -> chat
+LLM), scores it with built-in DeepEval metrics plus GEval guardrails
 (any LLM as judge), and writes **one JSON results file per dataset**, a
 combined **`final_results.json`** for the run, and appends the run to the
 cumulative **`history.json`** — so the 1st, 2nd, 3rd ... run results are all
 kept, in order, in one well-formatted file.
 
+There is **no stub and no mock** in this package: every evaluation runs the
+real application pipeline against the real data ingested into the vector
+store.
+
+## The agent under test: your real pipeline
+
+`PipelineRagAgent` (in `agents.py`) reproduces the production flow for every
+question, using the exact components your app configures in `.env`:
+
+1. **Embed** the question with `build_embed(settings)` (your
+   `EMBED_PROVIDER`).
+2. **Retrieve** the top-k real chunks from `build_vector_store(settings)`
+   (Qdrant, collection `QDRANT_COLLECTION_NAME` — the documents you
+   ingested).
+3. **Generate** the answer with `build_llm(settings)` (your `LLM_PROVIDER`),
+   grounded in those chunks with a strict "context-only" system prompt.
+
+Wiring happens in `bootstrap.py` at runtime: it reads the same `.env` as the
+application, builds each component with the application's own factories and
+injects them into the agent. If `LLM_PROVIDER=fake`, the harness refuses to
+run — evaluations must never measure scripted answers.
+
+Retrieval-only datasets skip step 3 automatically (`skip_generation`), so
+retriever evaluation costs no LLM tokens and measures pure retrieval
+latency. A failure in any stage is contained: it is recorded on the case
+(`error` field) and the run continues.
+
 ## Quick start
 
 ```bash
-# From the repository root
-python -m deep_evals_matric.run_eval                       # golden datasets, stub agent
+# From the repository root, with the project virtualenv active
+# (.env must have QDRANT_URL, QDRANT_COLLECTION_NAME, EMBED_PROVIDER,
+#  LLM_PROVIDER and their API keys, plus the judge key)
+python -m deep_evals_matric.run_eval                       # golden datasets, real pipeline
 
 python -m deep_evals_matric.cli --dataset golden_dataset/  # all datasets
-python -m deep_evals_matric.cli --judge mock --mode full   # offline run (CI-friendly)
+python -m deep_evals_matric.cli --top-k 6                  # retrieve 6 chunks per question
 python -m deep_evals_matric.cli --judge openrouter         # OpenRouter as judge
 python -m deep_evals_matric.cli --judge vercel             # Vercel AI Gateway as judge
 python -m deep_evals_matric.cli --dataset my.json --no-case-details --concurrency 8
-python -m deep_evals_matric.cli --sync-history             # import existing run dirs into history.json (free, no API calls)
+python -m deep_evals_matric.cli --sync-history             # rebuild history.json from run dirs (no API calls)
 ```
 
 ## LLM judge (OpenRouter / Vercel / OpenAI / anything OpenAI-compatible)
@@ -33,7 +63,6 @@ so retries, timeouts and cost tracking come for free.
 | `openrouter`| `OPENROUTER_API_KEY`             | `OPENROUTER_BASE_URL` (openrouter.ai/api/v1)         | `OPENROUTER_MODEL` (`openai/gpt-4o-mini`) |
 | `vercel`    | `VERCEL_API_KEY`                 | `VERCEL_BASE_URL` (ai-gateway.vercel.sh/v1)          | `VERCEL_MODEL` (`openai/gpt-4o-mini`) |
 | `custom`    | `DEEPEVAL_JUDGE_API_KEY`         | `DEEPEVAL_JUDGE_BASE_URL` (required)                 | `DEEPEVAL_JUDGE_MODEL`          |
-| `mock`      | —                                | —                                                    | deterministic offline judge     |
 
 `DEEPEVAL_JUDGE_API_KEY` / `DEEPEVAL_JUDGE_MODEL` / `DEEPEVAL_JUDGE_BASE_URL`
 always take precedence over the provider-specific variables; `auto` (the
@@ -59,7 +88,7 @@ Two formats are auto-detected (see `types.py`):
 | Key                        | Type            | Notes                                        |
 | -------------------------- | --------------- | -------------------------------------------- |
 | `retrieval_keyword`        | deterministic   | all keywords in one retrieved chunk          |
-| `latency` (ms)             | deterministic   | lower is better, threshold 1000 ms           |
+| `latency` (ms)             | deterministic   | lower is better, threshold 10,000 ms (real LLM round-trip budget — tune to your SLO) |
 | `answer_relevancy`         | DeepEval judge  |                                              |
 | `faithfulness`             | DeepEval judge  |                                              |
 | `contextual_relevancy`     | DeepEval judge  |                                              |
@@ -126,7 +155,6 @@ entries whose run directory was deleted are preserved.
 - `pyright --strict` clean, `ruff check` clean (repo configuration).
 - Concurrency is bounded (`--concurrency`, default 4) to respect rate limits.
 - Exit codes: `0` ok, `1` no/all datasets failed, `2` configuration error.
-- Swap the agent: implement `RagAgentProtocol` (`ask` + `describe`) and pass
-  it to `Evaluator` / `run_evaluation`.
-- Use `MockJudge` in CI to exercise the whole pipeline (GEval included)
-  without network access.
+- Custom agent: implement `RagAgentProtocol` (`ask` + `describe`) and pass
+  it to `Evaluator` / `run_evaluation` — for example a thinner or heavier
+  variant of `PipelineRagAgent` (with reranking, caching, ...).

@@ -1,21 +1,28 @@
 """DeepEval-based RAG evaluation harness (production grade).
 
-Pipeline: load golden datasets -> run the RAG agent -> score responses
-(built-in DeepEval metrics + GEval guardrails, LLM judge pluggable: OpenAI,
-OpenRouter, Vercel AI Gateway or any OpenAI-compatible endpoint) -> save one
-JSON results file per dataset -> save the combined ``final_results.json`` ->
-append the run to the cumulative ``history.json`` (run #1, #2, #3, ...).
+Pipeline: load golden datasets -> run the REAL RAG pipeline agent (embed
+the question, retrieve real chunks from the configured Qdrant vector
+store, generate the answer with the configured chat LLM) -> score the
+responses (built-in DeepEval metrics + GEval guardrails, LLM judge:
+OpenAI, OpenRouter, Vercel AI Gateway or any OpenAI-compatible endpoint)
+-> save one JSON results file per dataset -> save the combined
+``final_results.json`` -> append the run to the cumulative
+``history.json`` (run #1, #2, #3, ...).
+
+There is no stub or mock anywhere in this package: the evaluation always
+measures the real pipeline and the real data stored in the vector store.
 
 Entry points:
 
 - ``python -m deep_evals_matric.cli`` — full CLI (multiple datasets, judge
-  provider/model selection, concurrency, retries, output location).
+  provider/model selection, top-k, concurrency, retries, output location).
 - ``python -m deep_evals_matric.run_eval`` — quick run over the golden datasets.
 """
 
 from __future__ import annotations
 
-from .agents import RagAgentProtocol, StubRagAgent
+from .agents import PipelineRagAgent, RagAgentProtocol
+from .bootstrap import build_default_agent
 from .config import (
     DEFAULT_THRESHOLD,
     HARNESS_VERSION,
@@ -30,7 +37,7 @@ from .geval import (
     make_pii_leakage_geval,
     make_prompt_injection_geval,
 )
-from .judge import MockJudge, create_judge
+from .judge import create_judge
 from .metrics import (
     MetricRunResult,
     aggregate_results,
@@ -91,17 +98,17 @@ __all__ = [
     "JudgeProvider",
     "MetricRecord",
     "MetricRunResult",
-    "MockJudge",
     "PipelineOptions",
+    "PipelineRagAgent",
     "PipelineResult",
     "RagAgentProtocol",
     "ResultsError",
     "ScoringMode",
-    "StubRagAgent",
     "TestCase",
     "aggregate_results",
     "append_run_history",
     "build_case_record",
+    "build_default_agent",
     "build_history_entry",
     "build_judge_metric_factories",
     "build_metric_records",

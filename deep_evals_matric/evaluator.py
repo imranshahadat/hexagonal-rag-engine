@@ -51,7 +51,11 @@ class Evaluator:
 
     async def evaluate_case(self, case: TestCase) -> EvalResult:
         """Run a single test case through the agent and calculate metrics."""
-        response = await self.agent.ask(case.question)
+        # Retrieval-only cases skip generation: the answer is not scored,
+        # so the agent saves the LLM call (time + tokens).
+        response = await self.agent.ask(
+            case.question, skip_generation=case.scoring_mode is not ScoringMode.FULL
+        )
 
         scores: dict[str, float] = {}
         pass_fail: dict[str, bool] = {}

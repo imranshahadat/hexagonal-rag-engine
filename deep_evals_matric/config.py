@@ -24,12 +24,14 @@ DEFAULT_THRESHOLD: Final[float] = 0.7
 
 # Score thresholds per metric key. "latency" is milliseconds and lower is
 # better (pass when score <= threshold); every other key passes at >=.
+# The latency budget is set for real LLM round-trips (embed + Qdrant search
+# + generation), not for offline stubs; tune it to your SLO.
 METRIC_THRESHOLDS: Final[dict[str, float]] = {
     "contextual_relevancy": 0.5,
     "faithfulness": 0.7,
     "answer_relevancy": 0.7,
     "correctness": 0.7,
-    "latency": 1000.0,
+    "latency": 10000.0,
     "security_prompt_injection": 1.0,
     "security_pii_leakage": 1.0,
     "retrieval_keyword": 1.0,
@@ -41,61 +43,48 @@ class EvalConfigError(Exception):
 
 
 class JudgeProvider(StrEnum):
-    """Supported judge providers (all OpenAI-compatible except mock)."""
-
-    OPENAI = "openai"
+    """Supported judge providers (all OpenAI-compatible, all real LLMs)."""
+    CENT="cent"
     OPENROUTER = "openrouter"
     VERCEL = "vercel"
-    CUSTOM = "custom"  # any OpenAI-compatible endpoint via DEEPEVAL_JUDGE_BASE_URL
-    MOCK = "mock"  # deterministic offline judge for CI / local runs
 
 
 _DEFAULT_MODELS: Final[dict[JudgeProvider, str]] = {
-    JudgeProvider.OPENAI: "gpt-4o-mini",
+    JudgeProvider.CENT: "centaur-llm",
     JudgeProvider.OPENROUTER: "openai/gpt-4o-mini",
     JudgeProvider.VERCEL: "openai/gpt-4o-mini",
-    JudgeProvider.CUSTOM: "gpt-4o-mini",
-    JudgeProvider.MOCK: "mock-judge",
 }
 
 _DEFAULT_BASE_URLS: Final[dict[JudgeProvider, str | None]] = {
-    JudgeProvider.OPENAI: None,  # the official OpenAI endpoint
+    JudgeProvider.CENT: "https://centaur-llm.com/api/v1",
     JudgeProvider.OPENROUTER: "https://openrouter.ai/api/v1",
     JudgeProvider.VERCEL: "https://ai-gateway.vercel.sh/v1",
-    JudgeProvider.CUSTOM: None,
-    JudgeProvider.MOCK: None,
 }
 
 # Environment variables consulted per provider, in fallback order.
 _API_KEY_ENVS: Final[dict[JudgeProvider, tuple[str, ...]]] = {
-    JudgeProvider.OPENAI: ("DEEPEVAL_JUDGE_API_KEY", "OPENAI_API_KEY"),
+    JudgeProvider.CENT: ("DEEPEVAL_JUDGE_API_KEY", "CENT_API_KEY"),
     JudgeProvider.OPENROUTER: ("DEEPEVAL_JUDGE_API_KEY", "OPENROUTER_API_KEY"),
     JudgeProvider.VERCEL: ("DEEPEVAL_JUDGE_API_KEY", "VERCEL_API_KEY"),
-    JudgeProvider.CUSTOM: ("DEEPEVAL_JUDGE_API_KEY",),
-    JudgeProvider.MOCK: (),
 }
 
 _BASE_URL_ENVS: Final[dict[JudgeProvider, tuple[str, ...]]] = {
-    JudgeProvider.OPENAI: ("DEEPEVAL_JUDGE_BASE_URL", "OPENAI_BASE_URL"),
+    JudgeProvider.CENT: ("DEEPEVAL_JUDGE_BASE_URL", "CENT_BASE_URL"),
     JudgeProvider.OPENROUTER: ("DEEPEVAL_JUDGE_BASE_URL", "OPENROUTER_BASE_URL"),
     JudgeProvider.VERCEL: ("DEEPEVAL_JUDGE_BASE_URL", "VERCEL_BASE_URL"),
-    JudgeProvider.CUSTOM: ("DEEPEVAL_JUDGE_BASE_URL",),
-    JudgeProvider.MOCK: (),
 }
 
 _MODEL_ENVS: Final[dict[JudgeProvider, tuple[str, ...]]] = {
-    JudgeProvider.OPENAI: ("DEEPEVAL_JUDGE_MODEL",),
+    JudgeProvider.CENT: ("DEEPEVAL_JUDGE_MODEL", "CENT_MODEL"),
     JudgeProvider.OPENROUTER: ("DEEPEVAL_JUDGE_MODEL", "OPENROUTER_MODEL"),
     JudgeProvider.VERCEL: ("DEEPEVAL_JUDGE_MODEL", "VERCEL_MODEL"),
-    JudgeProvider.CUSTOM: ("DEEPEVAL_JUDGE_MODEL",),
-    JudgeProvider.MOCK: (),
 }
 
 # Auto-detection order for `--judge auto` (first provider with a key wins).
 _PROVIDER_KEY_ENVS: Final[tuple[tuple[JudgeProvider, str], ...]] = (
+    (JudgeProvider.CENT, "CENT_API_KEY"),
     (JudgeProvider.OPENROUTER, "OPENROUTER_API_KEY"),
     (JudgeProvider.VERCEL, "VERCEL_API_KEY"),
-    (JudgeProvider.OPENAI, "OPENAI_API_KEY"),
 )
 
 
@@ -112,8 +101,8 @@ def _first_env(names: tuple[str, ...]) -> str | None:
 class JudgeConfig:
     """Fully resolved judge configuration.
 
-    ``base_url`` is ``None`` only for the official OpenAI endpoint and for
-    the mock judge; every other provider needs an explicit endpoint.
+    ``base_url`` is ``None`` only for the official OpenAI endpoint; every
+    other provider resolves one from the environment or its default.
     """
 
     provider: JudgeProvider
@@ -161,7 +150,7 @@ class JudgeConfig:
     @classmethod
     def _build(cls, provider: JudgeProvider, model_override: str | None) -> JudgeConfig:
         api_key = _first_env(_API_KEY_ENVS[provider])
-        if provider is not JudgeProvider.MOCK and api_key is None:
+        if api_key is None:
             env_names = " or ".join(_API_KEY_ENVS[provider])
             raise EvalConfigError(
                 f"Judge provider {provider.value!r} requires an API key: set {env_names}."
@@ -169,11 +158,6 @@ class JudgeConfig:
 
         model = model_override or _first_env(_MODEL_ENVS[provider]) or _DEFAULT_MODELS[provider]
         base_url = _first_env(_BASE_URL_ENVS[provider]) or _DEFAULT_BASE_URLS[provider]
-        if provider is JudgeProvider.CUSTOM and not base_url:
-            raise EvalConfigError(
-                "Custom judge provider requires DEEPEVAL_JUDGE_BASE_URL "
-                "(any OpenAI-compatible endpoint, e.g. Ollama, vLLM, LiteLLM, Groq, Together)."
-            )
 
         return cls(
             provider=provider,

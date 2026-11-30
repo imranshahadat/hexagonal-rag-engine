@@ -741,7 +741,7 @@ def _backup_history(path: Path, reason: str) -> None:
 
 
 def _agent_label(agent: object) -> str:
-    """Human-readable agent label, e.g. ``StubRagAgent (mode=full)``."""
+    """Human-readable agent label, e.g. ``PipelineRagAgent (mode=full)``."""
     if not isinstance(agent, dict):
         return "unknown-agent"
     as_dict = cast("dict[object, object]", agent)

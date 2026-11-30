@@ -29,6 +29,7 @@ dependencies = [
     "sqlalchemy[asyncpg]>=2.1.9",
     "deepeval>=4.3.6",
     "pyright>=1.1.414",
+    "confident-ai>=0.3.0",
 ]
 
 [project.optional-dependencies]

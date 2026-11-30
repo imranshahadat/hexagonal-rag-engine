@@ -4,7 +4,10 @@ Run from the repository root::
 
     python -m deep_evals_matric.cli --dataset golden_dataset/ --judge openrouter
 
-Exit codes: 0 = success, 1 = no data / all datasets failed, 2 = configuration error.
+The agent under evaluation is always the real pipeline (``PipelineRagAgent``):
+the configured embedding provider, the configured Qdrant vector store with
+the ingested documents, and the configured chat LLM. Exit codes: 0 =
+success, 1 = no data / all datasets failed, 2 = configuration error.
 """
 
 from __future__ import annotations
@@ -15,7 +18,8 @@ import logging
 import sys
 from pathlib import Path
 
-from .agents import RagAgentProtocol, StubRagAgent
+from .agents import RagAgentProtocol
+from .bootstrap import build_default_agent
 from .config import EvalConfigError, JudgeConfig
 from .judge import create_judge
 from .pipeline import PipelineOptions, run_evaluation
@@ -25,7 +29,7 @@ from .types import ScoringMode
 
 logger = logging.getLogger(__name__)
 
-_JUDGE_CHOICES = ("auto", "openai", "openrouter", "vercel", "custom", "mock")
+_JUDGE_CHOICES = ("auto", "cent", "openrouter", "vercel")
 _MODE_CHOICES = {"dataset": None, "full": ScoringMode.FULL, "retrieval": ScoringMode.RETRIEVAL_ONLY}
 
 
@@ -42,7 +46,12 @@ def _build_parser() -> argparse.ArgumentParser:
         metavar="PATH",
         help="Dataset file or directory of *.json files; repeatable",
     )
-    parser.add_argument("--agent", choices=["stub"], default="stub", help="Agent to evaluate")
+    parser.add_argument(
+        "--top-k",
+        type=int,
+        default=4,
+        help="Chunks retrieved from the vector store per question",
+    )
     parser.add_argument(
         "--judge",
         choices=list(_JUDGE_CHOICES),
@@ -95,9 +104,9 @@ def _expand_datasets(values: list[Path] | None) -> list[Path]:
     return unique
 
 
-def _build_agent(mode: str) -> RagAgentProtocol:
-    """Construct the agent under evaluation (currently the offline stub)."""
-    return StubRagAgent(mode=mode)
+def _build_agent(top_k: int, mode: str) -> RagAgentProtocol:
+    """Wire the real application pipeline (embed -> Qdrant -> LLM)."""
+    return build_default_agent(top_k=top_k, mode=mode)
 
 
 async def _run(args: argparse.Namespace) -> int:
@@ -130,7 +139,12 @@ async def _run(args: argparse.Namespace) -> int:
         return 2
     judge = create_judge(judge_config) if judge_config is not None else None
 
-    agent = _build_agent(args.mode)
+    try:
+        agent = _build_agent(args.top_k, args.mode)
+    except EvalConfigError as exc:
+        logger.error("Agent pipeline configuration error: %s", exc)
+        return 2
+
     options = PipelineOptions(
         results_dir=args.results_dir,
         mode_override=_MODE_CHOICES[args.mode],
