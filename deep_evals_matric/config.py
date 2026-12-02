@@ -83,9 +83,9 @@ _MODEL_ENVS: Final[dict[JudgeProvider, tuple[str, ...]]] = {
 
 # Auto-detection order for `--judge auto` (first provider with a key wins).
 _PROVIDER_KEY_ENVS: Final[tuple[tuple[JudgeProvider, str], ...]] = (
+    (JudgeProvider.VERCEL, "VERCEL_API_KEY"),
     (JudgeProvider.CENT, "CENT_API_KEY"),
     (JudgeProvider.OPENROUTER, "OPENROUTER_API_KEY"),
-    (JudgeProvider.VERCEL, "VERCEL_API_KEY"),
 )
 
 

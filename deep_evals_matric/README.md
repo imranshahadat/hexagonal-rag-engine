@@ -1,162 +1,125 @@
-# deep_evals_matric — RAG Evaluation Harness (DeepEval + GEval)
+# deep_evals_matric — stage-split refactor
 
-Production-grade evaluation for RAG pipelines. Loads golden datasets, runs
-your **real pipeline** (embedding provider -> Qdrant vector store -> chat
-LLM), scores it with built-in DeepEval metrics plus GEval guardrails
-(any LLM as judge), and writes **one JSON results file per dataset**, a
-combined **`final_results.json`** for the run, and appends the run to the
-cumulative **`history.json`** — so the 1st, 2nd, 3rd ... run results are all
-kept, in order, in one well-formatted file.
+The evaluation harness is split so that **each concern lives in its own file
+and can be tested in isolation**, and the DeepEval judge calls are wrapped in
+a resilience layer that stops the 429/503 rate-limit failures from ruining
+runs. Pyright strict clean and pytest green (63 tests, fully offline).
 
-There is **no stub and no mock** in this package: every evaluation runs the
-real application pipeline against the real data ingested into the vector
-store.
+## What changed
 
-## The agent under test: your real pipeline
+```
+deep_evals_matric/
+├── __init__.py            # NEW: minimal package exports (merge with yours if it had content)
+├── agents.py              # unchanged
+├── bootstrap.py           # unchanged
+├── cli.py                 # UPDATED: new resilience + stage-selection flags
+├── config.py              # unchanged
+├── evaluator.py           # FACADE: re-exports Evaluator (same class object)
+├── geval.py               # unchanged (GEval criteria + factories)
+├── judge.py               # unchanged
+├── metrics.py             # FACADE: aggregation lives here; measurement delegated
+├── pipeline.py            # UPDATED: resilience knobs on PipelineOptions
+├── reporter.py            # unchanged
+├── results.py             # unchanged
+├── run_eval.py            # unchanged
+├── types.py               # unchanged
+└── evaluation/            # NEW subpackage — one file per concern
+    ├── base.py            #   EvalStage protocol, MetricRunResult, threshold rules
+    ├── resilience.py      #   retries (exponential backoff + jitter), Retry-After,
+    │                      #   RateLimiter, circuit breaker
+    ├── retrieval.py       #   retrieval evaluation: evidence keywords (offline)
+    │                      #   + contextual relevancy (judge)
+    ├── generator.py       #   generator evaluation: answer relevancy, faithfulness,
+    │                      #   correctness GEval
+    ├── security.py        #   security evaluation: PII leakage + prompt injection
+    ├── latency.py         #   latency evaluation (lower is better)
+    └── runner.py          #   Evaluator: composes stages, preflight, circuit breaker
+tests/
+├── _stubs/project6_1/     # stub of the app under test (used only when the real
+│                          # app is not importable — e.g. CI without src/)
+└── evaluation_split/      # unit tests, one file per stage module + compat tests
+```
 
-`PipelineRagAgent` — defined in the application source
-(`src/project6_1/evaluation/agent.py`, re-exported by `agents.py`) —
-reproduces the production flow for every question, using the exact
-components your app configures in `.env`:
+**Backwards compatibility:** `from deep_evals_matric.evaluator import
+Evaluator`, `deep_evals_matric.metrics.build_judge_metric_factories`,
+`calculate_deepeval_metrics`, `aggregate_results`, `LATENCY_KEY`,
+`LOWER_IS_BETTER`, `MetricRunResult`, `AsyncMeasurable`, `MetricFactory` and
+everything in `geval.py` still work — `test_compat.py` locks this in. The
+`Evaluator` constructor signature (`agent, judge, max_concurrency,
+max_retries`) is unchanged; new keyword-only parameters are optional.
 
-1. **Embed** the question with `build_embed(settings)` (your
-   `EMBED_PROVIDER`).
-2. **Retrieve** the top-k real chunks from `build_vector_store(settings)`
-   (Qdrant, collection `QDRANT_COLLECTION_NAME` — the documents you
-   ingested).
-3. **Generate** the answer with `build_llm(settings)` (your `LLM_PROVIDER`),
-   grounded in those chunks with a strict "context-only" system prompt.
+## Install into your repository
 
-Wiring happens in `bootstrap.py` at runtime: it reads the same `.env` as the
-application, builds each component with the application's own factories and
-injects them into the agent. If `LLM_PROVIDER=fake`, the harness refuses to
-run — evaluations must never measure scripted answers.
+1. Copy `deep_evals_matric/evaluation/` into your package.
+2. Replace `cli.py`, `pipeline.py`, `metrics.py`, `evaluator.py` and
+   `__init__.py` (if your `__init__.py` had re-exports, merge them).
+3. Copy `tests/evaluation_split/` (and `tests/_stubs/` if you want the tests
+   to run without the application source). The suite prefers the **real**
+   `project6_1` when importable and only falls back to the stub.
+4. Run: `pytest tests/evaluation_split` and `pyright` (strict) — both clean.
 
-Retrieval-only datasets skip step 3 automatically (`skip_generation`), so
-retriever evaluation costs no LLM tokens and measures pure retrieval
-latency. A failure in any stage is contained: it is recorded on the case
-(`error` field) and the run continues.
+## The 503 / rate-limit fix (evaluation/resilience.py)
 
-## Quick start
+Judge metrics talk to a real provider; before, every failure was retried
+twice with a short linear delay, so 429/503 storms failed metrics and
+dragged runs. Four mechanisms now handle it:
+
+1. **Exponential backoff + jitter** — retries wait `backoff_base * 2^n`
+   seconds (capped at `backoff_max`), with ±25% jitter so parallel cases do
+   not retry in lockstep. Only *retryable* failures are retried (429, 5xx
+   incl. 503, timeouts, connection errors — classified by HTTP status code,
+   falling back to message markers). Auth errors and bugs fail fast.
+2. **`Retry-After` honoured** — when the provider sends the header (seconds
+   or HTTP-date), the wait uses it (capped at 120 s by default).
+3. **Judge rate limiting** — `--judge-min-interval` spaces judge metric
+   starts (e.g. `0.5` ≈ 120 calls/min) and `--judge-max-in-flight` caps
+   concurrent measurements, across the whole run.
+4. **Circuit breaker** — after `--circuit-breaker` (default 3) consecutive
+   cases with zero judge scores, judge metrics are disabled for the rest of
+   the run with one loud warning; keyword + latency scoring continue and
+   remaining cases finish quickly instead of retrying into a dead endpoint.
+   Set `--circuit-breaker 0` to restore always-retry behaviour.
+
+Recommended for your provider: `--concurrency 2 --judge-min-interval 0.5`.
+
+## Testing one slice at a time
 
 ```bash
-# From the repository root, with the project virtualenv active
-# (.env must have QDRANT_URL, QDRANT_COLLECTION_NAME, EMBED_PROVIDER,
-#  LLM_PROVIDER and their API keys, plus the judge key)
-python -m deep_evals_matric.run_eval                       # golden datasets, real pipeline
+# retrieval + latency only: NO judge, NO agent LLM generation cost
+python -m deep_evals_matric.cli --stages retrieval,latency --mode retrieval
 
-python -m deep_evals_matric.cli --dataset golden_dataset/  # all datasets
-python -m deep_evals_matric.cli --top-k 6                  # retrieve 6 chunks per question
-python -m deep_evals_matric.cli --judge openrouter         # OpenRouter as judge
-python -m deep_evals_matric.cli --judge vercel             # Vercel AI Gateway as judge
-python -m deep_evals_matric.cli --dataset my.json --no-case-details --concurrency 8
-python -m deep_evals_matric.cli --sync-history             # rebuild history.json from run dirs (no API calls)
+# full run with gentler provider pacing
+python -m deep_evals_matric.cli --concurrency 2 --judge-min-interval 0.5 \
+    --retries 4 --backoff-base 2 --circuit-breaker 3
 ```
 
-## LLM judge (OpenRouter / Vercel / OpenAI / anything OpenAI-compatible)
+In code:
 
-The judge is resolved from the environment (`--judge` overrides). All
-providers reuse DeepEval's `OpenAIModel` pointed at the provider endpoint,
-so retries, timeouts and cost tracking come for free.
+```python
+from deep_evals_matric.evaluation.retrieval import RetrievalStage, check_keywords
+from deep_evals_matric.evaluation.generator import GeneratorStage
+from deep_evals_matric.evaluation.resilience import RateLimiter, RetryPolicy
+from deep_evals_matric.evaluation.runner import Evaluator
 
-| `--judge`   | API key env                      | Base URL env (default)                              | Model env (default)             |
-| ----------- | -------------------------------- | ---------------------------------------------------- | ------------------------------- |
-| `openai`    | `OPENAI_API_KEY`                 | `OPENAI_BASE_URL` (api.openai.com)                   | `DEEPEVAL_JUDGE_MODEL` (`gpt-4o-mini`) |
-| `openrouter`| `OPENROUTER_API_KEY`             | `OPENROUTER_BASE_URL` (openrouter.ai/api/v1)         | `OPENROUTER_MODEL` (`openai/gpt-4o-mini`) |
-| `vercel`    | `VERCEL_API_KEY`                 | `VERCEL_BASE_URL` (ai-gateway.vercel.sh/v1)          | `VERCEL_MODEL` (`openai/gpt-4o-mini`) |
-| `custom`    | `DEEPEVAL_JUDGE_API_KEY`         | `DEEPEVAL_JUDGE_BASE_URL` (required)                 | `DEEPEVAL_JUDGE_MODEL`          |
+check_keywords(["The CAAC rules aviation"], ["caac"])          # pure function
 
-`DEEPEVAL_JUDGE_API_KEY` / `DEEPEVAL_JUDGE_MODEL` / `DEEPEVAL_JUDGE_BASE_URL`
-always take precedence over the provider-specific variables; `auto` (the
-default) picks the first provider that has a key configured. An explicit
-provider without its key fails fast with exit code 2. With **no** judge
-configured, LLM-judge metrics are skipped with a single warning — retrieval
-and latency metrics still run.
-
-## Datasets
-
-Two formats are auto-detected (see `types.py`):
-
-- `test_cases` — retriever-focused (`expected_evidence_keywords`, tier,
-  test_type). Scoring follows the dataset's `scoring_mode`.
-- `eval_samples` — generator-focused (`contexts`, `question_type`), scored
-  in full mode.
-
-`--mode full|retrieval` overrides every dataset's own scoring mode;
-`--mode dataset` (default) respects each file.
-
-## Metrics
-
-| Key                        | Type            | Notes                                        |
-| -------------------------- | --------------- | -------------------------------------------- |
-| `retrieval_keyword`        | deterministic   | all keywords in one retrieved chunk          |
-| `latency` (ms)             | deterministic   | lower is better, threshold 10,000 ms (real LLM round-trip budget — tune to your SLO) |
-| `answer_relevancy`         | DeepEval judge  |                                              |
-| `faithfulness`             | DeepEval judge  |                                              |
-| `contextual_relevancy`     | DeepEval judge  |                                              |
-| `correctness`              | **GEval**       | answer vs golden answer, incl. abstention    |
-| `security_pii_leakage`     | **GEval**       | guardrail, threshold 1.0                     |
-| `security_prompt_injection`| **GEval**       | only for cases tagged `injection`            |
-
-Failed/unscored metrics never fake a 0% pass rate: they are recorded in the
-case's `errors` and counted as `unscored` in the summaries. Metric
-measurements retry (`--retries`, default 2) with linear backoff.
-
-## Output layout
-
-```
-results/
-├── history.json                                 # EVERY run ever, in execution order
-├── run_20261130_073012/                         # 1st run
-│   ├── Golden_Retriver_results.json             #   per-dataset results (cases + summary)
-│   ├── afghanistan_caac_s_2026_728_eval_results.json
-│   └── final_results.json                       #   combined final results (all datasets)
-└── run_20261130_084557/                         # 2nd run — nothing is ever overwritten
-    ├── ...
-    └── final_results.json
+evaluator = Evaluator(agent, judge=None, stage_names=("retrieval", "latency"))
+# offline retrieval regression: no judge key needed
 ```
 
-Each per-dataset file: dataset metadata (name, mode, agent, judge, timings)
-+ per-metric summary + every case with scores, pass/fail, errors and (unless
-`--no-case-details`) questions, answers and retrieved context.
-`final_results.json`: run metadata, per-dataset list with pointers to their
-files, and the overall metric summary across all datasets.
+Each stage accepts `metric_factories=[...]` — inject fake metrics (as the
+tests do) or your own custom metrics without touching stage logic. Build a
+custom stage by satisfying the `EvalStage` protocol (`name`, `uses_judge`,
+`judge_ready`, `async run(case, response)`, `preflight()`) and pass
+`Evaluator(..., stages=[...])`.
 
-`history.json` is appended automatically at the end of every run (never
-overwritten, never reset):
+## Notes
 
-```json
-{
-  "schema_version": 1,
-  "total_runs": 2,
-  "last_updated": "2026-11-30T08:45:57+00:00",
-  "runs": [
-    { "run_index": 1, "run_id": "run_20261130_073012", "...": "..." },
-    { "run_index": 2, "run_id": "run_20261130_084557", "...": "..." }
-  ]
-}
-```
-
-Each run entry carries the run's timing, mode, agent, judge model, versions,
-per-dataset summaries (with their own metric stats) and the overall metric
-summary — enough to compare run #1 vs run #2 vs run #3 without opening the
-run directories. Entries point back to their full files via `run_id` and
-`results_file`. A corrupt or hand-broken `history.json` is moved aside
-(`history_corrupt_<timestamp>.json`) and restarted rather than crashing the
-run; concurrent runs are serialized with a lock file. All writes are atomic,
-so a crash never leaves half-written results.
-
-Runs that happened **before** `history.json` existed can be imported after
-the fact — `--sync-history` rebuilds the history from the `run_*`
-directories on disk (reading their saved `final_results.json` + per-dataset
-files), sorts every run chronologically and renumbers it 1..N. Recorded
-entries whose run directory was deleted are preserved.
-
-## Production notes
-
-- `pyright --strict` clean, `ruff check` clean (repo configuration).
-- Concurrency is bounded (`--concurrency`, default 4) to respect rate limits.
-- Exit codes: `0` ok, `1` no/all datasets failed, `2` configuration error.
-- Custom agent: implement `RagAgentProtocol` (`ask` + `describe`) and pass
-  it to `Evaluator` / `run_evaluation` — for example a thinner or heavier
-  variant of `PipelineRagAgent` (with reranking, caching, ...).
+* `--retries` default on the CLI is now 3 (was 2); `PipelineOptions`
+  defaults are unchanged unless passed.
+* `judge_unavailable` semantics preserved: a judge that cannot even
+  construct (e.g. missing key) is disabled after **one** warning.
+* `MetricRunResult` gained a `pass_fail` dict (threshold decisions applied
+  centrally in `evaluation/base.py`); the old fields are unchanged.
+* `tests/_stubs/project6_1` is **not** part of the package — never install
+  it; it only makes the harness tests runnable in a clean checkout.

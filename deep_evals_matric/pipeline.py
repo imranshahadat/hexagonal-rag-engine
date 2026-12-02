@@ -3,6 +3,12 @@
 For every dataset file this runs the agent, evaluates the responses, saves
 that file's own JSON results, and finally writes the combined
 ``final_results.json`` for the whole run.
+
+Judge-provider resilience knobs travel on :class:`PipelineOptions`
+(backoff, judge rate limiting, circuit breaker, stage selection) and are
+handed to the stage-based :class:`~deep_evals_matric.evaluation.runner.Evaluator`;
+see :mod:`~deep_evals_matric.evaluation.resilience` for how they stop the
+429/503 death spiral.
 """
 
 from __future__ import annotations
@@ -19,6 +25,7 @@ from deepeval.models import DeepEvalBaseLLM
 
 from .agents import RagAgentProtocol
 from .config import HARNESS_VERSION
+from .evaluation.resilience import RateLimiter, RetryPolicy
 from .evaluator import Evaluator
 from .metrics import aggregate_results
 from .results import (
@@ -50,6 +57,13 @@ class PipelineOptions:
     max_concurrency: int = 4
     max_retries: int = 2
     include_case_details: bool = True
+    # Judge resilience (see evaluation/resilience.py):
+    backoff_base: float = 1.0  # first retry delay; doubles each attempt
+    backoff_max: float = 20.0  # ceiling for one backoff wait
+    circuit_breaker_threshold: int = 3  # consecutive all-fail cases -> skip judge (0 = never)
+    judge_min_interval: float = 0.0  # seconds between judge metric starts (RPM cap)
+    judge_max_in_flight: int = 0  # concurrent judge measurements (0 = unbounded)
+    stage_names: tuple[str, ...] | None = None  # None = all stages
 
 
 @dataclass
@@ -77,13 +91,29 @@ async def run_evaluation(
     run_dir = new_run_dir(opts.results_dir)
     judge_name = _judge_model_name(judge)
     logger.info(
-        "Starting evaluation run: %d dataset(s), judge=%s",
+        "Starting evaluation run: %d dataset(s), judge=%s, stages=%s",
         len(dataset_paths),
         judge_name or "none (judge metrics skipped)",
+        " ".join(opts.stage_names) if opts.stage_names else "all",
     )
 
+    policy = RetryPolicy(
+        max_retries=opts.max_retries,
+        base_delay=opts.backoff_base,
+        max_delay=opts.backoff_max,
+        circuit_breaker_threshold=opts.circuit_breaker_threshold,
+    )
+    limiter = RateLimiter(
+        min_interval=opts.judge_min_interval, max_in_flight=opts.judge_max_in_flight
+    )
     evaluator = Evaluator(
-        agent, judge, max_concurrency=opts.max_concurrency, max_retries=opts.max_retries
+        agent,
+        judge,
+        max_concurrency=opts.max_concurrency,
+        max_retries=opts.max_retries,
+        policy=policy,
+        rate_limiter=limiter,
+        stage_names=opts.stage_names,
     )
 
     file_records: list[FileRecord] = []

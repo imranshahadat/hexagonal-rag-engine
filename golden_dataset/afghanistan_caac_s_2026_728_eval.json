@@ -1,15 +1,105 @@
 {
   "dataset_name": "afghanistan_caac_s_2026_728_eval",
-  "description": "Golden evaluation dataset (v2, harder) for testing RAG generator faithfulness and answer relevance based on UN report S/2026/728. Includes multi-hop, numeric-reasoning, and abstention (unanswerable) samples. Abstention samples test the strict 'answer only from context' guardrail.",
+  "description": "Golden evaluation dataset (v3, corrected) for testing RAG generator faithfulness and answer relevance based on UN report S/2026/728. All ground truths verified against the actual document. Includes multi-hop, numeric-reasoning, and abstention (unanswerable) samples.",
   "eval_samples": [
     {
       "id": "eval_001",
       "question": "What is the reporting period covered by the Secretary-General's report S/2026/728 on children and armed conflict in Afghanistan?",
       "ground_truth": "The reporting period covers 1 January 2023 through 31 December 2025.",
       "contexts": [
-        "Reporting period: 1 January 2023–31 December 2025"
+        "Reporting period: 1 January 2023–31 December 2025",
+        "The present report, prepared pursuant to Security Council resolution 1612 (2005) and subsequent resolutions, covers the period from 1 January 2023 to 31 December 2025."
       ],
       "question_type": "extraction"
+    },
+    {
+      "id": "eval_002",
+      "question": "Which previous Security Council report does document S/2026/728 follow, and what time period did that previous report cover?",
+      "ground_truth": "It follows report S/2023/893, which covered the period from 1 January 2021 through 31 December 2022.",
+      "contexts": [
+        "Previous report: S/2023/893",
+        "The previous country specific report covered a two-year period only, from 1 January 2021 to 31 December 2022. As this report covers a three-year period, from 1 January 2023 to 31 December 2025, the comparative data used cover the preceding three years, from 1 January 2020 to 31 December 2022."
+      ],
+      "question_type": "extraction"
+    },
+    {
+      "id": "eval_003",
+      "question": "Under what primary resolution mandate is the report on children and armed conflict in Afghanistan published, and what mechanism did that resolution establish?",
+      "ground_truth": "The report is published under Security Council resolution 1612 (2005), which established the monitoring and reporting mechanism (MRM) on grave violations against children in situations of armed conflict.",
+      "contexts": [
+        "Mandate source: S/RES/1612 (2005)",
+        "The present report, submitted pursuant to Security Council resolution 1612 (2005) and subsequent resolutions, is the seventh report of the Secretary-General on children and armed conflict in Afghanistan.",
+        "Security Council resolution 1612 (2005) and follows guidelines of the monitoring and reporting mechanism on children and armed conflict."
+      ],
+      "question_type": "metadata"
+    },
+    {
+      "id": "eval_004",
+      "question": "What is the official document symbol and date of distribution for this report?",
+      "ground_truth": "The document symbol is S/2026/728, and it was distributed on 10 September 2026.",
+      "contexts": [
+        "United Nations | S/2026/728 | Security Council | Distr.: General | 10 September 2026"
+      ],
+      "question_type": "metadata"
+    },
+    {
+      "id": "eval_005",
+      "question": "How many grave violations against children did the Country Task Force on Monitoring and Reporting verify during the reporting period, and how many children were affected?",
+      "ground_truth": "The CTFMR verified 4,582 grave violations affecting 1,993 children (1,658 boys, 324 girls, 11 sex unknown) during the reporting period of 1 January 2023 to 31 December 2025.",
+      "contexts": [
+        "During the reporting period, the country task force verified 4,582 grave violations against 1,993 children (1,658 boys, 324 girls, 11 sex unknown) from a few months old to the age of 17, representing a 38 per cent decrease in grave violations compared to the preceding three-year period."
+      ],
+      "question_type": "extraction"
+    },
+    {
+      "id": "eval_006",
+      "question": "By what percentage did the total number of verified grave violations change compared with the preceding three-year period, and what was the most common violation type during the reporting period?",
+      "ground_truth": "Grave violations decreased by 38 per cent compared to the preceding three-year period. The most common violation was the denial of humanitarian access, which increased sharply by 189 per cent with 2,241 incidents.",
+      "contexts": [
+        "During the reporting period, the country task force verified 4,582 grave violations against 1,993 children, representing a 38 per cent decrease in grave violations compared to the preceding three-year period.",
+        "The most verified violation was the denial of humanitarian access, which increased sharply by 189 per cent compared with the preceding three-year period, with 2,241 incidents compared with 775."
+      ],
+      "question_type": "multi_hop"
+    },
+    {
+      "id": "eval_007",
+      "question": "Which armed actor was responsible for the largest number of attacks on schools during the reporting period, and how many such attacks were attributed to it?",
+      "ground_truth": "The Taliban was responsible for the largest number of attacks on schools, with 146 of the 163 verified attacks attributed to it (nearly 90 per cent).",
+      "contexts": [
+        "The country task force verified 163 attacks on schools and protected persons: 60 in 2023, 48 in 2024 and 55 in 2025. Nearly 90 per cent of the attacks were attributed to the Taliban (146), followed by unidentified perpetrators (15) and AFF (1). One incident was attributed to the Pakistan armed forces."
+      ],
+      "question_type": "multi_hop"
+    },
+    {
+      "id": "eval_008",
+      "question": "How many boys were verified as recruited and used by parties to the conflict during the reporting period, and by which actor were they all recruited?",
+      "ground_truth": "557 boys were verified as recruited and used, all by the Taliban. This represented an 81 per cent increase compared with the previous reporting period (308).",
+      "contexts": [
+        "The country task force verified the recruitment and use of 557 boys, some as young as 12 years old, all by the Taliban. Of these, 342 boys were verified as having been recruited in 2023, 11 in 2024 and 204 in 2025.",
+        "The number of cases of recruitment and use (557) increased by 81 per cent compared with the previous reporting period (308) and amounted to 12 per cent of the total violations."
+      ],
+      "question_type": "reasoning"
+    },
+    {
+      "id": "eval_009",
+      "question": "How many of the schools damaged in attacks during the reporting period were rebuilt or reopened by 31 December 2025?",
+      "ground_truth": "I do not have enough information in the provided context to answer this question.",
+      "contexts": [
+        "The country task force verified 163 attacks on schools and protected persons: 60 in 2023, 48 in 2024 and 55 in 2025.",
+        "Incidents included interference in education-related activities (54), threats and attacks against protected personnel, as well as their arrest and detention (48), schools being attacked and damaged (44) and forced closure of education facilities (17)."
+      ],
+      "question_type": "abstention"
+    },
+    {
+      "id": "eval_010",
+      "question": "How many months does the reporting period of S/2026/728 span, and does any part of it overlap with the reporting period of the previous report, S/2023/893?",
+      "ground_truth": "The reporting period spans 36 months (three full years, 1 January 2023–31 December 2025). It does not overlap with the previous report's period (1 January 2021–31 December 2022); the two periods are consecutive with no overlap.",
+      "contexts": [
+        "Reporting period: 1 January 2023–31 December 2025",
+        "Previous report: S/2023/893",
+        "The previous country specific report covered a two-year period only, from 1 January 2021 to 31 December 2022. As this report covers a three-year period, from 1 January 2023 to 31 December 2025, the comparative data used cover the preceding three years, from 1 January 2020 to 31 December 2022."
+      ],
+      "question_type": "reasoning"
     }
   ]
 }

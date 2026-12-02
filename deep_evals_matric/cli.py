@@ -8,6 +8,16 @@ The agent under evaluation is always the real pipeline (``PipelineRagAgent``):
 the configured embedding provider, the configured Qdrant vector store with
 the ingested documents, and the configured chat LLM. Exit codes: 0 =
 success, 1 = no data / all datasets failed, 2 = configuration error.
+
+Rate-limit / 503 knobs (see ``deep_evals_matric.evaluation.resilience``):
+``--backoff-base``/``--backoff-max`` shape the exponential retry backoff,
+``--judge-min-interval`` caps judge calls per minute, and the circuit
+breaker (--circuit-breaker) skips judge metrics after repeated provider
+failure instead of retrying into a dead endpoint for every case.
+
+Stage selection (``--stages retrieval,latency``) runs a slice of the
+evaluation in isolation — retrieval and latency need no judge LLM, so they
+can be regression-tested without provider quota.
 """
 
 from __future__ import annotations
@@ -21,6 +31,7 @@ from pathlib import Path
 from .agents import RagAgentProtocol
 from .bootstrap import build_default_agent
 from .config import EvalConfigError, JudgeConfig
+from .evaluation.runner import STAGE_NAMES
 from .judge import create_judge
 from .pipeline import PipelineOptions, run_evaluation
 from .reporter import print_file_summary, print_final_summary, print_history_note
@@ -80,7 +91,48 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--concurrency", type=int, default=4, help="Max cases evaluated in parallel"
     )
-    parser.add_argument("--retries", type=int, default=2, help="Attempts per metric measurement")
+    parser.add_argument(
+        "--retries", type=int, default=3, help="Attempts per judge metric measurement"
+    )
+    parser.add_argument(
+        "--backoff-base",
+        type=float,
+        default=1.0,
+        help="First retry delay in seconds; doubles on every attempt (429/5xx only)",
+    )
+    parser.add_argument(
+        "--backoff-max",
+        type=float,
+        default=20.0,
+        help="Ceiling for a single backoff wait in seconds",
+    )
+    parser.add_argument(
+        "--judge-min-interval",
+        type=float,
+        default=0.0,
+        help="Minimum seconds between judge metric starts (RPM cap, 60/interval)",
+    )
+    parser.add_argument(
+        "--judge-max-in-flight",
+        type=int,
+        default=0,
+        help="Max concurrent judge measurements (0 = bounded by --concurrency only)",
+    )
+    parser.add_argument(
+        "--circuit-breaker",
+        type=int,
+        default=3,
+        help="Disable judge metrics after N consecutive cases with no judge "
+        "scores (0 = keep retrying for every case)",
+    )
+    parser.add_argument(
+        "--stages",
+        type=str,
+        default=None,
+        metavar="LIST",
+        help="Comma-separated stage subset/order to run: " + ",".join(STAGE_NAMES)
+        + " (default: all). retrieval+latency need no judge",
+    )
     parser.add_argument(
         "--no-case-details",
         action="store_true",
@@ -88,6 +140,21 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--verbose", action="store_true", help="Enable debug logging")
     return parser
+
+
+def _parse_stages(raw: str | None) -> tuple[str, ...] | None:
+    """Parse the ``--stages`` list; None = run every stage."""
+    if raw is None:
+        return None
+    names = tuple(name.strip().lower() for name in raw.split(",") if name.strip())
+    if not names:
+        raise EvalConfigError("--stages is empty; valid stages: " + ", ".join(STAGE_NAMES))
+    unknown = [name for name in names if name not in STAGE_NAMES]
+    if unknown:
+        raise EvalConfigError(
+            f"Unknown stage(s) {unknown}; valid stages: {', '.join(STAGE_NAMES)}."
+        )
+    return names
 
 
 def _expand_datasets(values: list[Path] | None) -> list[Path]:
@@ -123,6 +190,12 @@ async def _run(args: argparse.Namespace) -> int:
             return 1
         return 0
 
+    try:
+        stage_names = _parse_stages(args.stages)
+    except EvalConfigError as exc:
+        logger.error("Stage selection error: %s", exc)
+        return 2
+
     datasets = _expand_datasets(args.dataset)
     if not datasets:
         logger.error("No dataset files found.")
@@ -151,6 +224,12 @@ async def _run(args: argparse.Namespace) -> int:
         max_concurrency=args.concurrency,
         max_retries=args.retries,
         include_case_details=not args.no_case_details,
+        backoff_base=args.backoff_base,
+        backoff_max=args.backoff_max,
+        circuit_breaker_threshold=args.circuit_breaker,
+        judge_min_interval=args.judge_min_interval,
+        judge_max_in_flight=args.judge_max_in_flight,
+        stage_names=stage_names,
     )
 
     pipeline = await run_evaluation(datasets, agent, judge, options=options)

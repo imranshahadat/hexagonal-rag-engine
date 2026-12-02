@@ -41,6 +41,14 @@ if str(_SRC) not in sys.path:
 from project6_1.core.config.settings import AppSettings, get_settings  # noqa: E402
 from project6_1.core.exceptions.base import APIKeyMissingError  # noqa: E402
 from project6_1.core.exceptions.llm import LLMError  # noqa: E402
+from project6_1.core.security.guard import (  # noqa: E402
+    UNTRUSTED_BEGIN,
+    UNTRUSTED_END,
+    UNTRUSTED_RULE,
+    WITHHELD_NOTE,
+    redact_secrets,
+    sanitize_chunks,
+)
 from project6_1.domains.interfaces.embed.base import BaseEmbed  # noqa: E402
 from project6_1.domains.interfaces.llm.base import BaseLLM, Message  # noqa: E402
 from project6_1.domains.interfaces.query_summarizer.base import (  # noqa: E402
@@ -193,16 +201,24 @@ class RagChat:
         else:
             results = results[: self.top_k]
 
-        # 6) answer with the LLM, grounded in the retrieved chunks
+        # 6) answer with the LLM, grounded in the retrieved chunks.
+        # Chunks are scanned first (injected-instruction text withheld) and
+        # framed as untrusted data, so a poisoned document cannot steer the
+        # model just by sitting in the context.
+        chunks = sanitize_chunks([r["text"] for r in results])
+        withheld = sum(1 for chunk in chunks if chunk == WITHHELD_NOTE)
+        if withheld:
+            stats.append(f"guard: {withheld} chunk(s) withheld")
         context = "\n\n---\n\n".join(
-            f"[{i + 1}] ({self._source_label(r['metadata'])})\n{r['text']}"
-            for i, r in enumerate(results)
+            f"[{i + 1}] ({self._source_label(r['metadata'])})\n{chunk}"
+            for i, (r, chunk) in enumerate(zip(results, chunks, strict=True))
         )
         system = (
             "Answer the user's question using ONLY the context below. "
             "Cite sources like [1], [2] when you use them. If the context "
-            "does not contain the answer, say so plainly.\n\n"
-            f"Context:\n{context}"
+            "does not contain the answer, say so plainly. "
+            f"{UNTRUSTED_RULE}\n\n"
+            f"{UNTRUSTED_BEGIN}\n{context}\n{UNTRUSTED_END}"
         )
         messages: list[Message] = [
             Message(role="system", content=system),
@@ -244,6 +260,9 @@ class RagChat:
         stats: list[str],
     ) -> str:
         """Assemble the final terminal output for one turn."""
+        # Last line of defence: an answer must never echo a credential,
+        # even one that survived inside a cached reply.
+        answer = redact_secrets(answer)
         lines = [answer]
         if self.show_sources and results:
             lines.append("\n  sources:")

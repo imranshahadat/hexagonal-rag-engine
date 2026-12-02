@@ -1,0 +1,43 @@
+{
+  "username": "imranshahadat",
+  "name": "Imran Shahadat",
+  "role": "FILL_ME: e.g. AI / Backend Engineer (Python)",
+  "tagline": "FILL_ME: one line about what you do",
+  "location": "FILL_ME: city, country",
+  "email": "FILL_ME: your public contact email",
+  "availability": "FILL_ME: e.g. Open to AI/LLM engineering roles",
+  "open_to_work": true,
+  "bio": "FILL_ME: 2-3 sentences about your background and focus areas.",
+  "skills": {
+    "languages": ["Python 3.12", "FILL_ME: other languages"],
+    "llm_engineering": [
+      "Multi-provider LLM integration (OpenAI, OpenRouter, Gemini, Cohere, Vercel)",
+      "RAG ingestion pipelines",
+      "Semantic caching with Redis",
+      "Vector databases (Qdrant)"
+    ],
+    "architecture": [
+      "Hexagonal architecture (ports & adapters)",
+      "SOLID / DRY design",
+      "Typed Python (pyright strict)"
+    ],
+    "devops": ["Docker", "docker compose", "uv", "pytest", "MCP servers"]
+  },
+  "highlights": [
+    "Author of llm_fabric_errors - a hexagonal-architecture LLM fabric with multi-provider support, a RAG ingestion pipeline, Redis semantic caching and Qdrant vector storage, all under pyright-strict typing.",
+    "FILL_ME: add 2-4 more career highlights."
+  ],
+  "projects": [
+    {
+      "repo": "llm_fabric_errors",
+      "what": "LLM fabric with strict separation between business logic and providers",
+      "stack": ["Python 3.12", "Qdrant", "Redis", "Docker"],
+      "why_it_matters": "FILL_ME: one line on the problem it solves"
+    }
+  ],
+  "links": {
+    "github": "https://github.com/imranshahadat",
+    "linkedin": "FILL_ME: linkedin url",
+    "portfolio": "FILL_ME: optional site url"
+  }
+}

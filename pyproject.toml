@@ -30,6 +30,9 @@ dependencies = [
     "deepeval>=4.3.6",
     "pyright>=1.1.414",
     "confident-ai>=0.3.0",
+    "mcp>=2.3.0",
+    "httpx>=0.29.0",
+    "fastmcp>=4.1.6",
 ]
 
 [project.optional-dependencies]

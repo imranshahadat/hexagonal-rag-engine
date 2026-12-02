@@ -13,16 +13,22 @@ Two security controls apply to every staged file:
   never write outside the upload directory;
 * binary formats with a fixed file signature (PDF, OOXML zip) have their
   magic bytes verified, so an ``.exe`` renamed to ``.pdf`` is rejected
-  instead of trusting the spoofable extension alone.
+  instead of trusting the spoofable extension alone;
+* URL sources are only fetched over https from public hosts (every
+  redirect hop re-checked), so the upload path cannot be pointed at
+  internal services or cloud metadata endpoints.
 """
 
 from __future__ import annotations
 
+import ipaddress
 import shutil
+import socket
 import uuid
 from pathlib import Path
+from typing import Any
 from urllib.parse import urlparse
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from ....core.config.settings import AppSettings, get_settings
 from ....core.exceptions.ingestion import (
@@ -209,7 +215,11 @@ def _stage_url(
     upload_dir: Path,
     max_bytes: int,
 ) -> SourceFile:
-    """Download a URL into the upload directory and stage it."""
+    """Download a URL into the upload directory and stage it.
+
+    Only https URLs on public hosts are fetched — see
+    :func:`validate_url_safety` for the exact rules.
+    """
     name = filename or Path(urlparse(url).path).name or "download.bin"
     file_type = suffix_of(name)
     if file_type not in LOADER_REGISTRY:
@@ -218,14 +228,80 @@ def _stage_url(
             f"supported: {sorted(LOADER_REGISTRY)}"
         )
 
+    validate_url_safety(url)
     request = Request(url, headers={"User-Agent": "project6-1-ingest/0.1"})  # noqa: S310
     try:
-        with urlopen(request, timeout=30) as response:  # noqa: S310
+        with _OPENER.open(request, timeout=30) as response:
             data = response.read(max_bytes + 1 if max_bytes else None)
     except OSError as error:
         raise UploadStagingError(f"Could not download {url}: {error}") from error
 
     return _stage_bytes(data, name, upload_dir, max_bytes)[0]
+
+
+# Host names that must never be fetched even though they technically
+# resolve: internal service naming conventions and the cloud metadata
+# endpoints (AWS/GCP/Oracle). A request here would return internal
+# content, which is exactly what an SSRF probe wants.
+_LOCAL_HOST_NAMES = frozenset({"localhost"})
+_LOCAL_HOST_SUFFIXES = (".localhost", ".local", ".internal")
+
+
+def validate_url_safety(url: str) -> None:
+    """Raise :class:`UploadStagingError` unless ``url`` is safe to fetch.
+
+    The rules: https only, no embedded ``user:pass@`` credentials, and a
+    public host — private/reserved IP literals are rejected outright, and
+    DNS names must resolve to public addresses too, so a friendly-looking
+    name cannot mask an internal target. Redirects get the same treatment
+    via :class:`_RedirectGuard`; a single check on the entry URL would be
+    too easy to bypass with one hop.
+    """
+    parsed = urlparse(url)
+    if parsed.scheme != "https":
+        raise UploadStagingError(f"Only https URLs can be fetched, got scheme {parsed.scheme!r}")
+    if parsed.username or parsed.password:
+        raise UploadStagingError(f"URL must not embed credentials: {url}")
+    host = (parsed.hostname or "").strip().lower()
+    if not host:
+        raise UploadStagingError(f"URL has no host to validate: {url}")
+    if not _is_public_host(host):
+        raise UploadStagingError(f"Refusing to fetch a non-public host: {host}")
+
+
+def _is_public_host(host: str) -> bool:
+    """True when ``host`` is a public DNS name or a public IP literal."""
+    if host in _LOCAL_HOST_NAMES or host.endswith(_LOCAL_HOST_SUFFIXES):
+        return False
+    try:
+        addresses = [ipaddress.ip_address(host)]  # IP literal, no DNS needed
+    except ValueError:
+        try:
+            addresses = [
+                ipaddress.ip_address(info[4][0]) for info in socket.getaddrinfo(host, None)
+            ]
+        except (OSError, ValueError):
+            return False  # unresolvable host: fail closed
+    return bool(addresses) and all(address.is_global for address in addresses)
+
+
+class _RedirectGuard(HTTPRedirectHandler):
+    """Redirect handler that re-runs :func:`validate_url_safety` on every hop."""
+
+    def redirect_request(  # stdlib signature, don't slim it down
+        self,
+        req: Request,
+        fp: Any,
+        code: Any,
+        msg: Any,
+        headers: Any,
+        newurl: str,
+    ) -> Request | None:
+        validate_url_safety(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+_OPENER = build_opener(_RedirectGuard())
 
 
 def _check_size(size: int, name: str, max_bytes: int) -> None:

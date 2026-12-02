@@ -226,6 +226,52 @@ class AppSettings(_Base):
     )
     summarizer_max_words: int = Field(default=30, validation_alias="SUMMARIZER_MAX_WORDS")
 
+    # ---- GitHub MCP Q&A agent (domains/infrastructure/mcp_github) ----
+    # Drives scripts/github_chat.py. GITHUB_PAT must be a *dedicated*
+    # fine-grained token scoped to public repos with Contents read-only —
+    # it is the floor every other guard stands on.
+    github_pat: SecretStr | None = Field(default=None, validation_alias="GITHUB_PAT")
+    github_mcp_url: str = Field(
+        default="https://api.githubcopilot.com/mcp/", validation_alias="GITHUB_MCP_URL"
+    )
+    # Toolsets the server may load; `actions` is deliberately excluded
+    # (workflow logs can embed secrets, and a Q&A bot has no use for them).
+    github_mcp_toolsets: str = Field(
+        default="context,repos,issues,pull_requests", validation_alias="GITHUB_MCP_TOOLSETS"
+    )
+    # Server-side kill switch: when true, the server itself refuses to
+    # expose mutating tools, before any of our code runs.
+    github_mcp_readonly: bool = Field(default=True, validation_alias="GITHUB_MCP_READONLY")
+    # Comma-separated GitHub accounts the agent may touch (first = the
+    # profile shown to visitors). Empty falls back to imranshahadat.
+    github_owner_allowlist: str = Field(
+        default="imranshahadat", validation_alias="GITHUB_OWNER_ALLOWLIST"
+    )
+    # Optional comma-separated repo pin; empty = all of the owner's repos.
+    github_repo_allowlist: str = Field(default="", validation_alias="GITHUB_REPO_ALLOWLIST")
+    github_agent_model: str = Field(
+        default="gemini-1.5-flash", validation_alias="GITHUB_AGENT_MODEL"
+    )
+    # Public mode = visitor-facing: prompt scanner is strict, write tools are
+    # denied outright, every search is re-scoped to the owner's account.
+    mcp_public_mode: bool = Field(default=True, validation_alias="MCP_PUBLIC_MODE")
+
+    @property
+    def github_owner_allowlist_entries(self) -> tuple[str, ...]:
+        """Parsed owner allowlist, in order (first entry is the profile owner)."""
+        return tuple(
+            entry.strip() for entry in self.github_owner_allowlist.split(",") if entry.strip()
+        )
+
+    @property
+    def github_repo_allowlist_entries(self) -> tuple[str, ...] | None:
+        """Parsed repo pin, or None when unset (meaning: all own repos)."""
+        if not self.github_repo_allowlist.strip():
+            return None
+        return tuple(
+            entry.strip() for entry in self.github_repo_allowlist.split(",") if entry.strip()
+        )
+
     @property
     def allowed_metadata_filter_fields(self) -> frozenset[str]:
         """Return the parsed metadata filter allowlist (empty set = filtering off)."""

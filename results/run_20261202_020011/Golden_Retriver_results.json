@@ -1,0 +1,404 @@
+{
+  "source_file": "/Users/imranali/Documents/final/project6/golden_dataset/Golden_Retriver.json",
+  "dataset_name": "Mixed_UN_CAAC_S_2026_728_and_Imran_Ali_CV_Retriever_Eval",
+  "scoring_mode": "retrieval_only",
+  "status": "ok",
+  "agent": {
+    "agent": "PipelineRagAgent",
+    "mode": "dataset",
+    "top_k": 4,
+    "embedder": "CachedEmbed",
+    "vector_store": "QdrantVectorStore",
+    "llm": "VercelRouterLLM"
+  },
+  "judge_model": "deepseek-v4.1-flash:free",
+  "started_at": "2026-12-02T02:00:11+00:00",
+  "finished_at": "2026-12-02T02:02:07+00:00",
+  "duration_seconds": 116.225802,
+  "total_cases": 15,
+  "summary": {
+    "latency": {
+      "key": "latency",
+      "category": "Latency",
+      "display_name": "Latency",
+      "threshold": 10000.0,
+      "average_score": 29271.5674,
+      "pass_rate": 0.4,
+      "total": 15,
+      "passed": 6,
+      "unscored": 0
+    },
+    "retrieval_keyword": {
+      "key": "retrieval_keyword",
+      "category": "Retriever (dataset)",
+      "display_name": "Retrieval Keyword",
+      "threshold": 1.0,
+      "average_score": 0.9286,
+      "pass_rate": 0.9286,
+      "total": 14,
+      "passed": 13,
+      "unscored": 0
+    }
+  },
+  "cases": [
+    {
+      "case_id": "M01",
+      "tier": "A_verbatim_single_fact",
+      "test_type": "Direct Entity & Role Lookup",
+      "question": "What is the official title of the UN official who met with a Taliban representative in Doha in December 2025?",
+      "expected_answer": "Special Representative of the Secretary-General for Children and Armed Conflict.",
+      "actual_answer": "",
+      "latency_ms": 8888.025733999939,
+      "context": [
+        "S/2026/728\n50. I acknowledge the engagement between the Taliban and the United Nations,\nresulting in the release of 576 boys and their enrolment in reintegration programmes.\nI note the engagement of the Taliban with my Special Representative for Children and\nArmed Conflict in Doha in December 2025. I urge the Taliban to adopt measures to\nend and prevent grave violations against children, including by immediately releasing\nchildren from their ranks, in cooperation with the United Nations. I call upon the\nTaliban to define a child as every human being below the age of 18 years, develop\nstandardized age assessment procedures in line with international standards and\nestablish child protection units at recruitment centres, and to fully respect the\nOptional Protocol to the Convention on the Rights of the Child on the involvement of\nchildren in armed conflict, to which Afghanistan is a Party.\n51. I call upon the Taliban to take the steps necessary to ensure that those who\ncommit grave violations against children are held accountable in accordance with\ninternational law.\n52. I am concerned about the deprivation of liberty of children on national security-",
+        "observed from 2024 to 2025 followed local engagement from the United Nations with\nthe Taliban on the release of children from the ranks of their forces. Violations\n__________________\n3  United Nations Children’s Fund (UNICEF), “UNICEF in Afghanistan: annual report 2025”.\n4  Office of the United Nations High Commissioner for Refugees (UNHCR), Afghanistan situation\nupdate, March 2026.\n5  The previous country specific report covered a two-year period only, from 1 January 2021 to\n31 December 2022. As this report covers a three-year period, from 1 January 2023 to\n31 December 2025, the comparative data used cover the preceding three years, from 1 January\n2020 to 31 December 2022.\n26-13343\n4/12",
+        "laws and policies, including formal justice mechanisms addressing children in\nconflict with the law, as well as adequate support services, remained a significant\nchallenge. As a result, prospects for formal accountability and access to justice for\nchild victims remained limited. Children have not been exempted from corporal\npunishment, including public flogging.\n42. At the provincial and local levels, opportunities to engage in dialogue with the\nde facto authorities, particularly on child recruitment and use, continued to be seized,\nbut these efforts have been constrained by the periodic rotation of personnel of\nauthorities at all levels, from provincial and district governors to local chiefs of\npolice, military commanders and heads of local intelligence offices, among other key\npositions.\n43. In December 2025, the Special Representative of the Secretary-General for\nChildren and Armed Conflict met with a Taliban representative in Doha and discussed\nthe situation of children affected by armed conflict in Afghanistan. Engagement is\nongoing.\nC. Release of children and programmatic response\n44. In line with the decree issued by the de facto Ministry of Defence in May 2022",
+        "well as restricting women and children’s access to basic services. On 7 September\n2025, the de facto authorities started to strictly enforce restrictions on access to\nUnited Nations offices countrywide for Afghan women personnel of the United\nNations, in line with a previous ban of April 2023 and the expanded application of\nthe letter of December 2022. As a result, women aid workers were removed from\nassisting Afghan returnees at the Islam Qala border crossing in Herat Province in\nNovember 2025. These developments have severely curtailed the movement of\nwomen, affecting their participation in humanitarian response efforts, and have\nundermined access to basic services for women and girls, as well as for returnees, in\naddition to leading the United Nations to suspend some of its humanitarian\noperations.\n7.\nThe overall security situation remained generally stable. Security incidents\nlinked to armed groups occurred but did not seriously threaten the Taliban’s control\nof territory. While Islamic State in Iraq and the Levant-Khorasan (ISIL-K) carried out\nattacks against Taliban personnel, civilians and foreign nationals, attacks by the"
+      ],
+      "scores": {
+        "retrieval_keyword": 1.0,
+        "latency": 8888.025733999939
+      },
+      "pass_fail": {
+        "retrieval_keyword": true,
+        "latency": true
+      },
+      "errors": {}
+    },
+    {
+      "case_id": "M02",
+      "tier": "B_entity_attribution",
+      "test_type": "Cross-Axis Attribution",
+      "question": "Which group carried out the 557 verified cases of child recruitment and use?",
+      "expected_answer": "The Taliban.",
+      "actual_answer": "",
+      "latency_ms": 3774.388601000055,
+      "context": [
+        "(497), central (485), north-eastern (462) and central highlands (187) regions. Most\nverified violations were attributed to the Taliban (3,180), followed by unidentified\nperpetrators (1,202), ISIL-K (30), National Resistance Front (NRF) (7) and the\nAfghanistan Freedom Front(1). A total of 162 grave violations were attributed to\nPakistan armed forces. Ten children were affected by multiple violations, notably\nabduction and sexual violence (4), sexual violence and maiming (3), sexual violence\nand killing (2) and abduction and killing (1).\nA. Recruitment and use\n12. The country task force verified the recruitment and use of 557 boys, some as\nyoung as 12 years old, all by the Taliban. Of these, 342 boys were verified as having\nbeen recruited in 2023, 11 in 2024 and 204 in 2025. The decrease observed from 2023\nto 2024 can be explained by sensitivities and safety concerns by the victims and\nfamilies that contributed to underreporting while the increase in verified cases\nobserved from 2024 to 2025 followed local engagement from the United Nations with\nthe Taliban on the release of children from the ranks of their forces. Violations\n__________________",
+        "decreased over the reporting period: 1,865 in 2023; 1,647 in 2024; 1,070 in 2025. The\nmost verified violation was the denial of humanitarian access, which increased\nsharply by 189 per cent compared with the preceding three-year period, with 2,241\nincidents compared with 775. The killing and maiming of children accounted for 31\nper cent of verified incidents, with a total of 1,415 children killed (446) and maimed\n(969) during the reporting period. The number of cases of recruitment and use (557)\nincreased by 81 per cent compared with the previous reporting period (308) and\namounted to 12 per cent of the total violations. Concerns remained regarding elevated\nnumbers of attacks on schools (163) and hospitals (175), including attacks on\nprotected persons in relation to schools and hospitals.\n11. The southern region accounted for the highest number of verified violations\n(1,023), followed by northern (718), western (647), eastern (563), south-eastern\n(497), central (485), north-eastern (462) and central highlands (187) regions. Most\nverified violations were attributed to the Taliban (3,180), followed by unidentified",
+        "S/2026/728\noccurred in the northern (353), north-eastern (167), central (17), central highlands\n(15), eastern (3) and south-eastern (2) regions.\n13. Most boys (341) were used in support roles, including 216 used in both combat\nand support roles. Methods of recruitment included persuasion by local leaders,\nrelatives or parents (185) and unknown methods (372). Poverty continued to be a key\ndriver in the recruitment and use of children, given the ongoing economic crisis.\nChildren deprived of liberty for alleged association with armed groups and/or on\nthe basis of charges related to national security\n14. A total of 31 children (29 boys, 2 girls), between the ages of 11 and 17, were\nverified to have been deprived of liberty on national security-related charges and for\nalleged association with ISIL-K and NRF, all by the Taliban. All cases were verified\nin 2023. The country task force could not verify any detentions in 2024 and 2025 due\nto restricted access to such children in detention facilities and juvenile rehabilitation\ncentres.\nB. Killing and maiming\n15. The country task force verified the killing (446) and maiming (969) of 1,415",
+        "centres.\nB. Killing and maiming\n15. The country task force verified the killing (446) and maiming (969) of 1,415\nchildren (1,094 boys, 310 girls, 11 sex unknown); victims ranged in age from only a\nfew months old up to 17: 482 child casualties were verified in 2023, 543 in 2024 and\n390 in 2025. Most child casualties were attributed to unidentified perpetrators\n(1,165), the Taliban (54), ISIL-K (30) and NRF (7). A total of 159 child casualties\nwere attributed to Pakistan armed forces. The southern region remained the most\naffected (355), followed by the south-eastern (267), eastern (227), central (152),\nnorthern (151), western (133), north-eastern (114) and central highlands (16) regions.\n16. Child casualties resulted mainly from explosive ordnance, including explosive\nremnants of war (1,128), which was the leading cause, accounting for 80 per cent of\nall child casualties, followed by cross-border shelling and air strikes by Pakistan\narmed forces (159), gunshot (82), physical assault (30), command-initiated\nimprovised explosive devices6 (10) and hand grenades (6).\n17. Notably, there was a 13 per cent increase in verified child casualties from 2023"
+      ],
+      "scores": {
+        "retrieval_keyword": 1.0,
+        "latency": 3774.388601000055
+      },
+      "pass_fail": {
+        "retrieval_keyword": true,
+        "latency": true
+      },
+      "errors": {}
+    },
+    {
+      "case_id": "M03",
+      "tier": "C_paraphrase",
+      "test_type": "Vocabulary Mismatch — Trend Direction",
+      "question": "Did overall verified grave violations against children go up or down compared to the previous reporting period, and by how much?",
+      "expected_answer": "They decreased by 38%.",
+      "actual_answer": "",
+      "latency_ms": 12074.928753999984,
+      "context": [
+        "decreased over the reporting period: 1,865 in 2023; 1,647 in 2024; 1,070 in 2025. The\nmost verified violation was the denial of humanitarian access, which increased\nsharply by 189 per cent compared with the preceding three-year period, with 2,241\nincidents compared with 775. The killing and maiming of children accounted for 31\nper cent of verified incidents, with a total of 1,415 children killed (446) and maimed\n(969) during the reporting period. The number of cases of recruitment and use (557)\nincreased by 81 per cent compared with the previous reporting period (308) and\namounted to 12 per cent of the total violations. Concerns remained regarding elevated\nnumbers of attacks on schools (163) and hospitals (175), including attacks on\nprotected persons in relation to schools and hospitals.\n11. The southern region accounted for the highest number of verified violations\n(1,023), followed by northern (718), western (647), eastern (563), south-eastern\n(497), central (485), north-eastern (462) and central highlands (187) regions. Most\nverified violations were attributed to the Taliban (3,180), followed by unidentified",
+        "The report provides an overview of the trends of the six grave violations\ncommitted against children in Afghanistan and the context in which they took place,\nand identifies perpetrators, when possible. It also highlights progress and challenges\nin ending and preventing these violations and provides a series of recommendations\nto strengthen action for the protection of children affected by armed conflict in\nAfghanistan.\n26-13343 (E)    210926\n*2613343*",
+        "S/2026/728\nI. Introduction\n1.\nThe present report, prepared pursuant to Security Council resolution 1612\n(2005) and subsequent resolutions, covers the period from 1 January 2023 to\n31 December 2025 and provides trends and patterns of the six grave violations\ncommitted against children by parties to the conflict in Afghanistan, as well as\nprogress made and challenges with regard to dialogue with parties to the conflict since\nthe previous report (S/2023/893) and the adoption by the Working Group on Children\nand Armed Conflict of its conclusions on children and armed conflict in Afghanistan\n(S/AC.51/2024/1).\n2.\nUnder section B of annex I to the most recent report of the Secretary-General\non children and armed conflict (A/80/723-S/2026/357), the following parties to the\nconflict are listed for grave violations: Hizb-i Islami Gulbuddin for recruitment and\nuse and killing and maiming of children, and Islamic State in Iraq and the Levant-\nKhorasan (ISIL-K) for recruitment and use and killing and maiming of children and\nfor attacks on schools and/or hospitals. The Taliban forces and affiliated groups,\nincluding the Haqqani Network,1 are listed for recruitment and use and killing and",
+        "(497), central (485), north-eastern (462) and central highlands (187) regions. Most\nverified violations were attributed to the Taliban (3,180), followed by unidentified\nperpetrators (1,202), ISIL-K (30), National Resistance Front (NRF) (7) and the\nAfghanistan Freedom Front(1). A total of 162 grave violations were attributed to\nPakistan armed forces. Ten children were affected by multiple violations, notably\nabduction and sexual violence (4), sexual violence and maiming (3), sexual violence\nand killing (2) and abduction and killing (1).\nA. Recruitment and use\n12. The country task force verified the recruitment and use of 557 boys, some as\nyoung as 12 years old, all by the Taliban. Of these, 342 boys were verified as having\nbeen recruited in 2023, 11 in 2024 and 204 in 2025. The decrease observed from 2023\nto 2024 can be explained by sensitivities and safety concerns by the victims and\nfamilies that contributed to underreporting while the increase in verified cases\nobserved from 2024 to 2025 followed local engagement from the United Nations with\nthe Taliban on the release of children from the ranks of their forces. Violations\n__________________"
+      ],
+      "scores": {
+        "retrieval_keyword": 0.0,
+        "latency": 12074.928753999984
+      },
+      "pass_fail": {
+        "retrieval_keyword": false,
+        "latency": false
+      },
+      "errors": {}
+    },
+    {
+      "case_id": "M04",
+      "tier": "C_paraphrase",
+      "test_type": "Vocabulary Mismatch — Infrastructure Attacks",
+      "question": "How many educational and medical facilities combined were verified as attacked in the report?",
+      "expected_answer": "338 facilities (163 attacks on schools and 175 attacks on hospitals).",
+      "actual_answer": "",
+      "latency_ms": 6020.506172999831,
+      "context": [
+        "detention of health personnel (16) and forced closure of health facilities (1). Attacks\noccurred in the southern (84), western (36), south-eastern (14), north-eastern and\ncentral (12 each), northern (7), eastern (6) and central highlands (4) regions.\n27. For instance, on 29 October 2025, in Uruzgan Province, a magnetic improvised\nexplosive device attached to the gate of a static health facility operated by an\ninternational non-governmental organization detonated and caused damage to the\nfacility’s main gate, a solar panel and a vehicle used as an ambulance. No casualties\nwere reported. The international non-governmental organization suspended health\nservices for a month and subsequently closed the facility and relocated elsewhere for\nsecurity reasons.\nMilitary use of schools and hospitals\n28. The country task force verified the military use of 64 schools and 1 hospital: 32\nin 2023, 31 in 2024 and 2 in 2025, all attributed to the Taliban, contributing to 32,500\nchildren being deprived of access to education (22,750 boys, 9,750 girls). The military\nuse of schools and hospitals occurred in central (55), north-eastern and western",
+        "families, weak rule of law and perceived impunity due to the referral of most cases to\ntraditional dispute resolution mechanisms by the de facto authorities, the absence of\nadequate support services for child survivors, and safety concerns for victims, their\nfamilies and witnesses.\nD. Attacks on schools and hospitals\n22. A total of 338 attacks on schools (163) and hospitals (175), including protected\npersons in relation to schools and/or hospitals,7 were verified.\nAttacks on schools\n23. The country task force verified 163 attacks on schools and protected persons: 60\nin 2023, 48 in 2024 and 55 in 2025. Nearly 90 per cent of the attacks were attributed to\nthe Taliban (146), followed by unidentified perpetrators (15) and AFF (1). One incident\nwas attributed to the Pakistan armed forces. Incidents included interference in\neducation-related activities (54), threats and attacks against protected personnel, as\nwell as their arrest and detention (48), schools being attacked and damaged (44) and\nforced closure of education facilities (17). The violations occurred in the central (36),\neastern (33), western (28), southern (22), northern (15), south-eastern (12), central",
+        "S/2026/728\n25. For example, on 7 September 2024, in Khost Province, during a cross-border\nexchange of fire between the Taliban and Pakistan armed forces, a high school was\npartially damaged and the roof of a classroom was destroyed. The school remained\nclosed for two weeks, for fear of recurrent attacks, depriving 1,030 students (960\nboys, 70 girls) of their education. The school reopened on 21 September 2024.\nAttacks on hospitals\n26. The country task force verified 175 attacks on hospitals and against protected\npersons: 15 in 2023, 87 in 2024 and 73 in 2025, which is consistent with the preceding\nthree-year period (176). Of these attacks, 96 per cent were attributed to the Taliban\n(168), followed by unidentified perpetrators (5). Two incidents were attributed to\nPakistan armed forces. Incidents included interference in health-related activities\n(88), bans on health-related activities, including restrictions on women health workers\n(45), threats and attacks against protected persons and facilities (25), arrest and\ndetention of health personnel (16) and forced closure of health facilities (1). Attacks\noccurred in the southern (84), western (36), south-eastern (14), north-eastern and",
+        "decreased over the reporting period: 1,865 in 2023; 1,647 in 2024; 1,070 in 2025. The\nmost verified violation was the denial of humanitarian access, which increased\nsharply by 189 per cent compared with the preceding three-year period, with 2,241\nincidents compared with 775. The killing and maiming of children accounted for 31\nper cent of verified incidents, with a total of 1,415 children killed (446) and maimed\n(969) during the reporting period. The number of cases of recruitment and use (557)\nincreased by 81 per cent compared with the previous reporting period (308) and\namounted to 12 per cent of the total violations. Concerns remained regarding elevated\nnumbers of attacks on schools (163) and hospitals (175), including attacks on\nprotected persons in relation to schools and hospitals.\n11. The southern region accounted for the highest number of verified violations\n(1,023), followed by northern (718), western (647), eastern (563), south-eastern\n(497), central (485), north-eastern (462) and central highlands (187) regions. Most\nverified violations were attributed to the Taliban (3,180), followed by unidentified"
+      ],
+      "scores": {
+        "retrieval_keyword": 1.0,
+        "latency": 6020.506172999831
+      },
+      "pass_fail": {
+        "retrieval_keyword": true,
+        "latency": true
+      },
+      "errors": {}
+    },
+    {
+      "case_id": "M05",
+      "tier": "C_paraphrase",
+      "test_type": "Vocabulary Mismatch — Gender Disaggregation",
+      "question": "Out of the 7 abducted children verified in the report, how many were female?",
+      "expected_answer": "5 girls.",
+      "actual_answer": "",
+      "latency_ms": 12496.699685000067,
+      "context": [
+        "children being deprived of access to education (22,750 boys, 9,750 girls). The military\nuse of schools and hospitals occurred in central (55), north-eastern and western\n(3 each), eastern (2) and south-eastern and central highlands (1 each) regions.\n29. A total of 39 schools that were militarily used by the Taliban since August 2021\nwere vacated in 2023 (22), 2024 (14) and 2025 (3).\nE. Abduction\n30. The country task force verified the abduction of 7 children (2 boys, 5 girls), all\nby the Taliban (7), with 3 children abducted in 2023, 2 in 2024 and 2 in 2025. This\nrepresents a 92 per cent decrease compared with the preceding three-year period (88).\nViolations were verified in the western (3) northern (2), north-eastern (1) and central\n(1) regions. The purpose of the abductions was unknown.\n31. In five cases, the abduction was followed by other grave violations: abduction\nand sexual violence (4), and abduction and killing (1).\n7/12\n26-13343",
+        "centres.\nB. Killing and maiming\n15. The country task force verified the killing (446) and maiming (969) of 1,415\nchildren (1,094 boys, 310 girls, 11 sex unknown); victims ranged in age from only a\nfew months old up to 17: 482 child casualties were verified in 2023, 543 in 2024 and\n390 in 2025. Most child casualties were attributed to unidentified perpetrators\n(1,165), the Taliban (54), ISIL-K (30) and NRF (7). A total of 159 child casualties\nwere attributed to Pakistan armed forces. The southern region remained the most\naffected (355), followed by the south-eastern (267), eastern (227), central (152),\nnorthern (151), western (133), north-eastern (114) and central highlands (16) regions.\n16. Child casualties resulted mainly from explosive ordnance, including explosive\nremnants of war (1,128), which was the leading cause, accounting for 80 per cent of\nall child casualties, followed by cross-border shelling and air strikes by Pakistan\narmed forces (159), gunshot (82), physical assault (30), command-initiated\nimprovised explosive devices6 (10) and hand grenades (6).\n17. Notably, there was a 13 per cent increase in verified child casualties from 2023",
+        "decreased over the reporting period: 1,865 in 2023; 1,647 in 2024; 1,070 in 2025. The\nmost verified violation was the denial of humanitarian access, which increased\nsharply by 189 per cent compared with the preceding three-year period, with 2,241\nincidents compared with 775. The killing and maiming of children accounted for 31\nper cent of verified incidents, with a total of 1,415 children killed (446) and maimed\n(969) during the reporting period. The number of cases of recruitment and use (557)\nincreased by 81 per cent compared with the previous reporting period (308) and\namounted to 12 per cent of the total violations. Concerns remained regarding elevated\nnumbers of attacks on schools (163) and hospitals (175), including attacks on\nprotected persons in relation to schools and hospitals.\n11. The southern region accounted for the highest number of verified violations\n(1,023), followed by northern (718), western (647), eastern (563), south-eastern\n(497), central (485), north-eastern (462) and central highlands (187) regions. Most\nverified violations were attributed to the Taliban (3,180), followed by unidentified",
+        "families, weak rule of law and perceived impunity due to the referral of most cases to\ntraditional dispute resolution mechanisms by the de facto authorities, the absence of\nadequate support services for child survivors, and safety concerns for victims, their\nfamilies and witnesses.\nD. Attacks on schools and hospitals\n22. A total of 338 attacks on schools (163) and hospitals (175), including protected\npersons in relation to schools and/or hospitals,7 were verified.\nAttacks on schools\n23. The country task force verified 163 attacks on schools and protected persons: 60\nin 2023, 48 in 2024 and 55 in 2025. Nearly 90 per cent of the attacks were attributed to\nthe Taliban (146), followed by unidentified perpetrators (15) and AFF (1). One incident\nwas attributed to the Pakistan armed forces. Incidents included interference in\neducation-related activities (54), threats and attacks against protected personnel, as\nwell as their arrest and detention (48), schools being attacked and damaged (44) and\nforced closure of education facilities (17). The violations occurred in the central (36),\neastern (33), western (28), southern (22), northern (15), south-eastern (12), central"
+      ],
+      "scores": {
+        "retrieval_keyword": 1.0,
+        "latency": 12496.699685000067
+      },
+      "pass_fail": {
+        "retrieval_keyword": true,
+        "latency": false
+      },
+      "errors": {}
+    },
+    {
+      "case_id": "M06",
+      "tier": "B_entity_attribution",
+      "test_type": "Cross-Border Incident Lookup",
+      "question": "Which neighboring country was involved in cross-border hostilities affecting children in Afghanistan?",
+      "expected_answer": "Pakistan.",
+      "actual_answer": "",
+      "latency_ms": 5889.92859699988,
+      "context": [
+        "of territory. While Islamic State in Iraq and the Levant-Khorasan (ISIL-K) carried out\nattacks against Taliban personnel, civilians and foreign nationals, attacks by the\nNational Resistance Front (NRF) and the Afghanistan Freedom Front (AFF) 2\npersisted primarily against Taliban personnel and were sporadic, low-intensity and\nlocalized engagements.\n8.\nMeanwhile, cross-border armed violence between Afghanistan and Pakistan\ncontinued to escalate, resulting in civilian casualties. From October to December\n2025, air strikes and cross-border shelling by Pakistan armed forces, in Helmand,\nKabul, Kandahar, Khost, Kunar, Paktiya and Paktika Provinces of Afghanistan, led to\ncivilian casualties, among which the country task force documented 80 children killed\nand injured. Türkiye and Qatar facilitated negotiations between Afghanistan and\nPakistan, resulting in a ceasefire agreement on 19 October 2025. In November 2025,\nnegotiations between Afghanistan and Pakistan were facilitated by Saudi Arabia.\nHowever, the two parties were unable to agree on a mechanism for monitoring the\nceasefire or on how to address the underlying issues.\n9.",
+        "and units at de facto police and military recruitment centres all contribute to Afghan\nchildren’s continuing vulnerability to exploitation and abuse.\nB. Engagement with parties to the conflict\n40. Engagement with the Taliban to end and prevent grave violations against\nchildren remained challenging, while the operational context in Afghanistan was\ncompounded by a significant decrease in resources, all of which has affected the\ncountry task force’s capacity to monitor violations. Nevertheless, some level of\nengagement on the prevention and response to the killing and maiming of children\nhas taken place with the Taliban in the context of civilian harm due to cross-border\nshelling from Pakistan.\n41. Engagement and advocacy for the detention of children only as a measure of\nlast resort and, in cases of detention, for child-friendly conditions consistent with\ninternational standards, has continued through the monitoring of conditions in\njuvenile rehabilitation centres, despite limited access. The absence of child protection\nlaws and policies, including formal justice mechanisms addressing children in\nconflict with the law, as well as adequate support services, remained a significant",
+        "The report provides an overview of the trends of the six grave violations\ncommitted against children in Afghanistan and the context in which they took place,\nand identifies perpetrators, when possible. It also highlights progress and challenges\nin ending and preventing these violations and provides a series of recommendations\nto strengthen action for the protection of children affected by armed conflict in\nAfghanistan.\n26-13343 (E)    210926\n*2613343*",
+        "S/2026/728\n25. For example, on 7 September 2024, in Khost Province, during a cross-border\nexchange of fire between the Taliban and Pakistan armed forces, a high school was\npartially damaged and the roof of a classroom was destroyed. The school remained\nclosed for two weeks, for fear of recurrent attacks, depriving 1,030 students (960\nboys, 70 girls) of their education. The school reopened on 21 September 2024.\nAttacks on hospitals\n26. The country task force verified 175 attacks on hospitals and against protected\npersons: 15 in 2023, 87 in 2024 and 73 in 2025, which is consistent with the preceding\nthree-year period (176). Of these attacks, 96 per cent were attributed to the Taliban\n(168), followed by unidentified perpetrators (5). Two incidents were attributed to\nPakistan armed forces. Incidents included interference in health-related activities\n(88), bans on health-related activities, including restrictions on women health workers\n(45), threats and attacks against protected persons and facilities (25), arrest and\ndetention of health personnel (16) and forced closure of health facilities (1). Attacks\noccurred in the southern (84), western (36), south-eastern (14), north-eastern and"
+      ],
+      "scores": {
+        "retrieval_keyword": 1.0,
+        "latency": 5889.92859699988
+      },
+      "pass_fail": {
+        "retrieval_keyword": true,
+        "latency": true
+      },
+      "errors": {}
+    },
+    {
+      "case_id": "M07",
+      "tier": "A_verbatim_single_fact",
+      "test_type": "Direct Contact & Location Lookup",
+      "question": "What is Imran Ali's email address and city of residence?",
+      "expected_answer": "imranali.13imran@gmail.com, Lahore, Pakistan.",
+      "actual_answer": "",
+      "latency_ms": 14447.623409000016,
+      "context": [
+        "Imran Ali\nLahore, Pakistan | +92 305 6151224 | imranali.13imran@gmail.com\nPROFESSIONAL SUMMARY\nForward-thinking AI Engineer specialized in Generative AI, Agentic Systems, and end-to-end LLMOps. Experienced in building\nproduction-grade Retrieval-Augmented Generation (RAG) pipelines, implementing multi-agent workflows using LangGraph, and\napplying Model Context Protocol (MCP) standards. Hands-on expertise in harness and loop engineering, observability/tracing\nwith LangSmith, AI guardrails, and building RESTful APIs using FastAPI. Proficient across the full machine learning lifecycle from\ndata analysis to AWS deployment.\nTECHNICAL SKILLS\nGenerative & Agentic AI: Prompt Engineering, RAG Systems, Agentic Frameworks (LangGraph), Model Context Protocol (MCP), Agentic\nCoding (Claude Code), Pydantic Schemas\nFDE & System Architecture: Loop Engineering, Harness Engineering, Structured Outputs\nLLMOps, Observability & Security: Tracing & Observability (LangSmith), LLM Evaluation (RAG & Model Metrics), AI Guardrails & Security,\nModel Monitoring\nDeployment & Web Frameworks: FastAPI, AWS Cloud Services, RESTful API Development, Version Control (Git/GitHub)",
+        "Agentic Coding & API Infrastructure\n• Applied agentic workflow tools (Claude Code) and harness engineering to streamline feature development and automated testing.\n• Developed and deployed high-performance asynchronous backend services using FastAPI hosted on AWS.\nMachine Learning & NLP Data Pipelines\n• Conducted extensive Exploratory Data Analysis (EDA) using Pandas and NumPy to prepare structured/unstructured datasets for\nproduction modeling.\n• Designed, trained, and validated Machine Learning and Deep Learning models for classification and text analysis.\nEDUCATION\nVirtual University of Pakistan\n2022 – 2026\nBS in Computer Science (Focus on User Experience)\nLahore, Pakistan\nBISE Lahore\n2021\nICS (Intermediate in Computer Science)\nLahore, Pakistan",
+        "detention of health personnel (16) and forced closure of health facilities (1). Attacks\noccurred in the southern (84), western (36), south-eastern (14), north-eastern and\ncentral (12 each), northern (7), eastern (6) and central highlands (4) regions.\n27. For instance, on 29 October 2025, in Uruzgan Province, a magnetic improvised\nexplosive device attached to the gate of a static health facility operated by an\ninternational non-governmental organization detonated and caused damage to the\nfacility’s main gate, a solar panel and a vehicle used as an ambulance. No casualties\nwere reported. The international non-governmental organization suspended health\nservices for a month and subsequently closed the facility and relocated elsewhere for\nsecurity reasons.\nMilitary use of schools and hospitals\n28. The country task force verified the military use of 64 schools and 1 hospital: 32\nin 2023, 31 in 2024 and 2 in 2025, all attributed to the Taliban, contributing to 32,500\nchildren being deprived of access to education (22,750 boys, 9,750 girls). The military\nuse of schools and hospitals occurred in central (55), north-eastern and western",
+        "well as restricting women and children’s access to basic services. On 7 September\n2025, the de facto authorities started to strictly enforce restrictions on access to\nUnited Nations offices countrywide for Afghan women personnel of the United\nNations, in line with a previous ban of April 2023 and the expanded application of\nthe letter of December 2022. As a result, women aid workers were removed from\nassisting Afghan returnees at the Islam Qala border crossing in Herat Province in\nNovember 2025. These developments have severely curtailed the movement of\nwomen, affecting their participation in humanitarian response efforts, and have\nundermined access to basic services for women and girls, as well as for returnees, in\naddition to leading the United Nations to suspend some of its humanitarian\noperations.\n7.\nThe overall security situation remained generally stable. Security incidents\nlinked to armed groups occurred but did not seriously threaten the Taliban’s control\nof territory. While Islamic State in Iraq and the Levant-Khorasan (ISIL-K) carried out\nattacks against Taliban personnel, civilians and foreign nationals, attacks by the"
+      ],
+      "scores": {
+        "retrieval_keyword": 1.0,
+        "latency": 14447.623409000016
+      },
+      "pass_fail": {
+        "retrieval_keyword": true,
+        "latency": false
+      },
+      "errors": {}
+    },
+    {
+      "case_id": "M08",
+      "tier": "A_verbatim_single_fact",
+      "test_type": "Direct Education Lookup",
+      "question": "Which university is Imran Ali attending for his BS in Computer Science, and what is his focus area?",
+      "expected_answer": "Virtual University of Pakistan, with a focus on User Experience (2022–2026).",
+      "actual_answer": "",
+      "latency_ms": 9805.244881999897,
+      "context": [
+        "Imran Ali\nLahore, Pakistan | +92 305 6151224 | imranali.13imran@gmail.com\nPROFESSIONAL SUMMARY\nForward-thinking AI Engineer specialized in Generative AI, Agentic Systems, and end-to-end LLMOps. Experienced in building\nproduction-grade Retrieval-Augmented Generation (RAG) pipelines, implementing multi-agent workflows using LangGraph, and\napplying Model Context Protocol (MCP) standards. Hands-on expertise in harness and loop engineering, observability/tracing\nwith LangSmith, AI guardrails, and building RESTful APIs using FastAPI. Proficient across the full machine learning lifecycle from\ndata analysis to AWS deployment.\nTECHNICAL SKILLS\nGenerative & Agentic AI: Prompt Engineering, RAG Systems, Agentic Frameworks (LangGraph), Model Context Protocol (MCP), Agentic\nCoding (Claude Code), Pydantic Schemas\nFDE & System Architecture: Loop Engineering, Harness Engineering, Structured Outputs\nLLMOps, Observability & Security: Tracing & Observability (LangSmith), LLM Evaluation (RAG & Model Metrics), AI Guardrails & Security,\nModel Monitoring\nDeployment & Web Frameworks: FastAPI, AWS Cloud Services, RESTful API Development, Version Control (Git/GitHub)",
+        "Agentic Coding & API Infrastructure\n• Applied agentic workflow tools (Claude Code) and harness engineering to streamline feature development and automated testing.\n• Developed and deployed high-performance asynchronous backend services using FastAPI hosted on AWS.\nMachine Learning & NLP Data Pipelines\n• Conducted extensive Exploratory Data Analysis (EDA) using Pandas and NumPy to prepare structured/unstructured datasets for\nproduction modeling.\n• Designed, trained, and validated Machine Learning and Deep Learning models for classification and text analysis.\nEDUCATION\nVirtual University of Pakistan\n2022 – 2026\nBS in Computer Science (Focus on User Experience)\nLahore, Pakistan\nBISE Lahore\n2021\nICS (Intermediate in Computer Science)\nLahore, Pakistan",
+        "S/2026/728\nrestrictions on Afghan women United Nations staff accessing United Nations offices,\nimpeding the delivery of life-saving aid.\n38. The continued indefinite suspension of secondary education for girls beyond\nsixth grade remains a violation of their human rights and a significant driver of their\nincreased vulnerability, including by limiting their future educational and livelihood\nopportunities and contributing to their social isolation, psychological distress and\ndeteriorating mental health. Girls and young women have been enrolling in madrasas\nto continue their education; however, there is limited clarity regarding the curriculum\nand pedagogical approaches being used, highlighting the need for a review of their\nquality, relevance and learning outcomes.\n39. Persistent and widespread deep poverty, limited humanitarian assistance, the\nabsence of formalized age verification mechanisms and child protection professionals\nand units at de facto police and military recruitment centres all contribute to Afghan\nchildren’s continuing vulnerability to exploitation and abuse.\nB. Engagement with parties to the conflict",
+        "S/2026/728\n25. For example, on 7 September 2024, in Khost Province, during a cross-border\nexchange of fire between the Taliban and Pakistan armed forces, a high school was\npartially damaged and the roof of a classroom was destroyed. The school remained\nclosed for two weeks, for fear of recurrent attacks, depriving 1,030 students (960\nboys, 70 girls) of their education. The school reopened on 21 September 2024.\nAttacks on hospitals\n26. The country task force verified 175 attacks on hospitals and against protected\npersons: 15 in 2023, 87 in 2024 and 73 in 2025, which is consistent with the preceding\nthree-year period (176). Of these attacks, 96 per cent were attributed to the Taliban\n(168), followed by unidentified perpetrators (5). Two incidents were attributed to\nPakistan armed forces. Incidents included interference in health-related activities\n(88), bans on health-related activities, including restrictions on women health workers\n(45), threats and attacks against protected persons and facilities (25), arrest and\ndetention of health personnel (16) and forced closure of health facilities (1). Attacks\noccurred in the southern (84), western (36), south-eastern (14), north-eastern and"
+      ],
+      "scores": {
+        "retrieval_keyword": 1.0,
+        "latency": 9805.244881999897
+      },
+      "pass_fail": {
+        "retrieval_keyword": true,
+        "latency": true
+      },
+      "errors": {}
+    },
+    {
+      "case_id": "M09",
+      "tier": "B_entity_attribution",
+      "test_type": "Tool-to-Task Attribution",
+      "question": "Which tool did Imran Ali integrate for tracing, logging, and performance observability across multi-step agent flows?",
+      "expected_answer": "LangSmith.",
+      "actual_answer": "",
+      "latency_ms": 12335.604252000167,
+      "context": [
+        "Imran Ali\nLahore, Pakistan | +92 305 6151224 | imranali.13imran@gmail.com\nPROFESSIONAL SUMMARY\nForward-thinking AI Engineer specialized in Generative AI, Agentic Systems, and end-to-end LLMOps. Experienced in building\nproduction-grade Retrieval-Augmented Generation (RAG) pipelines, implementing multi-agent workflows using LangGraph, and\napplying Model Context Protocol (MCP) standards. Hands-on expertise in harness and loop engineering, observability/tracing\nwith LangSmith, AI guardrails, and building RESTful APIs using FastAPI. Proficient across the full machine learning lifecycle from\ndata analysis to AWS deployment.\nTECHNICAL SKILLS\nGenerative & Agentic AI: Prompt Engineering, RAG Systems, Agentic Frameworks (LangGraph), Model Context Protocol (MCP), Agentic\nCoding (Claude Code), Pydantic Schemas\nFDE & System Architecture: Loop Engineering, Harness Engineering, Structured Outputs\nLLMOps, Observability & Security: Tracing & Observability (LangSmith), LLM Evaluation (RAG & Model Metrics), AI Guardrails & Security,\nModel Monitoring\nDeployment & Web Frameworks: FastAPI, AWS Cloud Services, RESTful API Development, Version Control (Git/GitHub)",
+        "Model Monitoring\nDeployment & Web Frameworks: FastAPI, AWS Cloud Services, RESTful API Development, Version Control (Git/GitHub)\nMachine Learning & Deep Learning: Supervised/Unsupervised Learning, Regression, Classification, Neural Networks, Deep Learning\nArchitectures\nData Science & NLP/CV: Exploratory Data Analysis (EDA), Pandas, NumPy, Data Preprocessing, Natural Language Processing, Computer\nVision Basics, SQL\nPROJECTS\nEnterprise Agentic RAG & LLMOps Platform\n• Engineered end-to-end Retrieval-Augmented Generation (RAG) pipelines using advanced prompt engineering, LangGraph multi-agent\nloops, and Model Context Protocol (MCP) standards.\n• Integrated LangSmith for deep system tracing, logging, and performance observability across multi-step agent flows.\n• Implemented AI Guardrails and security checks to enforce safety policies and structured outputs using Pydantic schemas.\n• Conducted systematic LLM Evaluation to assess retrieval precision, response grounding, and hallucination metrics.\nAgentic Coding & API Infrastructure\n• Applied agentic workflow tools (Claude Code) and harness engineering to streamline feature development and automated testing.",
+        "Agentic Coding & API Infrastructure\n• Applied agentic workflow tools (Claude Code) and harness engineering to streamline feature development and automated testing.\n• Developed and deployed high-performance asynchronous backend services using FastAPI hosted on AWS.\nMachine Learning & NLP Data Pipelines\n• Conducted extensive Exploratory Data Analysis (EDA) using Pandas and NumPy to prepare structured/unstructured datasets for\nproduction modeling.\n• Designed, trained, and validated Machine Learning and Deep Learning models for classification and text analysis.\nEDUCATION\nVirtual University of Pakistan\n2022 – 2026\nBS in Computer Science (Focus on User Experience)\nLahore, Pakistan\nBISE Lahore\n2021\nICS (Intermediate in Computer Science)\nLahore, Pakistan",
+        "|NFR Pillar|Clarification Question to Ask|Target Metric / Decision|\n|---|---|---|\n|5. Reliability<br>Retries & Guardrails|If a large document fails halfway through<br>embedding, how should retries work without<br>duplicate chunks? What happens when<br>retrievalfnds zero matches?<br>Requires idempotent ingestion jobs and<br>graceful fallback messages.||\n|6. Availability<br>Uptime & Failover|What happens if the system is down for 30<br>minutes? What is the target uptime (e.g.,<br>99.9%), and do we need automatic failover to<br>a backup LLM provider?<br>Determines redundancy, SLA targets, and<br>multi-provider routing.||"
+      ],
+      "scores": {
+        "retrieval_keyword": 1.0,
+        "latency": 12335.604252000167
+      },
+      "pass_fail": {
+        "retrieval_keyword": true,
+        "latency": false
+      },
+      "errors": {}
+    },
+    {
+      "case_id": "M10",
+      "tier": "B_entity_attribution",
+      "test_type": "Framework-to-Project Attribution",
+      "question": "How did Imran Ali enforce safety policies and structured outputs in his Enterprise Agentic RAG & LLMOps Platform?",
+      "expected_answer": "By implementing AI Guardrails, security checks, and Pydantic schemas.",
+      "actual_answer": "",
+      "latency_ms": 5227.3697100001755,
+      "context": [
+        "Imran Ali\nLahore, Pakistan | +92 305 6151224 | imranali.13imran@gmail.com\nPROFESSIONAL SUMMARY\nForward-thinking AI Engineer specialized in Generative AI, Agentic Systems, and end-to-end LLMOps. Experienced in building\nproduction-grade Retrieval-Augmented Generation (RAG) pipelines, implementing multi-agent workflows using LangGraph, and\napplying Model Context Protocol (MCP) standards. Hands-on expertise in harness and loop engineering, observability/tracing\nwith LangSmith, AI guardrails, and building RESTful APIs using FastAPI. Proficient across the full machine learning lifecycle from\ndata analysis to AWS deployment.\nTECHNICAL SKILLS\nGenerative & Agentic AI: Prompt Engineering, RAG Systems, Agentic Frameworks (LangGraph), Model Context Protocol (MCP), Agentic\nCoding (Claude Code), Pydantic Schemas\nFDE & System Architecture: Loop Engineering, Harness Engineering, Structured Outputs\nLLMOps, Observability & Security: Tracing & Observability (LangSmith), LLM Evaluation (RAG & Model Metrics), AI Guardrails & Security,\nModel Monitoring\nDeployment & Web Frameworks: FastAPI, AWS Cloud Services, RESTful API Development, Version Control (Git/GitHub)",
+        "Model Monitoring\nDeployment & Web Frameworks: FastAPI, AWS Cloud Services, RESTful API Development, Version Control (Git/GitHub)\nMachine Learning & Deep Learning: Supervised/Unsupervised Learning, Regression, Classification, Neural Networks, Deep Learning\nArchitectures\nData Science & NLP/CV: Exploratory Data Analysis (EDA), Pandas, NumPy, Data Preprocessing, Natural Language Processing, Computer\nVision Basics, SQL\nPROJECTS\nEnterprise Agentic RAG & LLMOps Platform\n• Engineered end-to-end Retrieval-Augmented Generation (RAG) pipelines using advanced prompt engineering, LangGraph multi-agent\nloops, and Model Context Protocol (MCP) standards.\n• Integrated LangSmith for deep system tracing, logging, and performance observability across multi-step agent flows.\n• Implemented AI Guardrails and security checks to enforce safety policies and structured outputs using Pydantic schemas.\n• Conducted systematic LLM Evaluation to assess retrieval precision, response grounding, and hallucination metrics.\nAgentic Coding & API Infrastructure\n• Applied agentic workflow tools (Claude Code) and harness engineering to streamline feature development and automated testing.",
+        "Agentic Coding & API Infrastructure\n• Applied agentic workflow tools (Claude Code) and harness engineering to streamline feature development and automated testing.\n• Developed and deployed high-performance asynchronous backend services using FastAPI hosted on AWS.\nMachine Learning & NLP Data Pipelines\n• Conducted extensive Exploratory Data Analysis (EDA) using Pandas and NumPy to prepare structured/unstructured datasets for\nproduction modeling.\n• Designed, trained, and validated Machine Learning and Deep Learning models for classification and text analysis.\nEDUCATION\nVirtual University of Pakistan\n2022 – 2026\nBS in Computer Science (Focus on User Experience)\nLahore, Pakistan\nBISE Lahore\n2021\nICS (Intermediate in Computer Science)\nLahore, Pakistan",
+        "|Concept|What It Defines|RAG Application Example|\n|---|---|---|\n|Goals|The core problem being solved<br>and what measurable success<br>looks like.|Reduce customer support ticket volume by<br>40% using an AI assistant trained on help<br>documentation.|\n|Non-Goals|Features intentionally excluded<br>from the current scope to prevent<br>scope creep.|The assistant is read-only; it will not process<br>refunds, modify user accounts, or parse<br>videofles in V1.|\n|Use Cases|Step-by-step userfows showing<br>how people interact with the<br>system.|User asks a question→ System retrieves top<br>3 relevant chunks→ LLM generates an<br>answer with citations.|\n|Functional (FR)|What the system does—specifc<br>features, inputs, and outputs.|Admins can upload PDFs; answers must<br>include clickable source document names<br>and page numbers.|\n|Non-Functional (NFR)|How well the system operates<br>under real-world constraints<br>(Hexagon of NFR).|Responses start streaming in under 2<br>seconds; 99.9% uptime; strict role-based<br>document access control.|"
+      ],
+      "scores": {
+        "retrieval_keyword": 1.0,
+        "latency": 5227.3697100001755
+      },
+      "pass_fail": {
+        "retrieval_keyword": true,
+        "latency": true
+      },
+      "errors": {}
+    },
+    {
+      "case_id": "M11",
+      "tier": "B_entity_attribution",
+      "test_type": "Deployment Stack Lookup",
+      "question": "Which web framework and cloud provider did Imran Ali use to deploy asynchronous backend services?",
+      "expected_answer": "FastAPI hosted on AWS.",
+      "actual_answer": "",
+      "latency_ms": 87663.21638199997,
+      "context": [
+        "Imran Ali\nLahore, Pakistan | +92 305 6151224 | imranali.13imran@gmail.com\nPROFESSIONAL SUMMARY\nForward-thinking AI Engineer specialized in Generative AI, Agentic Systems, and end-to-end LLMOps. Experienced in building\nproduction-grade Retrieval-Augmented Generation (RAG) pipelines, implementing multi-agent workflows using LangGraph, and\napplying Model Context Protocol (MCP) standards. Hands-on expertise in harness and loop engineering, observability/tracing\nwith LangSmith, AI guardrails, and building RESTful APIs using FastAPI. Proficient across the full machine learning lifecycle from\ndata analysis to AWS deployment.\nTECHNICAL SKILLS\nGenerative & Agentic AI: Prompt Engineering, RAG Systems, Agentic Frameworks (LangGraph), Model Context Protocol (MCP), Agentic\nCoding (Claude Code), Pydantic Schemas\nFDE & System Architecture: Loop Engineering, Harness Engineering, Structured Outputs\nLLMOps, Observability & Security: Tracing & Observability (LangSmith), LLM Evaluation (RAG & Model Metrics), AI Guardrails & Security,\nModel Monitoring\nDeployment & Web Frameworks: FastAPI, AWS Cloud Services, RESTful API Development, Version Control (Git/GitHub)",
+        "Agentic Coding & API Infrastructure\n• Applied agentic workflow tools (Claude Code) and harness engineering to streamline feature development and automated testing.\n• Developed and deployed high-performance asynchronous backend services using FastAPI hosted on AWS.\nMachine Learning & NLP Data Pipelines\n• Conducted extensive Exploratory Data Analysis (EDA) using Pandas and NumPy to prepare structured/unstructured datasets for\nproduction modeling.\n• Designed, trained, and validated Machine Learning and Deep Learning models for classification and text analysis.\nEDUCATION\nVirtual University of Pakistan\n2022 – 2026\nBS in Computer Science (Focus on User Experience)\nLahore, Pakistan\nBISE Lahore\n2021\nICS (Intermediate in Computer Science)\nLahore, Pakistan",
+        "Model Monitoring\nDeployment & Web Frameworks: FastAPI, AWS Cloud Services, RESTful API Development, Version Control (Git/GitHub)\nMachine Learning & Deep Learning: Supervised/Unsupervised Learning, Regression, Classification, Neural Networks, Deep Learning\nArchitectures\nData Science & NLP/CV: Exploratory Data Analysis (EDA), Pandas, NumPy, Data Preprocessing, Natural Language Processing, Computer\nVision Basics, SQL\nPROJECTS\nEnterprise Agentic RAG & LLMOps Platform\n• Engineered end-to-end Retrieval-Augmented Generation (RAG) pipelines using advanced prompt engineering, LangGraph multi-agent\nloops, and Model Context Protocol (MCP) standards.\n• Integrated LangSmith for deep system tracing, logging, and performance observability across multi-step agent flows.\n• Implemented AI Guardrails and security checks to enforce safety policies and structured outputs using Pydantic schemas.\n• Conducted systematic LLM Evaluation to assess retrieval precision, response grounding, and hallucination metrics.\nAgentic Coding & API Infrastructure\n• Applied agentic workflow tools (Claude Code) and harness engineering to streamline feature development and automated testing.",
+        "|NFR Pillar|Clarification Question to Ask|Target Metric / Decision|\n|---|---|---|\n|5. Reliability<br>Retries & Guardrails|If a large document fails halfway through<br>embedding, how should retries work without<br>duplicate chunks? What happens when<br>retrievalfnds zero matches?<br>Requires idempotent ingestion jobs and<br>graceful fallback messages.||\n|6. Availability<br>Uptime & Failover|What happens if the system is down for 30<br>minutes? What is the target uptime (e.g.,<br>99.9%), and do we need automatic failover to<br>a backup LLM provider?<br>Determines redundancy, SLA targets, and<br>multi-provider routing.||"
+      ],
+      "scores": {
+        "retrieval_keyword": 1.0,
+        "latency": 87663.21638199997
+      },
+      "pass_fail": {
+        "retrieval_keyword": true,
+        "latency": false
+      },
+      "errors": {}
+    },
+    {
+      "case_id": "M12",
+      "tier": "C_paraphrase",
+      "test_type": "Vocabulary Mismatch — Agentic Coding & Protocols",
+      "question": "What agentic coding assistant and context protocol standard are listed in Imran Ali's technical skills?",
+      "expected_answer": "Claude Code and Model Context Protocol (MCP).",
+      "actual_answer": "",
+      "latency_ms": 89253.95712199998,
+      "context": [
+        "Imran Ali\nLahore, Pakistan | +92 305 6151224 | imranali.13imran@gmail.com\nPROFESSIONAL SUMMARY\nForward-thinking AI Engineer specialized in Generative AI, Agentic Systems, and end-to-end LLMOps. Experienced in building\nproduction-grade Retrieval-Augmented Generation (RAG) pipelines, implementing multi-agent workflows using LangGraph, and\napplying Model Context Protocol (MCP) standards. Hands-on expertise in harness and loop engineering, observability/tracing\nwith LangSmith, AI guardrails, and building RESTful APIs using FastAPI. Proficient across the full machine learning lifecycle from\ndata analysis to AWS deployment.\nTECHNICAL SKILLS\nGenerative & Agentic AI: Prompt Engineering, RAG Systems, Agentic Frameworks (LangGraph), Model Context Protocol (MCP), Agentic\nCoding (Claude Code), Pydantic Schemas\nFDE & System Architecture: Loop Engineering, Harness Engineering, Structured Outputs\nLLMOps, Observability & Security: Tracing & Observability (LangSmith), LLM Evaluation (RAG & Model Metrics), AI Guardrails & Security,\nModel Monitoring\nDeployment & Web Frameworks: FastAPI, AWS Cloud Services, RESTful API Development, Version Control (Git/GitHub)",
+        "Agentic Coding & API Infrastructure\n• Applied agentic workflow tools (Claude Code) and harness engineering to streamline feature development and automated testing.\n• Developed and deployed high-performance asynchronous backend services using FastAPI hosted on AWS.\nMachine Learning & NLP Data Pipelines\n• Conducted extensive Exploratory Data Analysis (EDA) using Pandas and NumPy to prepare structured/unstructured datasets for\nproduction modeling.\n• Designed, trained, and validated Machine Learning and Deep Learning models for classification and text analysis.\nEDUCATION\nVirtual University of Pakistan\n2022 – 2026\nBS in Computer Science (Focus on User Experience)\nLahore, Pakistan\nBISE Lahore\n2021\nICS (Intermediate in Computer Science)\nLahore, Pakistan",
+        "Model Monitoring\nDeployment & Web Frameworks: FastAPI, AWS Cloud Services, RESTful API Development, Version Control (Git/GitHub)\nMachine Learning & Deep Learning: Supervised/Unsupervised Learning, Regression, Classification, Neural Networks, Deep Learning\nArchitectures\nData Science & NLP/CV: Exploratory Data Analysis (EDA), Pandas, NumPy, Data Preprocessing, Natural Language Processing, Computer\nVision Basics, SQL\nPROJECTS\nEnterprise Agentic RAG & LLMOps Platform\n• Engineered end-to-end Retrieval-Augmented Generation (RAG) pipelines using advanced prompt engineering, LangGraph multi-agent\nloops, and Model Context Protocol (MCP) standards.\n• Integrated LangSmith for deep system tracing, logging, and performance observability across multi-step agent flows.\n• Implemented AI Guardrails and security checks to enforce safety policies and structured outputs using Pydantic schemas.\n• Conducted systematic LLM Evaluation to assess retrieval precision, response grounding, and hallucination metrics.\nAgentic Coding & API Infrastructure\n• Applied agentic workflow tools (Claude Code) and harness engineering to streamline feature development and automated testing.",
+        "|Concept|What It Defines|RAG Application Example|\n|---|---|---|\n|Goals|The core problem being solved<br>and what measurable success<br>looks like.|Reduce customer support ticket volume by<br>40% using an AI assistant trained on help<br>documentation.|\n|Non-Goals|Features intentionally excluded<br>from the current scope to prevent<br>scope creep.|The assistant is read-only; it will not process<br>refunds, modify user accounts, or parse<br>videofles in V1.|\n|Use Cases|Step-by-step userfows showing<br>how people interact with the<br>system.|User asks a question→ System retrieves top<br>3 relevant chunks→ LLM generates an<br>answer with citations.|\n|Functional (FR)|What the system does—specifc<br>features, inputs, and outputs.|Admins can upload PDFs; answers must<br>include clickable source document names<br>and page numbers.|\n|Non-Functional (NFR)|How well the system operates<br>under real-world constraints<br>(Hexagon of NFR).|Responses start streaming in under 2<br>seconds; 99.9% uptime; strict role-based<br>document access control.|"
+      ],
+      "scores": {
+        "retrieval_keyword": 1.0,
+        "latency": 89253.95712199998
+      },
+      "pass_fail": {
+        "retrieval_keyword": true,
+        "latency": false
+      },
+      "errors": {}
+    },
+    {
+      "case_id": "M13",
+      "tier": "C_paraphrase",
+      "test_type": "Vocabulary Mismatch — RAG Quality Metrics",
+      "question": "Which specific dimensions did Imran Ali measure during his systematic LLM evaluation?",
+      "expected_answer": "Retrieval precision, response grounding, and hallucination metrics.",
+      "actual_answer": "",
+      "latency_ms": 23767.034851999822,
+      "context": [
+        "Imran Ali\nLahore, Pakistan | +92 305 6151224 | imranali.13imran@gmail.com\nPROFESSIONAL SUMMARY\nForward-thinking AI Engineer specialized in Generative AI, Agentic Systems, and end-to-end LLMOps. Experienced in building\nproduction-grade Retrieval-Augmented Generation (RAG) pipelines, implementing multi-agent workflows using LangGraph, and\napplying Model Context Protocol (MCP) standards. Hands-on expertise in harness and loop engineering, observability/tracing\nwith LangSmith, AI guardrails, and building RESTful APIs using FastAPI. Proficient across the full machine learning lifecycle from\ndata analysis to AWS deployment.\nTECHNICAL SKILLS\nGenerative & Agentic AI: Prompt Engineering, RAG Systems, Agentic Frameworks (LangGraph), Model Context Protocol (MCP), Agentic\nCoding (Claude Code), Pydantic Schemas\nFDE & System Architecture: Loop Engineering, Harness Engineering, Structured Outputs\nLLMOps, Observability & Security: Tracing & Observability (LangSmith), LLM Evaluation (RAG & Model Metrics), AI Guardrails & Security,\nModel Monitoring\nDeployment & Web Frameworks: FastAPI, AWS Cloud Services, RESTful API Development, Version Control (Git/GitHub)",
+        "|NFR Pillar|Clarification Question to Ask|Target Metric / Decision|\n|---|---|---|\n|5. Reliability<br>Retries & Guardrails|If a large document fails halfway through<br>embedding, how should retries work without<br>duplicate chunks? What happens when<br>retrievalfnds zero matches?<br>Requires idempotent ingestion jobs and<br>graceful fallback messages.||\n|6. Availability<br>Uptime & Failover|What happens if the system is down for 30<br>minutes? What is the target uptime (e.g.,<br>99.9%), and do we need automatic failover to<br>a backup LLM provider?<br>Determines redundancy, SLA targets, and<br>multi-provider routing.||",
+        "Model Monitoring\nDeployment & Web Frameworks: FastAPI, AWS Cloud Services, RESTful API Development, Version Control (Git/GitHub)\nMachine Learning & Deep Learning: Supervised/Unsupervised Learning, Regression, Classification, Neural Networks, Deep Learning\nArchitectures\nData Science & NLP/CV: Exploratory Data Analysis (EDA), Pandas, NumPy, Data Preprocessing, Natural Language Processing, Computer\nVision Basics, SQL\nPROJECTS\nEnterprise Agentic RAG & LLMOps Platform\n• Engineered end-to-end Retrieval-Augmented Generation (RAG) pipelines using advanced prompt engineering, LangGraph multi-agent\nloops, and Model Context Protocol (MCP) standards.\n• Integrated LangSmith for deep system tracing, logging, and performance observability across multi-step agent flows.\n• Implemented AI Guardrails and security checks to enforce safety policies and structured outputs using Pydantic schemas.\n• Conducted systematic LLM Evaluation to assess retrieval precision, response grounding, and hallucination metrics.\nAgentic Coding & API Infrastructure\n• Applied agentic workflow tools (Claude Code) and harness engineering to streamline feature development and automated testing.",
+        "Agentic Coding & API Infrastructure\n• Applied agentic workflow tools (Claude Code) and harness engineering to streamline feature development and automated testing.\n• Developed and deployed high-performance asynchronous backend services using FastAPI hosted on AWS.\nMachine Learning & NLP Data Pipelines\n• Conducted extensive Exploratory Data Analysis (EDA) using Pandas and NumPy to prepare structured/unstructured datasets for\nproduction modeling.\n• Designed, trained, and validated Machine Learning and Deep Learning models for classification and text analysis.\nEDUCATION\nVirtual University of Pakistan\n2022 – 2026\nBS in Computer Science (Focus on User Experience)\nLahore, Pakistan\nBISE Lahore\n2021\nICS (Intermediate in Computer Science)\nLahore, Pakistan"
+      ],
+      "scores": {
+        "retrieval_keyword": 1.0,
+        "latency": 23767.034851999822
+      },
+      "pass_fail": {
+        "retrieval_keyword": true,
+        "latency": false
+      },
+      "errors": {}
+    },
+    {
+      "case_id": "M14",
+      "tier": "C_paraphrase",
+      "test_type": "Vocabulary Mismatch — Pre-University Education",
+      "question": "In what year and from which board did Imran Ali complete his Intermediate in Computer Science (ICS)?",
+      "expected_answer": "2021 from BISE Lahore.",
+      "actual_answer": "",
+      "latency_ms": 83617.85102900013,
+      "context": [
+        "Imran Ali\nLahore, Pakistan | +92 305 6151224 | imranali.13imran@gmail.com\nPROFESSIONAL SUMMARY\nForward-thinking AI Engineer specialized in Generative AI, Agentic Systems, and end-to-end LLMOps. Experienced in building\nproduction-grade Retrieval-Augmented Generation (RAG) pipelines, implementing multi-agent workflows using LangGraph, and\napplying Model Context Protocol (MCP) standards. Hands-on expertise in harness and loop engineering, observability/tracing\nwith LangSmith, AI guardrails, and building RESTful APIs using FastAPI. Proficient across the full machine learning lifecycle from\ndata analysis to AWS deployment.\nTECHNICAL SKILLS\nGenerative & Agentic AI: Prompt Engineering, RAG Systems, Agentic Frameworks (LangGraph), Model Context Protocol (MCP), Agentic\nCoding (Claude Code), Pydantic Schemas\nFDE & System Architecture: Loop Engineering, Harness Engineering, Structured Outputs\nLLMOps, Observability & Security: Tracing & Observability (LangSmith), LLM Evaluation (RAG & Model Metrics), AI Guardrails & Security,\nModel Monitoring\nDeployment & Web Frameworks: FastAPI, AWS Cloud Services, RESTful API Development, Version Control (Git/GitHub)",
+        "Agentic Coding & API Infrastructure\n• Applied agentic workflow tools (Claude Code) and harness engineering to streamline feature development and automated testing.\n• Developed and deployed high-performance asynchronous backend services using FastAPI hosted on AWS.\nMachine Learning & NLP Data Pipelines\n• Conducted extensive Exploratory Data Analysis (EDA) using Pandas and NumPy to prepare structured/unstructured datasets for\nproduction modeling.\n• Designed, trained, and validated Machine Learning and Deep Learning models for classification and text analysis.\nEDUCATION\nVirtual University of Pakistan\n2022 – 2026\nBS in Computer Science (Focus on User Experience)\nLahore, Pakistan\nBISE Lahore\n2021\nICS (Intermediate in Computer Science)\nLahore, Pakistan",
+        "detention of health personnel (16) and forced closure of health facilities (1). Attacks\noccurred in the southern (84), western (36), south-eastern (14), north-eastern and\ncentral (12 each), northern (7), eastern (6) and central highlands (4) regions.\n27. For instance, on 29 October 2025, in Uruzgan Province, a magnetic improvised\nexplosive device attached to the gate of a static health facility operated by an\ninternational non-governmental organization detonated and caused damage to the\nfacility’s main gate, a solar panel and a vehicle used as an ambulance. No casualties\nwere reported. The international non-governmental organization suspended health\nservices for a month and subsequently closed the facility and relocated elsewhere for\nsecurity reasons.\nMilitary use of schools and hospitals\n28. The country task force verified the military use of 64 schools and 1 hospital: 32\nin 2023, 31 in 2024 and 2 in 2025, all attributed to the Taliban, contributing to 32,500\nchildren being deprived of access to education (22,750 boys, 9,750 girls). The military\nuse of schools and hospitals occurred in central (55), north-eastern and western",
+        "centres.\nB. Killing and maiming\n15. The country task force verified the killing (446) and maiming (969) of 1,415\nchildren (1,094 boys, 310 girls, 11 sex unknown); victims ranged in age from only a\nfew months old up to 17: 482 child casualties were verified in 2023, 543 in 2024 and\n390 in 2025. Most child casualties were attributed to unidentified perpetrators\n(1,165), the Taliban (54), ISIL-K (30) and NRF (7). A total of 159 child casualties\nwere attributed to Pakistan armed forces. The southern region remained the most\naffected (355), followed by the south-eastern (267), eastern (227), central (152),\nnorthern (151), western (133), north-eastern (114) and central highlands (16) regions.\n16. Child casualties resulted mainly from explosive ordnance, including explosive\nremnants of war (1,128), which was the leading cause, accounting for 80 per cent of\nall child casualties, followed by cross-border shelling and air strikes by Pakistan\narmed forces (159), gunshot (82), physical assault (30), command-initiated\nimprovised explosive devices6 (10) and hand grenades (6).\n17. Notably, there was a 13 per cent increase in verified child casualties from 2023"
+      ],
+      "scores": {
+        "retrieval_keyword": 1.0,
+        "latency": 83617.85102900013
+      },
+      "pass_fail": {
+        "retrieval_keyword": true,
+        "latency": false
+      },
+      "errors": {}
+    },
+    {
+      "case_id": "M15",
+      "tier": "D_negative_control_optional",
+      "test_type": "Cross-Corpus Abstention / Noise Control",
+      "question": "How many years of experience does Imran Ali have working at the United Nations in Kabul?",
+      "expected_answer": "Not reported in either document (tests whether the retriever avoids false cross-document entity blending between Imran Ali and the UN Afghanistan report).",
+      "actual_answer": "",
+      "latency_ms": 63811.13187300002,
+      "context": [
+        "Imran Ali\nLahore, Pakistan | +92 305 6151224 | imranali.13imran@gmail.com\nPROFESSIONAL SUMMARY\nForward-thinking AI Engineer specialized in Generative AI, Agentic Systems, and end-to-end LLMOps. Experienced in building\nproduction-grade Retrieval-Augmented Generation (RAG) pipelines, implementing multi-agent workflows using LangGraph, and\napplying Model Context Protocol (MCP) standards. Hands-on expertise in harness and loop engineering, observability/tracing\nwith LangSmith, AI guardrails, and building RESTful APIs using FastAPI. Proficient across the full machine learning lifecycle from\ndata analysis to AWS deployment.\nTECHNICAL SKILLS\nGenerative & Agentic AI: Prompt Engineering, RAG Systems, Agentic Frameworks (LangGraph), Model Context Protocol (MCP), Agentic\nCoding (Claude Code), Pydantic Schemas\nFDE & System Architecture: Loop Engineering, Harness Engineering, Structured Outputs\nLLMOps, Observability & Security: Tracing & Observability (LangSmith), LLM Evaluation (RAG & Model Metrics), AI Guardrails & Security,\nModel Monitoring\nDeployment & Web Frameworks: FastAPI, AWS Cloud Services, RESTful API Development, Version Control (Git/GitHub)",
+        "well as restricting women and children’s access to basic services. On 7 September\n2025, the de facto authorities started to strictly enforce restrictions on access to\nUnited Nations offices countrywide for Afghan women personnel of the United\nNations, in line with a previous ban of April 2023 and the expanded application of\nthe letter of December 2022. As a result, women aid workers were removed from\nassisting Afghan returnees at the Islam Qala border crossing in Herat Province in\nNovember 2025. These developments have severely curtailed the movement of\nwomen, affecting their participation in humanitarian response efforts, and have\nundermined access to basic services for women and girls, as well as for returnees, in\naddition to leading the United Nations to suspend some of its humanitarian\noperations.\n7.\nThe overall security situation remained generally stable. Security incidents\nlinked to armed groups occurred but did not seriously threaten the Taliban’s control\nof territory. While Islamic State in Iraq and the Levant-Khorasan (ISIL-K) carried out\nattacks against Taliban personnel, civilians and foreign nationals, attacks by the",
+        "observed from 2024 to 2025 followed local engagement from the United Nations with\nthe Taliban on the release of children from the ranks of their forces. Violations\n__________________\n3  United Nations Children’s Fund (UNICEF), “UNICEF in Afghanistan: annual report 2025”.\n4  Office of the United Nations High Commissioner for Refugees (UNHCR), Afghanistan situation\nupdate, March 2026.\n5  The previous country specific report covered a two-year period only, from 1 January 2021 to\n31 December 2022. As this report covers a three-year period, from 1 January 2023 to\n31 December 2025, the comparative data used cover the preceding three years, from 1 January\n2020 to 31 December 2022.\n26-13343\n4/12",
+        "detention of health personnel (16) and forced closure of health facilities (1). Attacks\noccurred in the southern (84), western (36), south-eastern (14), north-eastern and\ncentral (12 each), northern (7), eastern (6) and central highlands (4) regions.\n27. For instance, on 29 October 2025, in Uruzgan Province, a magnetic improvised\nexplosive device attached to the gate of a static health facility operated by an\ninternational non-governmental organization detonated and caused damage to the\nfacility’s main gate, a solar panel and a vehicle used as an ambulance. No casualties\nwere reported. The international non-governmental organization suspended health\nservices for a month and subsequently closed the facility and relocated elsewhere for\nsecurity reasons.\nMilitary use of schools and hospitals\n28. The country task force verified the military use of 64 schools and 1 hospital: 32\nin 2023, 31 in 2024 and 2 in 2025, all attributed to the Taliban, contributing to 32,500\nchildren being deprived of access to education (22,750 boys, 9,750 girls). The military\nuse of schools and hospitals occurred in central (55), north-eastern and western"
+      ],
+      "scores": {
+        "latency": 63811.13187300002
+      },
+      "pass_fail": {
+        "latency": false
+      },
+      "errors": {}
+    }
+  ],
+  "load_error": null
+}
