@@ -1,0 +1,59 @@
+{
+  "run_id": "run_20261203_060035",
+  "started_at": "2026-12-03T06:00:35+00:00",
+  "finished_at": "2026-12-03T06:05:03+00:00",
+  "duration_seconds": 267.939313,
+  "mode": "retrieval_only",
+  "agent": {
+    "agent": "PipelineRagAgent",
+    "mode": "retrieval",
+    "top_k": 4,
+    "embedder": "CachedEmbed",
+    "vector_store": "QdrantVectorStore",
+    "llm": "VercelRouterLLM"
+  },
+  "judge_model": "qwen3.8-flash:free",
+  "harness_version": "2.0.0",
+  "deepeval_version": "4.3.6",
+  "total_cases": 25,
+  "datasets": [
+    {
+      "source_file": "golden_dataset/Golden_Retriver.json",
+      "dataset_name": "Mixed_UN_CAAC_S_2026_728_and_Imran_Ali_CV_Retriever_Eval",
+      "status": "ok",
+      "results_file": "Golden_Retriver_results.json",
+      "total_cases": 15
+    },
+    {
+      "source_file": "golden_dataset/afghanistan_caac_s_2026_728_eval.json",
+      "dataset_name": "afghanistan_caac_s_2026_728_eval",
+      "status": "ok",
+      "results_file": "afghanistan_caac_s_2026_728_eval_results.json",
+      "total_cases": 10
+    }
+  ],
+  "overall": {
+    "latency": {
+      "key": "latency",
+      "category": "Latency",
+      "display_name": "Latency",
+      "threshold": 10000.0,
+      "average_score": 27037.8127,
+      "pass_rate": 0.56,
+      "total": 25,
+      "passed": 14,
+      "unscored": 0
+    },
+    "retrieval_keyword": {
+      "key": "retrieval_keyword",
+      "category": "Retriever (dataset)",
+      "display_name": "Retrieval Keyword",
+      "threshold": 1.0,
+      "average_score": 0.9286,
+      "pass_rate": 0.9286,
+      "total": 14,
+      "passed": 13,
+      "unscored": 0
+    }
+  }
+}

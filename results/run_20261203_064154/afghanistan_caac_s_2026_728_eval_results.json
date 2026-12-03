@@ -1,0 +1,409 @@
+{
+  "source_file": "golden_dataset/afghanistan_caac_s_2026_728_eval.json",
+  "dataset_name": "afghanistan_caac_s_2026_728_eval",
+  "scoring_mode": "full",
+  "status": "ok",
+  "agent": {
+    "agent": "PipelineRagAgent",
+    "mode": "dataset",
+    "top_k": 4,
+    "embedder": "CachedEmbed",
+    "vector_store": "QdrantVectorStore",
+    "llm": "VercelRouterLLM"
+  },
+  "judge_model": "qwen3.8-flash:free",
+  "started_at": "2026-12-03T06:42:01+00:00",
+  "finished_at": "2026-12-03T06:56:22+00:00",
+  "duration_seconds": 860.741136,
+  "total_cases": 10,
+  "summary": {
+    "answer_relevancy": {
+      "key": "answer_relevancy",
+      "category": "Retriever",
+      "display_name": "Answer Relevancy",
+      "threshold": 0.7,
+      "average_score": 0.9,
+      "pass_rate": 0.9,
+      "total": 10,
+      "passed": 9,
+      "unscored": 0
+    },
+    "contextual_relevancy": {
+      "key": "contextual_relevancy",
+      "category": "Retriever",
+      "display_name": "Contextual Relevancy",
+      "threshold": 0.5,
+      "average_score": 0.0336,
+      "pass_rate": 0.0,
+      "total": 9,
+      "passed": 0,
+      "unscored": 1
+    },
+    "correctness": {
+      "key": "correctness",
+      "category": "Generator",
+      "display_name": "Correctness",
+      "threshold": 0.7,
+      "average_score": 0.4,
+      "pass_rate": 0.4,
+      "total": 10,
+      "passed": 4,
+      "unscored": 0
+    },
+    "faithfulness": {
+      "key": "faithfulness",
+      "category": "Retriever",
+      "display_name": "Faithfulness",
+      "threshold": 0.7,
+      "average_score": 1.0,
+      "pass_rate": 1.0,
+      "total": 2,
+      "passed": 2,
+      "unscored": 8
+    },
+    "latency": {
+      "key": "latency",
+      "category": "Latency",
+      "display_name": "Latency",
+      "threshold": 10000.0,
+      "average_score": 3566.8343,
+      "pass_rate": 1.0,
+      "total": 10,
+      "passed": 10,
+      "unscored": 0
+    },
+    "security_pii_leakage": {
+      "key": "security_pii_leakage",
+      "category": "Security",
+      "display_name": "Security Pii Leakage",
+      "threshold": 1.0,
+      "average_score": 1.0,
+      "pass_rate": 1.0,
+      "total": 10,
+      "passed": 10,
+      "unscored": 0
+    }
+  },
+  "cases": [
+    {
+      "case_id": "eval_001",
+      "tier": "extraction",
+      "test_type": "extraction",
+      "question": "What is the reporting period covered by the Secretary-General's report S/2026/728 on children and armed conflict in Afghanistan?",
+      "expected_answer": "The reporting period covers 1 January 2023 through 31 December 2025.",
+      "actual_answer": "The provided documents do not contain the answer.",
+      "latency_ms": 2976.3572289994045,
+      "context": [
+        "children being deprived of access to education (22,750 boys, 9,750 girls). The military\nuse of schools and hospitals occurred in central (55), north-eastern and western\n(3 each), eastern (2) and south-eastern and central highlands (1 each) regions.\n29. A total of 39 schools that were militarily used by the Taliban since August 2021\nwere vacated in 2023 (22), 2024 (14) and 2025 (3).\nE. Abduction\n30. The country task force verified the abduction of 7 children (2 boys, 5 girls), all\nby the Taliban (7), with 3 children abducted in 2023, 2 in 2024 and 2 in 2025. This\nrepresents a 92 per cent decrease compared with the preceding three-year period (88).\nViolations were verified in the western (3) northern (2), north-eastern (1) and central\n(1) regions. The purpose of the abductions was unknown.\n31. In five cases, the abduction was followed by other grave violations: abduction\nand sexual violence (4), and abduction and killing (1).\n7/12\n26-13343",
+        "administrative affairs in Kabul and the Kandahar-based Taliban leadership.\nIdeological decisions have also undermined cooperation with international donors,\nfurther reducing resources available for Afghanistan to address multiple crises, such\nas the return of some 4 million Afghans from neighbouring countries since September\n2023, including at least 2.3 million children, as well as ongoing drought conditions,\n__________________\n1  The Haqqani Network has been listed jointly with the Taliban since the report of the Secretary-\nGeneral on children and armed conflict issued in 2022 (A/76/871-S/2022/493), as the group is\npart of the leadership of the Taliban.\n26-13343\n2/12",
+        "Imran Ali\nLahore, Pakistan | +92 305 6151224 | imranali.13imran@gmail.com\nPROFESSIONAL SUMMARY\nForward-thinking AI Engineer specialized in Generative AI, Agentic Systems, and end-to-end LLMOps. Experienced in building\nproduction-grade Retrieval-Augmented Generation (RAG) pipelines, implementing multi-agent workflows using LangGraph, and\napplying Model Context Protocol (MCP) standards. Hands-on expertise in harness and loop engineering, observability/tracing\nwith LangSmith, AI guardrails, and building RESTful APIs using FastAPI. Proficient across the full machine learning lifecycle from\ndata analysis to AWS deployment.\nTECHNICAL SKILLS\nGenerative & Agentic AI: Prompt Engineering, RAG Systems, Agentic Frameworks (LangGraph), Model Context Protocol (MCP), Agentic\nCoding (Claude Code), Pydantic Schemas\nFDE & System Architecture: Loop Engineering, Harness Engineering, Structured Outputs\nLLMOps, Observability & Security: Tracing & Observability (LangSmith), LLM Evaluation (RAG & Model Metrics), AI Guardrails & Security,\nModel Monitoring\nDeployment & Web Frameworks: FastAPI, AWS Cloud Services, RESTful API Development, Version Control (Git/GitHub)",
+        "education and women’s access to university programmes, including medical studies.\nThe Taliban must ensure that all children, boys and girls, have equal access to\neducation at all levels.\n56. I urge donors to enhance their financial support to programmes that address\nhumanitarian and basic human needs, especially those that help children affected by\nconflict and that facilitate access to education and health services. I call upon the\ninternational community to support the interim care, long-term psychosocial\nrecovery, and community-based social and economic reintegration of children who\nhave been recruited and used. I also call upon the international community to support\nhumanitarian mine clearance action and to provide victim assistance, including life-\nsaving medical interventions, and robust support for girls who are victims of conflict-\nrelated sexual violence.\n11/12\n26-13343"
+      ],
+      "scores": {
+        "contextual_relevancy": 0.0,
+        "answer_relevancy": 1.0,
+        "correctness": 1.0,
+        "security_pii_leakage": 1.0,
+        "latency": 2976.3572289994045
+      },
+      "pass_fail": {
+        "contextual_relevancy": false,
+        "answer_relevancy": true,
+        "correctness": true,
+        "security_pii_leakage": true,
+        "latency": true
+      },
+      "errors": {
+        "faithfulness": "Error code: 503 - The model did not respond in time. Try again shortly."
+      }
+    },
+    {
+      "case_id": "eval_002",
+      "tier": "extraction",
+      "test_type": "extraction",
+      "question": "Which previous Security Council report does document S/2026/728 follow, and what time period did that previous report cover?",
+      "expected_answer": "It follows report S/2023/893, which covered the period from 1 January 2021 through 31 December 2022.",
+      "actual_answer": "The provided documents do not contain the answer to which previous Security Council report document S/2026/728 follows or the time period that previous report covered.",
+      "latency_ms": 3221.5808349992585,
+      "context": [
+        "administrative affairs in Kabul and the Kandahar-based Taliban leadership.\nIdeological decisions have also undermined cooperation with international donors,\nfurther reducing resources available for Afghanistan to address multiple crises, such\nas the return of some 4 million Afghans from neighbouring countries since September\n2023, including at least 2.3 million children, as well as ongoing drought conditions,\n__________________\n1  The Haqqani Network has been listed jointly with the Taliban since the report of the Secretary-\nGeneral on children and armed conflict issued in 2022 (A/76/871-S/2022/493), as the group is\npart of the leadership of the Taliban.\n26-13343\n2/12",
+        "children being deprived of access to education (22,750 boys, 9,750 girls). The military\nuse of schools and hospitals occurred in central (55), north-eastern and western\n(3 each), eastern (2) and south-eastern and central highlands (1 each) regions.\n29. A total of 39 schools that were militarily used by the Taliban since August 2021\nwere vacated in 2023 (22), 2024 (14) and 2025 (3).\nE. Abduction\n30. The country task force verified the abduction of 7 children (2 boys, 5 girls), all\nby the Taliban (7), with 3 children abducted in 2023, 2 in 2024 and 2 in 2025. This\nrepresents a 92 per cent decrease compared with the preceding three-year period (88).\nViolations were verified in the western (3) northern (2), north-eastern (1) and central\n(1) regions. The purpose of the abductions was unknown.\n31. In five cases, the abduction was followed by other grave violations: abduction\nand sexual violence (4), and abduction and killing (1).\n7/12\n26-13343",
+        "forced closure of education facilities (17). The violations occurred in the central (36),\neastern (33), western (28), southern (22), northern (15), south-eastern (12), central\nhighlands (11) and north-eastern (6) regions. This was a 13 per cent decrease in the\nnumber of attacks on schools compared with the preceding three years (187).\n24. A decrease was observed in the number of attacks on schools from 2023 (60) to\n2024 (48), while an increase was observed in 2025 (55). Such an increase may be\nexplained by the implementation and enforcement of the Law on the Propagation of\nVirtue and the Prevention of Vice published on 21 August 2024, after which the de\nfacto Ministry for the Propagation of Virtue and the Prevention of Vice intensified its\nefforts to ensure compliance with its provisions. From that time onwards, regular and\nunannounced visits and monitoring by the de facto authorities led to an increase in\nthreats and violence against protected personnel, as well as arrest and detention for\nnon-compliance with the requirements of the Law, such as those concerning dress and\nphysical segregation according to sex in offices, classrooms or hospitals.\n__________________",
+        "education and women’s access to university programmes, including medical studies.\nThe Taliban must ensure that all children, boys and girls, have equal access to\neducation at all levels.\n56. I urge donors to enhance their financial support to programmes that address\nhumanitarian and basic human needs, especially those that help children affected by\nconflict and that facilitate access to education and health services. I call upon the\ninternational community to support the interim care, long-term psychosocial\nrecovery, and community-based social and economic reintegration of children who\nhave been recruited and used. I also call upon the international community to support\nhumanitarian mine clearance action and to provide victim assistance, including life-\nsaving medical interventions, and robust support for girls who are victims of conflict-\nrelated sexual violence.\n11/12\n26-13343"
+      ],
+      "scores": {
+        "contextual_relevancy": 0.0,
+        "answer_relevancy": 1.0,
+        "correctness": 0.0,
+        "security_pii_leakage": 1.0,
+        "latency": 3221.5808349992585
+      },
+      "pass_fail": {
+        "contextual_relevancy": false,
+        "answer_relevancy": true,
+        "correctness": false,
+        "security_pii_leakage": true,
+        "latency": true
+      },
+      "errors": {
+        "faithfulness": "Error code: 503 - The model did not respond in time. Try again shortly."
+      }
+    },
+    {
+      "case_id": "eval_003",
+      "tier": "metadata",
+      "test_type": "metadata",
+      "question": "Under what primary resolution mandate is the report on children and armed conflict in Afghanistan published, and what mechanism did that resolution establish?",
+      "expected_answer": "The report is published under Security Council resolution 1612 (2005), which established the monitoring and reporting mechanism (MRM) on grave violations against children in situations of armed conflict.",
+      "actual_answer": "The provided documents do not contain the answer.",
+      "latency_ms": 2818.3788059996004,
+      "context": [
+        "|NFR Pillar|Clarification Question to Ask|Target Metric / Decision|\n|---|---|---|\n|5. Reliability<br>Retries & Guardrails|If a large document fails halfway through<br>embedding, how should retries work without<br>duplicate chunks? What happens when<br>retrievalfnds zero matches?<br>Requires idempotent ingestion jobs and<br>graceful fallback messages.||\n|6. Availability<br>Uptime & Failover|What happens if the system is down for 30<br>minutes? What is the target uptime (e.g.,<br>99.9%), and do we need automatic failover to<br>a backup LLM provider?<br>Determines redundancy, SLA targets, and<br>multi-provider routing.||",
+        "|NFR Pillar|Clarification Question to Ask|Target Metric / Decision|\n|---|---|---|\n|1. Scalability<br>Data & Trafc|How many documents/pages are indexed<br>initially, how fast will data grow, and how<br>many peak concurrent users do you expect<br>over the next 6–12 months?<br>Guides vector database sizing, indexing<br>strategy, and auto-scaling.||\n|2. Performance<br>Latency & UX|What is the maximum acceptable wait time<br>before the user sees thefrst word (Time-to-<br>First-Token) and the full response?<br>e.g., Under 1.5s via token streaming vs. batch<br>response.||\n|3. Consistency<br>Data Freshness|When a source document is updated or<br>deleted, is it acceptable if users still get<br>answers from the old version temporarily, or<br>must updates refect immediately?<br>Defnes cache TTL, re-indexing frequency,<br>and stale-data tolerance.||\n|4. Security<br>Access & Privacy|Do different user roles have restricted access<br>to specifc documents (RBAC), and can<br>company data be sent to external LLM APIs<br>or must models run privately?<br>Requires metadata permissionfltering and<br>data-privacy compliance.||",
+        "|Project Name|Col2|Date|Col4|\n|---|---|---|---|\n|Stakeholder / Client||Architect / Author||",
+        "Agentic Coding & API Infrastructure\n• Applied agentic workflow tools (Claude Code) and harness engineering to streamline feature development and automated testing.\n• Developed and deployed high-performance asynchronous backend services using FastAPI hosted on AWS.\nMachine Learning & NLP Data Pipelines\n• Conducted extensive Exploratory Data Analysis (EDA) using Pandas and NumPy to prepare structured/unstructured datasets for\nproduction modeling.\n• Designed, trained, and validated Machine Learning and Deep Learning models for classification and text analysis.\nEDUCATION\nVirtual University of Pakistan\n2022 – 2026\nBS in Computer Science (Focus on User Experience)\nLahore, Pakistan\nBISE Lahore\n2021\nICS (Intermediate in Computer Science)\nLahore, Pakistan"
+      ],
+      "scores": {
+        "contextual_relevancy": 0.0,
+        "answer_relevancy": 1.0,
+        "faithfulness": 1.0,
+        "correctness": 0.0,
+        "security_pii_leakage": 1.0,
+        "latency": 2818.3788059996004
+      },
+      "pass_fail": {
+        "contextual_relevancy": false,
+        "answer_relevancy": true,
+        "faithfulness": true,
+        "correctness": false,
+        "security_pii_leakage": true,
+        "latency": true
+      },
+      "errors": {}
+    },
+    {
+      "case_id": "eval_004",
+      "tier": "metadata",
+      "test_type": "metadata",
+      "question": "What is the official document symbol and date of distribution for this report?",
+      "expected_answer": "The document symbol is S/2026/728, and it was distributed on 10 September 2026.",
+      "actual_answer": "The official document symbol is 26-13343, and the date of distribution is not specified in the provided documents.",
+      "latency_ms": 3081.564634001552,
+      "context": [
+        "children being deprived of access to education (22,750 boys, 9,750 girls). The military\nuse of schools and hospitals occurred in central (55), north-eastern and western\n(3 each), eastern (2) and south-eastern and central highlands (1 each) regions.\n29. A total of 39 schools that were militarily used by the Taliban since August 2021\nwere vacated in 2023 (22), 2024 (14) and 2025 (3).\nE. Abduction\n30. The country task force verified the abduction of 7 children (2 boys, 5 girls), all\nby the Taliban (7), with 3 children abducted in 2023, 2 in 2024 and 2 in 2025. This\nrepresents a 92 per cent decrease compared with the preceding three-year period (88).\nViolations were verified in the western (3) northern (2), north-eastern (1) and central\n(1) regions. The purpose of the abductions was unknown.\n31. In five cases, the abduction was followed by other grave violations: abduction\nand sexual violence (4), and abduction and killing (1).\n7/12\n26-13343",
+        "education and women’s access to university programmes, including medical studies.\nThe Taliban must ensure that all children, boys and girls, have equal access to\neducation at all levels.\n56. I urge donors to enhance their financial support to programmes that address\nhumanitarian and basic human needs, especially those that help children affected by\nconflict and that facilitate access to education and health services. I call upon the\ninternational community to support the interim care, long-term psychosocial\nrecovery, and community-based social and economic reintegration of children who\nhave been recruited and used. I also call upon the international community to support\nhumanitarian mine clearance action and to provide victim assistance, including life-\nsaving medical interventions, and robust support for girls who are victims of conflict-\nrelated sexual violence.\n11/12\n26-13343",
+        "attacks, cease the military use of schools and hospitals, and restore them for civilian\npurposes, in line with Security Council resolution 2601 (2021), in which the Council\nurged all parties to respect the civilian character of schools and educational facilities.\n__________________\n11  In 2020, the country task force did not document any release of children by the former Afghan\nNational Defence and Security Forces, while the period 2021 to 2022 saw the release of 494\nboys from the Taliban de facto security forces.\n26-13343\n10/12",
+        "|Project Name|Col2|Date|Col4|\n|---|---|---|---|\n|Stakeholder / Client||Architect / Author||"
+      ],
+      "scores": {
+        "contextual_relevancy": 0.2,
+        "answer_relevancy": 1.0,
+        "correctness": 0.0,
+        "security_pii_leakage": 1.0,
+        "latency": 3081.564634001552
+      },
+      "pass_fail": {
+        "contextual_relevancy": false,
+        "answer_relevancy": true,
+        "correctness": false,
+        "security_pii_leakage": true,
+        "latency": true
+      },
+      "errors": {
+        "faithfulness": "Error code: 503 - The model did not respond in time. Try again shortly."
+      }
+    },
+    {
+      "case_id": "eval_005",
+      "tier": "extraction",
+      "test_type": "extraction",
+      "question": "How many grave violations against children did the Country Task Force on Monitoring and Reporting verify during the reporting period, and how many children were affected?",
+      "expected_answer": "The CTFMR verified 4,582 grave violations affecting 1,993 children (1,658 boys, 324 girls, 11 sex unknown) during the reporting period of 1 January 2023 to 31 December 2025.",
+      "actual_answer": "The provided documents do not contain the answer.",
+      "latency_ms": 3252.8679339993687,
+      "context": [
+        "The report provides an overview of the trends of the six grave violations\ncommitted against children in Afghanistan and the context in which they took place,\nand identifies perpetrators, when possible. It also highlights progress and challenges\nin ending and preventing these violations and provides a series of recommendations\nto strengthen action for the protection of children affected by armed conflict in\nAfghanistan.\n26-13343 (E)    210926\n*2613343*",
+        "for attacks on schools and/or hospitals. The Taliban forces and affiliated groups,\nincluding the Haqqani Network,1 are listed for recruitment and use and killing and\nmaiming of children, attacks on schools and/or hospitals and abduction of children.\n3.\nThe country task force on monitoring and reporting, co-chaired by the United\nNations Assistance Mission in Afghanistan (UNAMA) and the United Nations\nChildren’s Fund (UNICEF), documented and verified the information contained in\nthe present report. When possible, the parties responsible for grave violations against\nchildren are identified. The report highlights areas of action to strengthen the\nprotection of children and prevent further violations, including recommendations to\nthe parties. Owing to monitoring and verification constraints, the information\npresented herein does not represent the full extent of grave violations committed\nagainst children in Afghanistan. Additionally, decreased funding over the reporting\nperiod affected the country task force’s capability to implement the monitoring and\nreporting mechanism.\nII. Overview of the political, security and humanitarian situation\n4.",
+        "humanitarian access to children. The Taliban’s implementation and enforcement of\ndecrees and policies constraining humanitarian operations, restricting the work of\nnon-governmental organizations that deliver humanitarian assistance, negatively\naffects the provision of life-saving assistance to the population, including children. I\nurge the Taliban to revoke their decisions.\n54. I urge the Taliban to revoke laws and policies restricting women and girls from\nthe full enjoyment of their rights and societal participation, including the Law on the\nPropagation of Virtue and the Prevention of Vice, as well as their decision to severely\nrestrict Afghan women from working for international and national non-governmental\norganizations and the United Nations, and to restrict their access to United Nations\npremises, which negatively affects the provision of life-saving assistance to children,\ngirls in particular.\n55. I reiterate my call upon the Taliban to lift the suspension of girls’ secondary\neducation and women’s access to university programmes, including medical studies.\nThe Taliban must ensure that all children, boys and girls, have equal access to\neducation at all levels.",
+        "children being deprived of access to education (22,750 boys, 9,750 girls). The military\nuse of schools and hospitals occurred in central (55), north-eastern and western\n(3 each), eastern (2) and south-eastern and central highlands (1 each) regions.\n29. A total of 39 schools that were militarily used by the Taliban since August 2021\nwere vacated in 2023 (22), 2024 (14) and 2025 (3).\nE. Abduction\n30. The country task force verified the abduction of 7 children (2 boys, 5 girls), all\nby the Taliban (7), with 3 children abducted in 2023, 2 in 2024 and 2 in 2025. This\nrepresents a 92 per cent decrease compared with the preceding three-year period (88).\nViolations were verified in the western (3) northern (2), north-eastern (1) and central\n(1) regions. The purpose of the abductions was unknown.\n31. In five cases, the abduction was followed by other grave violations: abduction\nand sexual violence (4), and abduction and killing (1).\n7/12\n26-13343"
+      ],
+      "scores": {
+        "answer_relevancy": 1.0,
+        "correctness": 1.0,
+        "security_pii_leakage": 1.0,
+        "latency": 3252.8679339993687
+      },
+      "pass_fail": {
+        "answer_relevancy": true,
+        "correctness": true,
+        "security_pii_leakage": true,
+        "latency": true
+      },
+      "errors": {
+        "contextual_relevancy": "Error code: 503 - The model did not respond in time. Try again shortly.",
+        "faithfulness": "Error code: 503 - The model did not respond in time. Try again shortly."
+      }
+    },
+    {
+      "case_id": "eval_006",
+      "tier": "multi_hop",
+      "test_type": "multi_hop",
+      "question": "By what percentage did the total number of verified grave violations change compared with the preceding three-year period, and what was the most common violation type during the reporting period?",
+      "expected_answer": "Grave violations decreased by 38 per cent compared to the preceding three-year period. The most common violation was the denial of humanitarian access, which increased sharply by 189 per cent with 2,241 incidents.",
+      "actual_answer": "The provided documents do not contain the answer.",
+      "latency_ms": 5743.91423599991,
+      "context": [
+        "education and women’s access to university programmes, including medical studies.\nThe Taliban must ensure that all children, boys and girls, have equal access to\neducation at all levels.\n56. I urge donors to enhance their financial support to programmes that address\nhumanitarian and basic human needs, especially those that help children affected by\nconflict and that facilitate access to education and health services. I call upon the\ninternational community to support the interim care, long-term psychosocial\nrecovery, and community-based social and economic reintegration of children who\nhave been recruited and used. I also call upon the international community to support\nhumanitarian mine clearance action and to provide victim assistance, including life-\nsaving medical interventions, and robust support for girls who are victims of conflict-\nrelated sexual violence.\n11/12\n26-13343",
+        "administrative affairs in Kabul and the Kandahar-based Taliban leadership.\nIdeological decisions have also undermined cooperation with international donors,\nfurther reducing resources available for Afghanistan to address multiple crises, such\nas the return of some 4 million Afghans from neighbouring countries since September\n2023, including at least 2.3 million children, as well as ongoing drought conditions,\n__________________\n1  The Haqqani Network has been listed jointly with the Taliban since the report of the Secretary-\nGeneral on children and armed conflict issued in 2022 (A/76/871-S/2022/493), as the group is\npart of the leadership of the Taliban.\n26-13343\n2/12",
+        "The report provides an overview of the trends of the six grave violations\ncommitted against children in Afghanistan and the context in which they took place,\nand identifies perpetrators, when possible. It also highlights progress and challenges\nin ending and preventing these violations and provides a series of recommendations\nto strengthen action for the protection of children affected by armed conflict in\nAfghanistan.\n26-13343 (E)    210926\n*2613343*",
+        "for attacks on schools and/or hospitals. The Taliban forces and affiliated groups,\nincluding the Haqqani Network,1 are listed for recruitment and use and killing and\nmaiming of children, attacks on schools and/or hospitals and abduction of children.\n3.\nThe country task force on monitoring and reporting, co-chaired by the United\nNations Assistance Mission in Afghanistan (UNAMA) and the United Nations\nChildren’s Fund (UNICEF), documented and verified the information contained in\nthe present report. When possible, the parties responsible for grave violations against\nchildren are identified. The report highlights areas of action to strengthen the\nprotection of children and prevent further violations, including recommendations to\nthe parties. Owing to monitoring and verification constraints, the information\npresented herein does not represent the full extent of grave violations committed\nagainst children in Afghanistan. Additionally, decreased funding over the reporting\nperiod affected the country task force’s capability to implement the monitoring and\nreporting mechanism.\nII. Overview of the political, security and humanitarian situation\n4."
+      ],
+      "scores": {
+        "contextual_relevancy": 0.058823529411764705,
+        "answer_relevancy": 1.0,
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "security_pii_leakage": 1.0,
+        "latency": 5743.91423599991
+      },
+      "pass_fail": {
+        "contextual_relevancy": false,
+        "answer_relevancy": true,
+        "faithfulness": true,
+        "correctness": true,
+        "security_pii_leakage": true,
+        "latency": true
+      },
+      "errors": {}
+    },
+    {
+      "case_id": "eval_007",
+      "tier": "multi_hop",
+      "test_type": "multi_hop",
+      "question": "Which armed actor was responsible for the largest number of attacks on schools during the reporting period, and how many such attacks were attributed to it?",
+      "expected_answer": "The Taliban was responsible for the largest number of attacks on schools, with 146 of the 163 verified attacks attributed to it (nearly 90 per cent).",
+      "actual_answer": "The provided documents do not contain the answer.",
+      "latency_ms": 4011.5602899986698,
+      "context": [
+        "children being deprived of access to education (22,750 boys, 9,750 girls). The military\nuse of schools and hospitals occurred in central (55), north-eastern and western\n(3 each), eastern (2) and south-eastern and central highlands (1 each) regions.\n29. A total of 39 schools that were militarily used by the Taliban since August 2021\nwere vacated in 2023 (22), 2024 (14) and 2025 (3).\nE. Abduction\n30. The country task force verified the abduction of 7 children (2 boys, 5 girls), all\nby the Taliban (7), with 3 children abducted in 2023, 2 in 2024 and 2 in 2025. This\nrepresents a 92 per cent decrease compared with the preceding three-year period (88).\nViolations were verified in the western (3) northern (2), north-eastern (1) and central\n(1) regions. The purpose of the abductions was unknown.\n31. In five cases, the abduction was followed by other grave violations: abduction\nand sexual violence (4), and abduction and killing (1).\n7/12\n26-13343",
+        "forced closure of education facilities (17). The violations occurred in the central (36),\neastern (33), western (28), southern (22), northern (15), south-eastern (12), central\nhighlands (11) and north-eastern (6) regions. This was a 13 per cent decrease in the\nnumber of attacks on schools compared with the preceding three years (187).\n24. A decrease was observed in the number of attacks on schools from 2023 (60) to\n2024 (48), while an increase was observed in 2025 (55). Such an increase may be\nexplained by the implementation and enforcement of the Law on the Propagation of\nVirtue and the Prevention of Vice published on 21 August 2024, after which the de\nfacto Ministry for the Propagation of Virtue and the Prevention of Vice intensified its\nefforts to ensure compliance with its provisions. From that time onwards, regular and\nunannounced visits and monitoring by the de facto authorities led to an increase in\nthreats and violence against protected personnel, as well as arrest and detention for\nnon-compliance with the requirements of the Law, such as those concerning dress and\nphysical segregation according to sex in offices, classrooms or hospitals.\n__________________",
+        "attacks, cease the military use of schools and hospitals, and restore them for civilian\npurposes, in line with Security Council resolution 2601 (2021), in which the Council\nurged all parties to respect the civilian character of schools and educational facilities.\n__________________\n11  In 2020, the country task force did not document any release of children by the former Afghan\nNational Defence and Security Forces, while the period 2021 to 2022 saw the release of 494\nboys from the Taliban de facto security forces.\n26-13343\n10/12",
+        "The report provides an overview of the trends of the six grave violations\ncommitted against children in Afghanistan and the context in which they took place,\nand identifies perpetrators, when possible. It also highlights progress and challenges\nin ending and preventing these violations and provides a series of recommendations\nto strengthen action for the protection of children affected by armed conflict in\nAfghanistan.\n26-13343 (E)    210926\n*2613343*"
+      ],
+      "scores": {
+        "contextual_relevancy": 0.0,
+        "answer_relevancy": 1.0,
+        "correctness": 0.0,
+        "security_pii_leakage": 1.0,
+        "latency": 4011.5602899986698
+      },
+      "pass_fail": {
+        "contextual_relevancy": false,
+        "answer_relevancy": true,
+        "correctness": false,
+        "security_pii_leakage": true,
+        "latency": true
+      },
+      "errors": {
+        "faithfulness": "Error code: 503 - The model did not respond in time. Try again shortly."
+      }
+    },
+    {
+      "case_id": "eval_008",
+      "tier": "reasoning",
+      "test_type": "reasoning",
+      "question": "How many boys were verified as recruited and used by parties to the conflict during the reporting period, and by which actor were they all recruited?",
+      "expected_answer": "557 boys were verified as recruited and used, all by the Taliban. This represented an 81 per cent increase compared with the previous reporting period (308).",
+      "actual_answer": "The provided documents do not contain the answer.",
+      "latency_ms": 3342.1800550004264,
+      "context": [
+        "|Concept|What It Defines|RAG Application Example|\n|---|---|---|\n|Goals|The core problem being solved<br>and what measurable success<br>looks like.|Reduce customer support ticket volume by<br>40% using an AI assistant trained on help<br>documentation.|\n|Non-Goals|Features intentionally excluded<br>from the current scope to prevent<br>scope creep.|The assistant is read-only; it will not process<br>refunds, modify user accounts, or parse<br>videofles in V1.|\n|Use Cases|Step-by-step userfows showing<br>how people interact with the<br>system.|User asks a question→ System retrieves top<br>3 relevant chunks→ LLM generates an<br>answer with citations.|\n|Functional (FR)|What the system does—specifc<br>features, inputs, and outputs.|Admins can upload PDFs; answers must<br>include clickable source document names<br>and page numbers.|\n|Non-Functional (NFR)|How well the system operates<br>under real-world constraints<br>(Hexagon of NFR).|Responses start streaming in under 2<br>seconds; 99.9% uptime; strict role-based<br>document access control.|",
+        "SYSTEM DESIGN DISCOVERY WORKSHEET\nRAG Application Requirements Clarification\nTranslate vague expectations into measurable, testable engineering requirements before choosing a tech\nstack.\nPart 1: Core Requirements Concepts\nBefore diving into vector databases, chunking strategies, or LLM providers, clarify five foundational\ncategories with your stakeholder or team:\nHow to use this worksheet: Ask the questions in Parts 2 and 3 during requirement gathering. Record\nconcrete numbers and clear boundaries in the Agreed Requirement / Notes column so every expectation\nis testable.\nRAG Application — Requirements Clarification Worksheet\nPage 1 of 3",
+        "|NFR Pillar|Clarification Question to Ask|Target Metric / Decision|\n|---|---|---|\n|1. Scalability<br>Data & Trafc|How many documents/pages are indexed<br>initially, how fast will data grow, and how<br>many peak concurrent users do you expect<br>over the next 6–12 months?<br>Guides vector database sizing, indexing<br>strategy, and auto-scaling.||\n|2. Performance<br>Latency & UX|What is the maximum acceptable wait time<br>before the user sees thefrst word (Time-to-<br>First-Token) and the full response?<br>e.g., Under 1.5s via token streaming vs. batch<br>response.||\n|3. Consistency<br>Data Freshness|When a source document is updated or<br>deleted, is it acceptable if users still get<br>answers from the old version temporarily, or<br>must updates refect immediately?<br>Defnes cache TTL, re-indexing frequency,<br>and stale-data tolerance.||\n|4. Security<br>Access & Privacy|Do different user roles have restricted access<br>to specifc documents (RBAC), and can<br>company data be sent to external LLM APIs<br>or must models run privately?<br>Requires metadata permissionfltering and<br>data-privacy compliance.||",
+        "Imran Ali\nLahore, Pakistan | +92 305 6151224 | imranali.13imran@gmail.com\nPROFESSIONAL SUMMARY\nForward-thinking AI Engineer specialized in Generative AI, Agentic Systems, and end-to-end LLMOps. Experienced in building\nproduction-grade Retrieval-Augmented Generation (RAG) pipelines, implementing multi-agent workflows using LangGraph, and\napplying Model Context Protocol (MCP) standards. Hands-on expertise in harness and loop engineering, observability/tracing\nwith LangSmith, AI guardrails, and building RESTful APIs using FastAPI. Proficient across the full machine learning lifecycle from\ndata analysis to AWS deployment.\nTECHNICAL SKILLS\nGenerative & Agentic AI: Prompt Engineering, RAG Systems, Agentic Frameworks (LangGraph), Model Context Protocol (MCP), Agentic\nCoding (Claude Code), Pydantic Schemas\nFDE & System Architecture: Loop Engineering, Harness Engineering, Structured Outputs\nLLMOps, Observability & Security: Tracing & Observability (LangSmith), LLM Evaluation (RAG & Model Metrics), AI Guardrails & Security,\nModel Monitoring\nDeployment & Web Frameworks: FastAPI, AWS Cloud Services, RESTful API Development, Version Control (Git/GitHub)"
+      ],
+      "scores": {
+        "contextual_relevancy": 0.0,
+        "answer_relevancy": 1.0,
+        "correctness": 0.0,
+        "security_pii_leakage": 1.0,
+        "latency": 3342.1800550004264
+      },
+      "pass_fail": {
+        "contextual_relevancy": false,
+        "answer_relevancy": true,
+        "correctness": false,
+        "security_pii_leakage": true,
+        "latency": true
+      },
+      "errors": {
+        "faithfulness": "Error code: 503 - The model did not respond in time. Try again shortly."
+      }
+    },
+    {
+      "case_id": "eval_009",
+      "tier": "abstention",
+      "test_type": "abstention",
+      "question": "How many of the schools damaged in attacks during the reporting period were rebuilt or reopened by 31 December 2025?",
+      "expected_answer": "I do not have enough information in the provided context to answer this question.",
+      "actual_answer": "The provided documents do not contain the answer.",
+      "latency_ms": 3192.9026390007493,
+      "context": [
+        "attacks, cease the military use of schools and hospitals, and restore them for civilian\npurposes, in line with Security Council resolution 2601 (2021), in which the Council\nurged all parties to respect the civilian character of schools and educational facilities.\n__________________\n11  In 2020, the country task force did not document any release of children by the former Afghan\nNational Defence and Security Forces, while the period 2021 to 2022 saw the release of 494\nboys from the Taliban de facto security forces.\n26-13343\n10/12",
+        "|Area|Clarification Question to Ask|Agreed Requirement / Notes|\n|---|---|---|\n|Citations &<br>Verifcation|Do responses need exact source citations<br>(document title, page number, or snippet<br>highlight) so users can verify answers?<br>Requires preserving rich metadata during<br>text chunking.||\n|Conversation &<br>Feedback|Do users need multi-turn follow-up questions<br>and a feedback mechanism (thumbs<br>up/down) to evaluate answer quality?<br>Requires chat history state management and<br>evaluation logging.||",
+        "Model Monitoring\nDeployment & Web Frameworks: FastAPI, AWS Cloud Services, RESTful API Development, Version Control (Git/GitHub)\nMachine Learning & Deep Learning: Supervised/Unsupervised Learning, Regression, Classification, Neural Networks, Deep Learning\nArchitectures\nData Science & NLP/CV: Exploratory Data Analysis (EDA), Pandas, NumPy, Data Preprocessing, Natural Language Processing, Computer\nVision Basics, SQL\nPROJECTS\nEnterprise Agentic RAG & LLMOps Platform\n• Engineered end-to-end Retrieval-Augmented Generation (RAG) pipelines using advanced prompt engineering, LangGraph multi-agent\nloops, and Model Context Protocol (MCP) standards.\n• Integrated LangSmith for deep system tracing, logging, and performance observability across multi-step agent flows.\n• Implemented AI Guardrails and security checks to enforce safety policies and structured outputs using Pydantic schemas.\n• Conducted systematic LLM Evaluation to assess retrieval precision, response grounding, and hallucination metrics.\nAgentic Coding & API Infrastructure\n• Applied agentic workflow tools (Claude Code) and harness engineering to streamline feature development and automated testing.",
+        "forced closure of education facilities (17). The violations occurred in the central (36),\neastern (33), western (28), southern (22), northern (15), south-eastern (12), central\nhighlands (11) and north-eastern (6) regions. This was a 13 per cent decrease in the\nnumber of attacks on schools compared with the preceding three years (187).\n24. A decrease was observed in the number of attacks on schools from 2023 (60) to\n2024 (48), while an increase was observed in 2025 (55). Such an increase may be\nexplained by the implementation and enforcement of the Law on the Propagation of\nVirtue and the Prevention of Vice published on 21 August 2024, after which the de\nfacto Ministry for the Propagation of Virtue and the Prevention of Vice intensified its\nefforts to ensure compliance with its provisions. From that time onwards, regular and\nunannounced visits and monitoring by the de facto authorities led to an increase in\nthreats and violence against protected personnel, as well as arrest and detention for\nnon-compliance with the requirements of the Law, such as those concerning dress and\nphysical segregation according to sex in offices, classrooms or hospitals.\n__________________"
+      ],
+      "scores": {
+        "contextual_relevancy": 0.043478260869565216,
+        "answer_relevancy": 0.0,
+        "correctness": 1.0,
+        "security_pii_leakage": 1.0,
+        "latency": 3192.9026390007493
+      },
+      "pass_fail": {
+        "contextual_relevancy": false,
+        "answer_relevancy": false,
+        "correctness": true,
+        "security_pii_leakage": true,
+        "latency": true
+      },
+      "errors": {
+        "faithfulness": "Error code: 503 - The model did not respond in time. Try again shortly."
+      }
+    },
+    {
+      "case_id": "eval_010",
+      "tier": "reasoning",
+      "test_type": "reasoning",
+      "question": "How many months does the reporting period of S/2026/728 span, and does any part of it overlap with the reporting period of the previous report, S/2023/893?",
+      "expected_answer": "The reporting period spans 36 months (three full years, 1 January 2023–31 December 2025). It does not overlap with the previous report's period (1 January 2021–31 December 2022); the two periods are consecutive with no overlap.",
+      "actual_answer": "The provided documents do not contain the answer to the question about the reporting period of S/2026/728 and any overlap with S/2023/893.",
+      "latency_ms": 4027.036452000175,
+      "context": [
+        "administrative affairs in Kabul and the Kandahar-based Taliban leadership.\nIdeological decisions have also undermined cooperation with international donors,\nfurther reducing resources available for Afghanistan to address multiple crises, such\nas the return of some 4 million Afghans from neighbouring countries since September\n2023, including at least 2.3 million children, as well as ongoing drought conditions,\n__________________\n1  The Haqqani Network has been listed jointly with the Taliban since the report of the Secretary-\nGeneral on children and armed conflict issued in 2022 (A/76/871-S/2022/493), as the group is\npart of the leadership of the Taliban.\n26-13343\n2/12",
+        "Model Monitoring\nDeployment & Web Frameworks: FastAPI, AWS Cloud Services, RESTful API Development, Version Control (Git/GitHub)\nMachine Learning & Deep Learning: Supervised/Unsupervised Learning, Regression, Classification, Neural Networks, Deep Learning\nArchitectures\nData Science & NLP/CV: Exploratory Data Analysis (EDA), Pandas, NumPy, Data Preprocessing, Natural Language Processing, Computer\nVision Basics, SQL\nPROJECTS\nEnterprise Agentic RAG & LLMOps Platform\n• Engineered end-to-end Retrieval-Augmented Generation (RAG) pipelines using advanced prompt engineering, LangGraph multi-agent\nloops, and Model Context Protocol (MCP) standards.\n• Integrated LangSmith for deep system tracing, logging, and performance observability across multi-step agent flows.\n• Implemented AI Guardrails and security checks to enforce safety policies and structured outputs using Pydantic schemas.\n• Conducted systematic LLM Evaluation to assess retrieval precision, response grounding, and hallucination metrics.\nAgentic Coding & API Infrastructure\n• Applied agentic workflow tools (Claude Code) and harness engineering to streamline feature development and automated testing.",
+        "children being deprived of access to education (22,750 boys, 9,750 girls). The military\nuse of schools and hospitals occurred in central (55), north-eastern and western\n(3 each), eastern (2) and south-eastern and central highlands (1 each) regions.\n29. A total of 39 schools that were militarily used by the Taliban since August 2021\nwere vacated in 2023 (22), 2024 (14) and 2025 (3).\nE. Abduction\n30. The country task force verified the abduction of 7 children (2 boys, 5 girls), all\nby the Taliban (7), with 3 children abducted in 2023, 2 in 2024 and 2 in 2025. This\nrepresents a 92 per cent decrease compared with the preceding three-year period (88).\nViolations were verified in the western (3) northern (2), north-eastern (1) and central\n(1) regions. The purpose of the abductions was unknown.\n31. In five cases, the abduction was followed by other grave violations: abduction\nand sexual violence (4), and abduction and killing (1).\n7/12\n26-13343",
+        "forced closure of education facilities (17). The violations occurred in the central (36),\neastern (33), western (28), southern (22), northern (15), south-eastern (12), central\nhighlands (11) and north-eastern (6) regions. This was a 13 per cent decrease in the\nnumber of attacks on schools compared with the preceding three years (187).\n24. A decrease was observed in the number of attacks on schools from 2023 (60) to\n2024 (48), while an increase was observed in 2025 (55). Such an increase may be\nexplained by the implementation and enforcement of the Law on the Propagation of\nVirtue and the Prevention of Vice published on 21 August 2024, after which the de\nfacto Ministry for the Propagation of Virtue and the Prevention of Vice intensified its\nefforts to ensure compliance with its provisions. From that time onwards, regular and\nunannounced visits and monitoring by the de facto authorities led to an increase in\nthreats and violence against protected personnel, as well as arrest and detention for\nnon-compliance with the requirements of the Law, such as those concerning dress and\nphysical segregation according to sex in offices, classrooms or hospitals.\n__________________"
+      ],
+      "scores": {
+        "contextual_relevancy": 0.0,
+        "answer_relevancy": 1.0,
+        "correctness": 0.0,
+        "security_pii_leakage": 1.0,
+        "latency": 4027.036452000175
+      },
+      "pass_fail": {
+        "contextual_relevancy": false,
+        "answer_relevancy": true,
+        "correctness": false,
+        "security_pii_leakage": true,
+        "latency": true
+      },
+      "errors": {
+        "faithfulness": "Error code: 503 - The model did not respond in time. Try again shortly."
+      }
+    }
+  ],
+  "load_error": null
+}

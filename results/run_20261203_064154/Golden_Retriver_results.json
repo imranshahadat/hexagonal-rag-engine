@@ -1,0 +1,404 @@
+{
+  "source_file": "golden_dataset/Golden_Retriver.json",
+  "dataset_name": "Mixed_UN_CAAC_S_2026_728_and_Imran_Ali_CV_Retriever_Eval",
+  "scoring_mode": "retrieval_only",
+  "status": "ok",
+  "agent": {
+    "agent": "PipelineRagAgent",
+    "mode": "dataset",
+    "top_k": 4,
+    "embedder": "CachedEmbed",
+    "vector_store": "QdrantVectorStore",
+    "llm": "VercelRouterLLM"
+  },
+  "judge_model": "qwen3.8-flash:free",
+  "started_at": "2026-12-03T06:41:54+00:00",
+  "finished_at": "2026-12-03T06:42:01+00:00",
+  "duration_seconds": 7.688542,
+  "total_cases": 15,
+  "summary": {
+    "latency": {
+      "key": "latency",
+      "category": "Latency",
+      "display_name": "Latency",
+      "threshold": 10000.0,
+      "average_score": 1798.4488,
+      "pass_rate": 1.0,
+      "total": 15,
+      "passed": 15,
+      "unscored": 0
+    },
+    "retrieval_keyword": {
+      "key": "retrieval_keyword",
+      "category": "Retriever (dataset)",
+      "display_name": "Retrieval Keyword",
+      "threshold": 1.0,
+      "average_score": 0.1429,
+      "pass_rate": 0.1429,
+      "total": 14,
+      "passed": 2,
+      "unscored": 0
+    }
+  },
+  "cases": [
+    {
+      "case_id": "M01",
+      "tier": "A_verbatim_single_fact",
+      "test_type": "Direct Entity & Role Lookup",
+      "question": "What is the official title of the UN official who met with a Taliban representative in Doha in December 2025?",
+      "expected_answer": "Special Representative of the Secretary-General for Children and Armed Conflict.",
+      "actual_answer": "",
+      "latency_ms": 2777.1978430009767,
+      "context": [
+        "|NFR Pillar|Clarification Question to Ask|Target Metric / Decision|\n|---|---|---|\n|5. Reliability<br>Retries & Guardrails|If a large document fails halfway through<br>embedding, how should retries work without<br>duplicate chunks? What happens when<br>retrievalfnds zero matches?<br>Requires idempotent ingestion jobs and<br>graceful fallback messages.||\n|6. Availability<br>Uptime & Failover|What happens if the system is down for 30<br>minutes? What is the target uptime (e.g.,<br>99.9%), and do we need automatic failover to<br>a backup LLM provider?<br>Determines redundancy, SLA targets, and<br>multi-provider routing.||",
+        "administrative affairs in Kabul and the Kandahar-based Taliban leadership.\nIdeological decisions have also undermined cooperation with international donors,\nfurther reducing resources available for Afghanistan to address multiple crises, such\nas the return of some 4 million Afghans from neighbouring countries since September\n2023, including at least 2.3 million children, as well as ongoing drought conditions,\n__________________\n1  The Haqqani Network has been listed jointly with the Taliban since the report of the Secretary-\nGeneral on children and armed conflict issued in 2022 (A/76/871-S/2022/493), as the group is\npart of the leadership of the Taliban.\n26-13343\n2/12",
+        "Agentic Coding & API Infrastructure\n• Applied agentic workflow tools (Claude Code) and harness engineering to streamline feature development and automated testing.\n• Developed and deployed high-performance asynchronous backend services using FastAPI hosted on AWS.\nMachine Learning & NLP Data Pipelines\n• Conducted extensive Exploratory Data Analysis (EDA) using Pandas and NumPy to prepare structured/unstructured datasets for\nproduction modeling.\n• Designed, trained, and validated Machine Learning and Deep Learning models for classification and text analysis.\nEDUCATION\nVirtual University of Pakistan\n2022 – 2026\nBS in Computer Science (Focus on User Experience)\nLahore, Pakistan\nBISE Lahore\n2021\nICS (Intermediate in Computer Science)\nLahore, Pakistan",
+        "Model Monitoring\nDeployment & Web Frameworks: FastAPI, AWS Cloud Services, RESTful API Development, Version Control (Git/GitHub)\nMachine Learning & Deep Learning: Supervised/Unsupervised Learning, Regression, Classification, Neural Networks, Deep Learning\nArchitectures\nData Science & NLP/CV: Exploratory Data Analysis (EDA), Pandas, NumPy, Data Preprocessing, Natural Language Processing, Computer\nVision Basics, SQL\nPROJECTS\nEnterprise Agentic RAG & LLMOps Platform\n• Engineered end-to-end Retrieval-Augmented Generation (RAG) pipelines using advanced prompt engineering, LangGraph multi-agent\nloops, and Model Context Protocol (MCP) standards.\n• Integrated LangSmith for deep system tracing, logging, and performance observability across multi-step agent flows.\n• Implemented AI Guardrails and security checks to enforce safety policies and structured outputs using Pydantic schemas.\n• Conducted systematic LLM Evaluation to assess retrieval precision, response grounding, and hallucination metrics.\nAgentic Coding & API Infrastructure\n• Applied agentic workflow tools (Claude Code) and harness engineering to streamline feature development and automated testing."
+      ],
+      "scores": {
+        "retrieval_keyword": 0.0,
+        "latency": 2777.1978430009767
+      },
+      "pass_fail": {
+        "retrieval_keyword": false,
+        "latency": true
+      },
+      "errors": {}
+    },
+    {
+      "case_id": "M02",
+      "tier": "B_entity_attribution",
+      "test_type": "Cross-Axis Attribution",
+      "question": "Which group carried out the 557 verified cases of child recruitment and use?",
+      "expected_answer": "The Taliban.",
+      "actual_answer": "",
+      "latency_ms": 3251.89195799976,
+      "context": [
+        "children being deprived of access to education (22,750 boys, 9,750 girls). The military\nuse of schools and hospitals occurred in central (55), north-eastern and western\n(3 each), eastern (2) and south-eastern and central highlands (1 each) regions.\n29. A total of 39 schools that were militarily used by the Taliban since August 2021\nwere vacated in 2023 (22), 2024 (14) and 2025 (3).\nE. Abduction\n30. The country task force verified the abduction of 7 children (2 boys, 5 girls), all\nby the Taliban (7), with 3 children abducted in 2023, 2 in 2024 and 2 in 2025. This\nrepresents a 92 per cent decrease compared with the preceding three-year period (88).\nViolations were verified in the western (3) northern (2), north-eastern (1) and central\n(1) regions. The purpose of the abductions was unknown.\n31. In five cases, the abduction was followed by other grave violations: abduction\nand sexual violence (4), and abduction and killing (1).\n7/12\n26-13343",
+        "|NFR Pillar|Clarification Question to Ask|Target Metric / Decision|\n|---|---|---|\n|1. Scalability<br>Data & Trafc|How many documents/pages are indexed<br>initially, how fast will data grow, and how<br>many peak concurrent users do you expect<br>over the next 6–12 months?<br>Guides vector database sizing, indexing<br>strategy, and auto-scaling.||\n|2. Performance<br>Latency & UX|What is the maximum acceptable wait time<br>before the user sees thefrst word (Time-to-<br>First-Token) and the full response?<br>e.g., Under 1.5s via token streaming vs. batch<br>response.||\n|3. Consistency<br>Data Freshness|When a source document is updated or<br>deleted, is it acceptable if users still get<br>answers from the old version temporarily, or<br>must updates refect immediately?<br>Defnes cache TTL, re-indexing frequency,<br>and stale-data tolerance.||\n|4. Security<br>Access & Privacy|Do different user roles have restricted access<br>to specifc documents (RBAC), and can<br>company data be sent to external LLM APIs<br>or must models run privately?<br>Requires metadata permissionfltering and<br>data-privacy compliance.||",
+        "S/2026/728\nC. Rape and other forms of sexual violence\n19. The country task force verified 24 cases of rape and other forms of sexual\nviolence against 24 children (8 boys,16 girls), with 12 cases in 2023, 6 in 2024 and\n6 in 2025. This was a 29 per cent decrease compared with the preceding three-year\nperiod (34). The violations were attributed to the Taliban (21) and unidentified\nperpetrators (3) and occurred in the northern (8), western (5), north-eastern (5), south-\neastern (3), central highlands (2) and central (1) regions.\n20. Verified cases included rape (14), forced marriage (7), attempted rape (2) and\nsexual assault (1). In 10 cases, the alleged perpetrators were arrested while in 13\ncases, they remained at large. In the remaining instance, the alleged perpetrator was\nkilled.\n21. The scale of sexual violence against children is underreported owing to fear of\nsocietal stigma, family ostracization, reprisal attacks by perpetrators and/or their\nfamilies, weak rule of law and perceived impunity due to the referral of most cases to\ntraditional dispute resolution mechanisms by the de facto authorities, the absence of",
+        "|Concept|What It Defines|RAG Application Example|\n|---|---|---|\n|Goals|The core problem being solved<br>and what measurable success<br>looks like.|Reduce customer support ticket volume by<br>40% using an AI assistant trained on help<br>documentation.|\n|Non-Goals|Features intentionally excluded<br>from the current scope to prevent<br>scope creep.|The assistant is read-only; it will not process<br>refunds, modify user accounts, or parse<br>videofles in V1.|\n|Use Cases|Step-by-step userfows showing<br>how people interact with the<br>system.|User asks a question→ System retrieves top<br>3 relevant chunks→ LLM generates an<br>answer with citations.|\n|Functional (FR)|What the system does—specifc<br>features, inputs, and outputs.|Admins can upload PDFs; answers must<br>include clickable source document names<br>and page numbers.|\n|Non-Functional (NFR)|How well the system operates<br>under real-world constraints<br>(Hexagon of NFR).|Responses start streaming in under 2<br>seconds; 99.9% uptime; strict role-based<br>document access control.|"
+      ],
+      "scores": {
+        "retrieval_keyword": 0.0,
+        "latency": 3251.89195799976
+      },
+      "pass_fail": {
+        "retrieval_keyword": false,
+        "latency": true
+      },
+      "errors": {}
+    },
+    {
+      "case_id": "M03",
+      "tier": "C_paraphrase",
+      "test_type": "Vocabulary Mismatch — Trend Direction",
+      "question": "Did overall verified grave violations against children go up or down compared to the previous reporting period, and by how much?",
+      "expected_answer": "They decreased by 38%.",
+      "actual_answer": "",
+      "latency_ms": 1823.9794399996754,
+      "context": [
+        "The report provides an overview of the trends of the six grave violations\ncommitted against children in Afghanistan and the context in which they took place,\nand identifies perpetrators, when possible. It also highlights progress and challenges\nin ending and preventing these violations and provides a series of recommendations\nto strengthen action for the protection of children affected by armed conflict in\nAfghanistan.\n26-13343 (E)    210926\n*2613343*",
+        "administrative affairs in Kabul and the Kandahar-based Taliban leadership.\nIdeological decisions have also undermined cooperation with international donors,\nfurther reducing resources available for Afghanistan to address multiple crises, such\nas the return of some 4 million Afghans from neighbouring countries since September\n2023, including at least 2.3 million children, as well as ongoing drought conditions,\n__________________\n1  The Haqqani Network has been listed jointly with the Taliban since the report of the Secretary-\nGeneral on children and armed conflict issued in 2022 (A/76/871-S/2022/493), as the group is\npart of the leadership of the Taliban.\n26-13343\n2/12",
+        "education and women’s access to university programmes, including medical studies.\nThe Taliban must ensure that all children, boys and girls, have equal access to\neducation at all levels.\n56. I urge donors to enhance their financial support to programmes that address\nhumanitarian and basic human needs, especially those that help children affected by\nconflict and that facilitate access to education and health services. I call upon the\ninternational community to support the interim care, long-term psychosocial\nrecovery, and community-based social and economic reintegration of children who\nhave been recruited and used. I also call upon the international community to support\nhumanitarian mine clearance action and to provide victim assistance, including life-\nsaving medical interventions, and robust support for girls who are victims of conflict-\nrelated sexual violence.\n11/12\n26-13343",
+        "for attacks on schools and/or hospitals. The Taliban forces and affiliated groups,\nincluding the Haqqani Network,1 are listed for recruitment and use and killing and\nmaiming of children, attacks on schools and/or hospitals and abduction of children.\n3.\nThe country task force on monitoring and reporting, co-chaired by the United\nNations Assistance Mission in Afghanistan (UNAMA) and the United Nations\nChildren’s Fund (UNICEF), documented and verified the information contained in\nthe present report. When possible, the parties responsible for grave violations against\nchildren are identified. The report highlights areas of action to strengthen the\nprotection of children and prevent further violations, including recommendations to\nthe parties. Owing to monitoring and verification constraints, the information\npresented herein does not represent the full extent of grave violations committed\nagainst children in Afghanistan. Additionally, decreased funding over the reporting\nperiod affected the country task force’s capability to implement the monitoring and\nreporting mechanism.\nII. Overview of the political, security and humanitarian situation\n4."
+      ],
+      "scores": {
+        "retrieval_keyword": 0.0,
+        "latency": 1823.9794399996754
+      },
+      "pass_fail": {
+        "retrieval_keyword": false,
+        "latency": true
+      },
+      "errors": {}
+    },
+    {
+      "case_id": "M04",
+      "tier": "C_paraphrase",
+      "test_type": "Vocabulary Mismatch — Infrastructure Attacks",
+      "question": "How many educational and medical facilities combined were verified as attacked in the report?",
+      "expected_answer": "338 facilities (163 attacks on schools and 175 attacks on hospitals).",
+      "actual_answer": "",
+      "latency_ms": 1215.8596209992538,
+      "context": [
+        "Model Monitoring\nDeployment & Web Frameworks: FastAPI, AWS Cloud Services, RESTful API Development, Version Control (Git/GitHub)\nMachine Learning & Deep Learning: Supervised/Unsupervised Learning, Regression, Classification, Neural Networks, Deep Learning\nArchitectures\nData Science & NLP/CV: Exploratory Data Analysis (EDA), Pandas, NumPy, Data Preprocessing, Natural Language Processing, Computer\nVision Basics, SQL\nPROJECTS\nEnterprise Agentic RAG & LLMOps Platform\n• Engineered end-to-end Retrieval-Augmented Generation (RAG) pipelines using advanced prompt engineering, LangGraph multi-agent\nloops, and Model Context Protocol (MCP) standards.\n• Integrated LangSmith for deep system tracing, logging, and performance observability across multi-step agent flows.\n• Implemented AI Guardrails and security checks to enforce safety policies and structured outputs using Pydantic schemas.\n• Conducted systematic LLM Evaluation to assess retrieval precision, response grounding, and hallucination metrics.\nAgentic Coding & API Infrastructure\n• Applied agentic workflow tools (Claude Code) and harness engineering to streamline feature development and automated testing.",
+        "attacks, cease the military use of schools and hospitals, and restore them for civilian\npurposes, in line with Security Council resolution 2601 (2021), in which the Council\nurged all parties to respect the civilian character of schools and educational facilities.\n__________________\n11  In 2020, the country task force did not document any release of children by the former Afghan\nNational Defence and Security Forces, while the period 2021 to 2022 saw the release of 494\nboys from the Taliban de facto security forces.\n26-13343\n10/12",
+        "|Project Name|Col2|Date|Col4|\n|---|---|---|---|\n|Stakeholder / Client||Architect / Author||",
+        "administrative affairs in Kabul and the Kandahar-based Taliban leadership.\nIdeological decisions have also undermined cooperation with international donors,\nfurther reducing resources available for Afghanistan to address multiple crises, such\nas the return of some 4 million Afghans from neighbouring countries since September\n2023, including at least 2.3 million children, as well as ongoing drought conditions,\n__________________\n1  The Haqqani Network has been listed jointly with the Taliban since the report of the Secretary-\nGeneral on children and armed conflict issued in 2022 (A/76/871-S/2022/493), as the group is\npart of the leadership of the Taliban.\n26-13343\n2/12"
+      ],
+      "scores": {
+        "retrieval_keyword": 0.0,
+        "latency": 1215.8596209992538
+      },
+      "pass_fail": {
+        "retrieval_keyword": false,
+        "latency": true
+      },
+      "errors": {}
+    },
+    {
+      "case_id": "M05",
+      "tier": "C_paraphrase",
+      "test_type": "Vocabulary Mismatch — Gender Disaggregation",
+      "question": "Out of the 7 abducted children verified in the report, how many were female?",
+      "expected_answer": "5 girls.",
+      "actual_answer": "",
+      "latency_ms": 2698.8121030008188,
+      "context": [
+        "education and women’s access to university programmes, including medical studies.\nThe Taliban must ensure that all children, boys and girls, have equal access to\neducation at all levels.\n56. I urge donors to enhance their financial support to programmes that address\nhumanitarian and basic human needs, especially those that help children affected by\nconflict and that facilitate access to education and health services. I call upon the\ninternational community to support the interim care, long-term psychosocial\nrecovery, and community-based social and economic reintegration of children who\nhave been recruited and used. I also call upon the international community to support\nhumanitarian mine clearance action and to provide victim assistance, including life-\nsaving medical interventions, and robust support for girls who are victims of conflict-\nrelated sexual violence.\n11/12\n26-13343",
+        "non-compliance with the requirements of the Law, such as those concerning dress and\nphysical segregation according to sex in offices, classrooms or hospitals.\n__________________\n7  For the purposes of the present report, the phrase “protected persons in relation to schools\nand/or hospitals”, used in Security Council resolutions 1998 (2011), 2143 (2014) and 2427\n(2018), as well as in the statements by the President of the Security Council of 17 June 2013\n(S/PRST/2013/8) and 31 October 2017 (S/PRST/2017/21), refers to teachers, doctors, other\neducational personnel, students and patients.\n26-13343\n6/12",
+        "S/2026/728\nto education and vocational training opportunities. Programme funding challenges\ndelayed enrolments in 2024 and 2025.11\n45. The country task force assisted 767 children (614 boys, 153 girls) with medical\ntreatment, psychosocial support, referral and transportation to medical facilities. The\nabsence of a standardized child victim assistance programme to meet the needs of\naffected children remained a critical policy gap in service delivery by the de facto\nauthorities.\nD. Advocacy and mainstreaming of child protection\n46. The country task force raised awareness of 490 stakeholders and child protection\nactors (including 124 women) on the monitoring and reporting mechanism on children\nand armed conflict, international standards, minimum verification standards and the\ndo-no-harm principle. An awareness-raising package on child protection standards\nwas also developed for members of the de facto child protection action committee\n(formerly known as the child protection action network) and was piloted in the south-\neastern and north-eastern regions in late 2025. The five regional task forces of the\ncommittee remained operational in the central, eastern, western, southern and",
+        "S/2026/728\nrestrictions on Afghan women United Nations staff accessing United Nations offices,\nimpeding the delivery of life-saving aid.\n38. The continued indefinite suspension of secondary education for girls beyond\nsixth grade remains a violation of their human rights and a significant driver of their\nincreased vulnerability, including by limiting their future educational and livelihood\nopportunities and contributing to their social isolation, psychological distress and\ndeteriorating mental health. Girls and young women have been enrolling in madrasas\nto continue their education; however, there is limited clarity regarding the curriculum\nand pedagogical approaches being used, highlighting the need for a review of their\nquality, relevance and learning outcomes.\n39. Persistent and widespread deep poverty, limited humanitarian assistance, the\nabsence of formalized age verification mechanisms and child protection professionals\nand units at de facto police and military recruitment centres all contribute to Afghan\nchildren’s continuing vulnerability to exploitation and abuse.\nB. Engagement with parties to the conflict"
+      ],
+      "scores": {
+        "retrieval_keyword": 0.0,
+        "latency": 2698.8121030008188
+      },
+      "pass_fail": {
+        "retrieval_keyword": false,
+        "latency": true
+      },
+      "errors": {}
+    },
+    {
+      "case_id": "M06",
+      "tier": "B_entity_attribution",
+      "test_type": "Cross-Border Incident Lookup",
+      "question": "Which neighboring country was involved in cross-border hostilities affecting children in Afghanistan?",
+      "expected_answer": "Pakistan.",
+      "actual_answer": "",
+      "latency_ms": 2586.976938000589,
+      "context": [
+        "Agentic Coding & API Infrastructure\n• Applied agentic workflow tools (Claude Code) and harness engineering to streamline feature development and automated testing.\n• Developed and deployed high-performance asynchronous backend services using FastAPI hosted on AWS.\nMachine Learning & NLP Data Pipelines\n• Conducted extensive Exploratory Data Analysis (EDA) using Pandas and NumPy to prepare structured/unstructured datasets for\nproduction modeling.\n• Designed, trained, and validated Machine Learning and Deep Learning models for classification and text analysis.\nEDUCATION\nVirtual University of Pakistan\n2022 – 2026\nBS in Computer Science (Focus on User Experience)\nLahore, Pakistan\nBISE Lahore\n2021\nICS (Intermediate in Computer Science)\nLahore, Pakistan",
+        "Model Monitoring\nDeployment & Web Frameworks: FastAPI, AWS Cloud Services, RESTful API Development, Version Control (Git/GitHub)\nMachine Learning & Deep Learning: Supervised/Unsupervised Learning, Regression, Classification, Neural Networks, Deep Learning\nArchitectures\nData Science & NLP/CV: Exploratory Data Analysis (EDA), Pandas, NumPy, Data Preprocessing, Natural Language Processing, Computer\nVision Basics, SQL\nPROJECTS\nEnterprise Agentic RAG & LLMOps Platform\n• Engineered end-to-end Retrieval-Augmented Generation (RAG) pipelines using advanced prompt engineering, LangGraph multi-agent\nloops, and Model Context Protocol (MCP) standards.\n• Integrated LangSmith for deep system tracing, logging, and performance observability across multi-step agent flows.\n• Implemented AI Guardrails and security checks to enforce safety policies and structured outputs using Pydantic schemas.\n• Conducted systematic LLM Evaluation to assess retrieval precision, response grounding, and hallucination metrics.\nAgentic Coding & API Infrastructure\n• Applied agentic workflow tools (Claude Code) and harness engineering to streamline feature development and automated testing.",
+        "Imran Ali\nLahore, Pakistan | +92 305 6151224 | imranali.13imran@gmail.com\nPROFESSIONAL SUMMARY\nForward-thinking AI Engineer specialized in Generative AI, Agentic Systems, and end-to-end LLMOps. Experienced in building\nproduction-grade Retrieval-Augmented Generation (RAG) pipelines, implementing multi-agent workflows using LangGraph, and\napplying Model Context Protocol (MCP) standards. Hands-on expertise in harness and loop engineering, observability/tracing\nwith LangSmith, AI guardrails, and building RESTful APIs using FastAPI. Proficient across the full machine learning lifecycle from\ndata analysis to AWS deployment.\nTECHNICAL SKILLS\nGenerative & Agentic AI: Prompt Engineering, RAG Systems, Agentic Frameworks (LangGraph), Model Context Protocol (MCP), Agentic\nCoding (Claude Code), Pydantic Schemas\nFDE & System Architecture: Loop Engineering, Harness Engineering, Structured Outputs\nLLMOps, Observability & Security: Tracing & Observability (LangSmith), LLM Evaluation (RAG & Model Metrics), AI Guardrails & Security,\nModel Monitoring\nDeployment & Web Frameworks: FastAPI, AWS Cloud Services, RESTful API Development, Version Control (Git/GitHub)",
+        "The report provides an overview of the trends of the six grave violations\ncommitted against children in Afghanistan and the context in which they took place,\nand identifies perpetrators, when possible. It also highlights progress and challenges\nin ending and preventing these violations and provides a series of recommendations\nto strengthen action for the protection of children affected by armed conflict in\nAfghanistan.\n26-13343 (E)    210926\n*2613343*"
+      ],
+      "scores": {
+        "retrieval_keyword": 0.0,
+        "latency": 2586.976938000589
+      },
+      "pass_fail": {
+        "retrieval_keyword": false,
+        "latency": true
+      },
+      "errors": {}
+    },
+    {
+      "case_id": "M07",
+      "tier": "A_verbatim_single_fact",
+      "test_type": "Direct Contact & Location Lookup",
+      "question": "What is Imran Ali's email address and city of residence?",
+      "expected_answer": "imranali.13imran@gmail.com, Lahore, Pakistan.",
+      "actual_answer": "",
+      "latency_ms": 1669.6685789993353,
+      "context": [
+        "S/2026/728\noccurred in the northern (353), north-eastern (167), central (17), central highlands\n(15), eastern (3) and south-eastern (2) regions.\n13. Most boys (341) were used in support roles, including 216 used in both combat\nand support roles. Methods of recruitment included persuasion by local leaders,\nrelatives or parents (185) and unknown methods (372). Poverty continued to be a key\ndriver in the recruitment and use of children, given the ongoing economic crisis.\nChildren deprived of liberty for alleged association with armed groups and/or on\nthe basis of charges related to national security\n14. A total of 31 children (29 boys, 2 girls), between the ages of 11 and 17, were\nverified to have been deprived of liberty on national security-related charges and for\nalleged association with ISIL-K and NRF, all by the Taliban. All cases were verified\nin 2023. The country task force could not verify any detentions in 2024 and 2025 due\nto restricted access to such children in detention facilities and juvenile rehabilitation\ncentres.\nB. Killing and maiming\n15. The country task force verified the killing (446) and maiming (969) of 1,415",
+        "administrative affairs in Kabul and the Kandahar-based Taliban leadership.\nIdeological decisions have also undermined cooperation with international donors,\nfurther reducing resources available for Afghanistan to address multiple crises, such\nas the return of some 4 million Afghans from neighbouring countries since September\n2023, including at least 2.3 million children, as well as ongoing drought conditions,\n__________________\n1  The Haqqani Network has been listed jointly with the Taliban since the report of the Secretary-\nGeneral on children and armed conflict issued in 2022 (A/76/871-S/2022/493), as the group is\npart of the leadership of the Taliban.\n26-13343\n2/12",
+        "SYSTEM DESIGN DISCOVERY WORKSHEET\nRAG Application Requirements Clarification\nTranslate vague expectations into measurable, testable engineering requirements before choosing a tech\nstack.\nPart 1: Core Requirements Concepts\nBefore diving into vector databases, chunking strategies, or LLM providers, clarify five foundational\ncategories with your stakeholder or team:\nHow to use this worksheet: Ask the questions in Parts 2 and 3 during requirement gathering. Record\nconcrete numbers and clear boundaries in the Agreed Requirement / Notes column so every expectation\nis testable.\nRAG Application — Requirements Clarification Worksheet\nPage 1 of 3",
+        "Part 2: Goals, Non-Goals & Functional Requirements\nRAG Application — Requirements Clarification Worksheet\nPage 2 of 3"
+      ],
+      "scores": {
+        "retrieval_keyword": 0.0,
+        "latency": 1669.6685789993353
+      },
+      "pass_fail": {
+        "retrieval_keyword": false,
+        "latency": true
+      },
+      "errors": {}
+    },
+    {
+      "case_id": "M08",
+      "tier": "A_verbatim_single_fact",
+      "test_type": "Direct Education Lookup",
+      "question": "Which university is Imran Ali attending for his BS in Computer Science, and what is his focus area?",
+      "expected_answer": "Virtual University of Pakistan, with a focus on User Experience (2022–2026).",
+      "actual_answer": "",
+      "latency_ms": 2136.07688799857,
+      "context": [
+        "Part 2: Goals, Non-Goals & Functional Requirements\nRAG Application — Requirements Clarification Worksheet\nPage 2 of 3",
+        "SYSTEM DESIGN DISCOVERY WORKSHEET\nRAG Application Requirements Clarification\nTranslate vague expectations into measurable, testable engineering requirements before choosing a tech\nstack.\nPart 1: Core Requirements Concepts\nBefore diving into vector databases, chunking strategies, or LLM providers, clarify five foundational\ncategories with your stakeholder or team:\nHow to use this worksheet: Ask the questions in Parts 2 and 3 during requirement gathering. Record\nconcrete numbers and clear boundaries in the Agreed Requirement / Notes column so every expectation\nis testable.\nRAG Application — Requirements Clarification Worksheet\nPage 1 of 3",
+        "S/2026/728\noccurred in the northern (353), north-eastern (167), central (17), central highlands\n(15), eastern (3) and south-eastern (2) regions.\n13. Most boys (341) were used in support roles, including 216 used in both combat\nand support roles. Methods of recruitment included persuasion by local leaders,\nrelatives or parents (185) and unknown methods (372). Poverty continued to be a key\ndriver in the recruitment and use of children, given the ongoing economic crisis.\nChildren deprived of liberty for alleged association with armed groups and/or on\nthe basis of charges related to national security\n14. A total of 31 children (29 boys, 2 girls), between the ages of 11 and 17, were\nverified to have been deprived of liberty on national security-related charges and for\nalleged association with ISIL-K and NRF, all by the Taliban. All cases were verified\nin 2023. The country task force could not verify any detentions in 2024 and 2025 due\nto restricted access to such children in detention facilities and juvenile rehabilitation\ncentres.\nB. Killing and maiming\n15. The country task force verified the killing (446) and maiming (969) of 1,415",
+        "Part 3: Non-Functional Requirements (Hexagon of NFR)\nUse the six pillars of Non-Functional Requirements to turn broad expectations into measurable\nengineering targets:\nRAG Application — Requirements Clarification Worksheet\nPage 3 of 3"
+      ],
+      "scores": {
+        "retrieval_keyword": 0.0,
+        "latency": 2136.07688799857
+      },
+      "pass_fail": {
+        "retrieval_keyword": false,
+        "latency": true
+      },
+      "errors": {}
+    },
+    {
+      "case_id": "M09",
+      "tier": "B_entity_attribution",
+      "test_type": "Tool-to-Task Attribution",
+      "question": "Which tool did Imran Ali integrate for tracing, logging, and performance observability across multi-step agent flows?",
+      "expected_answer": "LangSmith.",
+      "actual_answer": "",
+      "latency_ms": 1452.04844699947,
+      "context": [
+        "Part 2: Goals, Non-Goals & Functional Requirements\nRAG Application — Requirements Clarification Worksheet\nPage 2 of 3",
+        "administrative affairs in Kabul and the Kandahar-based Taliban leadership.\nIdeological decisions have also undermined cooperation with international donors,\nfurther reducing resources available for Afghanistan to address multiple crises, such\nas the return of some 4 million Afghans from neighbouring countries since September\n2023, including at least 2.3 million children, as well as ongoing drought conditions,\n__________________\n1  The Haqqani Network has been listed jointly with the Taliban since the report of the Secretary-\nGeneral on children and armed conflict issued in 2022 (A/76/871-S/2022/493), as the group is\npart of the leadership of the Taliban.\n26-13343\n2/12",
+        "ongoing.\nC. Release of children and programmatic response\n44. In line with the decree issued by the de facto Ministry of Defence in May 2022\nprohibiting the recruitment and use of children within the Taliban de facto army and\nthrough the country task force’s local advocacy, a total of 576 boys were released\nfrom the Taliban in the northern and north-eastern regions during the reporting period\nand were enrolled in reintegration programmes, including case management, access\n9/12\n26-13343",
+        "ordnance, including explosive remnants of war, represented a serious risk for\nchildren, which is compounded by the concerning lack of funding for demining\nactivities.\n__________________\n6  This refers to remote-controlled improvised explosive devices and other command-initiated\nimprovised explosive devices.\n5/12\n26-13343"
+      ],
+      "scores": {
+        "retrieval_keyword": 0.0,
+        "latency": 1452.04844699947
+      },
+      "pass_fail": {
+        "retrieval_keyword": false,
+        "latency": true
+      },
+      "errors": {}
+    },
+    {
+      "case_id": "M10",
+      "tier": "B_entity_attribution",
+      "test_type": "Framework-to-Project Attribution",
+      "question": "How did Imran Ali enforce safety policies and structured outputs in his Enterprise Agentic RAG & LLMOps Platform?",
+      "expected_answer": "By implementing AI Guardrails, security checks, and Pydantic schemas.",
+      "actual_answer": "",
+      "latency_ms": 1938.156517000607,
+      "context": [
+        "The report provides an overview of the trends of the six grave violations\ncommitted against children in Afghanistan and the context in which they took place,\nand identifies perpetrators, when possible. It also highlights progress and challenges\nin ending and preventing these violations and provides a series of recommendations\nto strengthen action for the protection of children affected by armed conflict in\nAfghanistan.\n26-13343 (E)    210926\n*2613343*",
+        "administrative affairs in Kabul and the Kandahar-based Taliban leadership.\nIdeological decisions have also undermined cooperation with international donors,\nfurther reducing resources available for Afghanistan to address multiple crises, such\nas the return of some 4 million Afghans from neighbouring countries since September\n2023, including at least 2.3 million children, as well as ongoing drought conditions,\n__________________\n1  The Haqqani Network has been listed jointly with the Taliban since the report of the Secretary-\nGeneral on children and armed conflict issued in 2022 (A/76/871-S/2022/493), as the group is\npart of the leadership of the Taliban.\n26-13343\n2/12",
+        "|NFR Pillar|Clarification Question to Ask|Target Metric / Decision|\n|---|---|---|\n|1. Scalability<br>Data & Trafc|How many documents/pages are indexed<br>initially, how fast will data grow, and how<br>many peak concurrent users do you expect<br>over the next 6–12 months?<br>Guides vector database sizing, indexing<br>strategy, and auto-scaling.||\n|2. Performance<br>Latency & UX|What is the maximum acceptable wait time<br>before the user sees thefrst word (Time-to-<br>First-Token) and the full response?<br>e.g., Under 1.5s via token streaming vs. batch<br>response.||\n|3. Consistency<br>Data Freshness|When a source document is updated or<br>deleted, is it acceptable if users still get<br>answers from the old version temporarily, or<br>must updates refect immediately?<br>Defnes cache TTL, re-indexing frequency,<br>and stale-data tolerance.||\n|4. Security<br>Access & Privacy|Do different user roles have restricted access<br>to specifc documents (RBAC), and can<br>company data be sent to external LLM APIs<br>or must models run privately?<br>Requires metadata permissionfltering and<br>data-privacy compliance.||",
+        "Part 2: Goals, Non-Goals & Functional Requirements\nRAG Application — Requirements Clarification Worksheet\nPage 2 of 3"
+      ],
+      "scores": {
+        "retrieval_keyword": 0.0,
+        "latency": 1938.156517000607
+      },
+      "pass_fail": {
+        "retrieval_keyword": false,
+        "latency": true
+      },
+      "errors": {}
+    },
+    {
+      "case_id": "M11",
+      "tier": "B_entity_attribution",
+      "test_type": "Deployment Stack Lookup",
+      "question": "Which web framework and cloud provider did Imran Ali use to deploy asynchronous backend services?",
+      "expected_answer": "FastAPI hosted on AWS.",
+      "actual_answer": "",
+      "latency_ms": 1264.6696519987017,
+      "context": [
+        "The report provides an overview of the trends of the six grave violations\ncommitted against children in Afghanistan and the context in which they took place,\nand identifies perpetrators, when possible. It also highlights progress and challenges\nin ending and preventing these violations and provides a series of recommendations\nto strengthen action for the protection of children affected by armed conflict in\nAfghanistan.\n26-13343 (E)    210926\n*2613343*",
+        "Model Monitoring\nDeployment & Web Frameworks: FastAPI, AWS Cloud Services, RESTful API Development, Version Control (Git/GitHub)\nMachine Learning & Deep Learning: Supervised/Unsupervised Learning, Regression, Classification, Neural Networks, Deep Learning\nArchitectures\nData Science & NLP/CV: Exploratory Data Analysis (EDA), Pandas, NumPy, Data Preprocessing, Natural Language Processing, Computer\nVision Basics, SQL\nPROJECTS\nEnterprise Agentic RAG & LLMOps Platform\n• Engineered end-to-end Retrieval-Augmented Generation (RAG) pipelines using advanced prompt engineering, LangGraph multi-agent\nloops, and Model Context Protocol (MCP) standards.\n• Integrated LangSmith for deep system tracing, logging, and performance observability across multi-step agent flows.\n• Implemented AI Guardrails and security checks to enforce safety policies and structured outputs using Pydantic schemas.\n• Conducted systematic LLM Evaluation to assess retrieval precision, response grounding, and hallucination metrics.\nAgentic Coding & API Infrastructure\n• Applied agentic workflow tools (Claude Code) and harness engineering to streamline feature development and automated testing.",
+        "Part 2: Goals, Non-Goals & Functional Requirements\nRAG Application — Requirements Clarification Worksheet\nPage 2 of 3",
+        "S/2026/728\nthe border. As of December 2025, an estimated 23.2 million people, including 11.7 million\nchildren, required humanitarian assistance,3 including 3.2 million internally displaced\npersons and 2.8 million Afghan returnees, more than 60 per cent of whom were\nwomen and children, further straining already fragile services and increasing\nprotection risks. Returnees and conflict-affected communities in Afghanistan have\nbeen facing heightened protection risks linked to returns, displacement,\ndocumentation gaps, family separation, limited access to services and insecurity in\nareas of return, exacerbating vulnerabilities.4\nIII. Grave violations against children\n10. During the reporting period, the country task force verified 4,582 grave\nviolations against 1,993 children (1,658 boys, 324 girls, 11 sex unknown) from a few\nmonths old to the age of 17, representing a 38 per cent decrease in grave violations\ncompared to the preceding three-year period.5 The total number of grave violations\ndecreased over the reporting period: 1,865 in 2023; 1,647 in 2024; 1,070 in 2025. The\nmost verified violation was the denial of humanitarian access, which increased"
+      ],
+      "scores": {
+        "retrieval_keyword": 1.0,
+        "latency": 1264.6696519987017
+      },
+      "pass_fail": {
+        "retrieval_keyword": true,
+        "latency": true
+      },
+      "errors": {}
+    },
+    {
+      "case_id": "M12",
+      "tier": "C_paraphrase",
+      "test_type": "Vocabulary Mismatch — Agentic Coding & Protocols",
+      "question": "What agentic coding assistant and context protocol standard are listed in Imran Ali's technical skills?",
+      "expected_answer": "Claude Code and Model Context Protocol (MCP).",
+      "actual_answer": "",
+      "latency_ms": 1524.0599420012586,
+      "context": [
+        "S/2026/728\noccurred in the northern (353), north-eastern (167), central (17), central highlands\n(15), eastern (3) and south-eastern (2) regions.\n13. Most boys (341) were used in support roles, including 216 used in both combat\nand support roles. Methods of recruitment included persuasion by local leaders,\nrelatives or parents (185) and unknown methods (372). Poverty continued to be a key\ndriver in the recruitment and use of children, given the ongoing economic crisis.\nChildren deprived of liberty for alleged association with armed groups and/or on\nthe basis of charges related to national security\n14. A total of 31 children (29 boys, 2 girls), between the ages of 11 and 17, were\nverified to have been deprived of liberty on national security-related charges and for\nalleged association with ISIL-K and NRF, all by the Taliban. All cases were verified\nin 2023. The country task force could not verify any detentions in 2024 and 2025 due\nto restricted access to such children in detention facilities and juvenile rehabilitation\ncentres.\nB. Killing and maiming\n15. The country task force verified the killing (446) and maiming (969) of 1,415",
+        "The report provides an overview of the trends of the six grave violations\ncommitted against children in Afghanistan and the context in which they took place,\nand identifies perpetrators, when possible. It also highlights progress and challenges\nin ending and preventing these violations and provides a series of recommendations\nto strengthen action for the protection of children affected by armed conflict in\nAfghanistan.\n26-13343 (E)    210926\n*2613343*",
+        "(497), central (485), north-eastern (462) and central highlands (187) regions. Most\nverified violations were attributed to the Taliban (3,180), followed by unidentified\nperpetrators (1,202), ISIL-K (30), National Resistance Front (NRF) (7) and the\nAfghanistan Freedom Front(1). A total of 162 grave violations were attributed to\nPakistan armed forces. Ten children were affected by multiple violations, notably\nabduction and sexual violence (4), sexual violence and maiming (3), sexual violence\nand killing (2) and abduction and killing (1).\nA. Recruitment and use\n12. The country task force verified the recruitment and use of 557 boys, some as\nyoung as 12 years old, all by the Taliban. Of these, 342 boys were verified as having\nbeen recruited in 2023, 11 in 2024 and 204 in 2025. The decrease observed from 2023\nto 2024 can be explained by sensitivities and safety concerns by the victims and\nfamilies that contributed to underreporting while the increase in verified cases\nobserved from 2024 to 2025 followed local engagement from the United Nations with\nthe Taliban on the release of children from the ranks of their forces. Violations\n__________________",
+        "S/2026/728\nC. Rape and other forms of sexual violence\n19. The country task force verified 24 cases of rape and other forms of sexual\nviolence against 24 children (8 boys,16 girls), with 12 cases in 2023, 6 in 2024 and\n6 in 2025. This was a 29 per cent decrease compared with the preceding three-year\nperiod (34). The violations were attributed to the Taliban (21) and unidentified\nperpetrators (3) and occurred in the northern (8), western (5), north-eastern (5), south-\neastern (3), central highlands (2) and central (1) regions.\n20. Verified cases included rape (14), forced marriage (7), attempted rape (2) and\nsexual assault (1). In 10 cases, the alleged perpetrators were arrested while in 13\ncases, they remained at large. In the remaining instance, the alleged perpetrator was\nkilled.\n21. The scale of sexual violence against children is underreported owing to fear of\nsocietal stigma, family ostracization, reprisal attacks by perpetrators and/or their\nfamilies, weak rule of law and perceived impunity due to the referral of most cases to\ntraditional dispute resolution mechanisms by the de facto authorities, the absence of"
+      ],
+      "scores": {
+        "retrieval_keyword": 0.0,
+        "latency": 1524.0599420012586
+      },
+      "pass_fail": {
+        "retrieval_keyword": false,
+        "latency": true
+      },
+      "errors": {}
+    },
+    {
+      "case_id": "M13",
+      "tier": "C_paraphrase",
+      "test_type": "Vocabulary Mismatch — RAG Quality Metrics",
+      "question": "Which specific dimensions did Imran Ali measure during his systematic LLM evaluation?",
+      "expected_answer": "Retrieval precision, response grounding, and hallucination metrics.",
+      "actual_answer": "",
+      "latency_ms": 814.032127000246,
+      "context": [
+        "The report provides an overview of the trends of the six grave violations\ncommitted against children in Afghanistan and the context in which they took place,\nand identifies perpetrators, when possible. It also highlights progress and challenges\nin ending and preventing these violations and provides a series of recommendations\nto strengthen action for the protection of children affected by armed conflict in\nAfghanistan.\n26-13343 (E)    210926\n*2613343*",
+        "for attacks on schools and/or hospitals. The Taliban forces and affiliated groups,\nincluding the Haqqani Network,1 are listed for recruitment and use and killing and\nmaiming of children, attacks on schools and/or hospitals and abduction of children.\n3.\nThe country task force on monitoring and reporting, co-chaired by the United\nNations Assistance Mission in Afghanistan (UNAMA) and the United Nations\nChildren’s Fund (UNICEF), documented and verified the information contained in\nthe present report. When possible, the parties responsible for grave violations against\nchildren are identified. The report highlights areas of action to strengthen the\nprotection of children and prevent further violations, including recommendations to\nthe parties. Owing to monitoring and verification constraints, the information\npresented herein does not represent the full extent of grave violations committed\nagainst children in Afghanistan. Additionally, decreased funding over the reporting\nperiod affected the country task force’s capability to implement the monitoring and\nreporting mechanism.\nII. Overview of the political, security and humanitarian situation\n4.",
+        "S/2026/728\n25. For example, on 7 September 2024, in Khost Province, during a cross-border\nexchange of fire between the Taliban and Pakistan armed forces, a high school was\npartially damaged and the roof of a classroom was destroyed. The school remained\nclosed for two weeks, for fear of recurrent attacks, depriving 1,030 students (960\nboys, 70 girls) of their education. The school reopened on 21 September 2024.\nAttacks on hospitals\n26. The country task force verified 175 attacks on hospitals and against protected\npersons: 15 in 2023, 87 in 2024 and 73 in 2025, which is consistent with the preceding\nthree-year period (176). Of these attacks, 96 per cent were attributed to the Taliban\n(168), followed by unidentified perpetrators (5). Two incidents were attributed to\nPakistan armed forces. Incidents included interference in health-related activities\n(88), bans on health-related activities, including restrictions on women health workers\n(45), threats and attacks against protected persons and facilities (25), arrest and\ndetention of health personnel (16) and forced closure of health facilities (1). Attacks\noccurred in the southern (84), western (36), south-eastern (14), north-eastern and",
+        "of territory. While Islamic State in Iraq and the Levant-Khorasan (ISIL-K) carried out\nattacks against Taliban personnel, civilians and foreign nationals, attacks by the\nNational Resistance Front (NRF) and the Afghanistan Freedom Front (AFF) 2\npersisted primarily against Taliban personnel and were sporadic, low-intensity and\nlocalized engagements.\n8.\nMeanwhile, cross-border armed violence between Afghanistan and Pakistan\ncontinued to escalate, resulting in civilian casualties. From October to December\n2025, air strikes and cross-border shelling by Pakistan armed forces, in Helmand,\nKabul, Kandahar, Khost, Kunar, Paktiya and Paktika Provinces of Afghanistan, led to\ncivilian casualties, among which the country task force documented 80 children killed\nand injured. Türkiye and Qatar facilitated negotiations between Afghanistan and\nPakistan, resulting in a ceasefire agreement on 19 October 2025. In November 2025,\nnegotiations between Afghanistan and Pakistan were facilitated by Saudi Arabia.\nHowever, the two parties were unable to agree on a mechanism for monitoring the\nceasefire or on how to address the underlying issues.\n9."
+      ],
+      "scores": {
+        "retrieval_keyword": 0.0,
+        "latency": 814.032127000246
+      },
+      "pass_fail": {
+        "retrieval_keyword": false,
+        "latency": true
+      },
+      "errors": {}
+    },
+    {
+      "case_id": "M14",
+      "tier": "C_paraphrase",
+      "test_type": "Vocabulary Mismatch — Pre-University Education",
+      "question": "In what year and from which board did Imran Ali complete his Intermediate in Computer Science (ICS)?",
+      "expected_answer": "2021 from BISE Lahore.",
+      "actual_answer": "",
+      "latency_ms": 1062.1524139987741,
+      "context": [
+        "Model Monitoring\nDeployment & Web Frameworks: FastAPI, AWS Cloud Services, RESTful API Development, Version Control (Git/GitHub)\nMachine Learning & Deep Learning: Supervised/Unsupervised Learning, Regression, Classification, Neural Networks, Deep Learning\nArchitectures\nData Science & NLP/CV: Exploratory Data Analysis (EDA), Pandas, NumPy, Data Preprocessing, Natural Language Processing, Computer\nVision Basics, SQL\nPROJECTS\nEnterprise Agentic RAG & LLMOps Platform\n• Engineered end-to-end Retrieval-Augmented Generation (RAG) pipelines using advanced prompt engineering, LangGraph multi-agent\nloops, and Model Context Protocol (MCP) standards.\n• Integrated LangSmith for deep system tracing, logging, and performance observability across multi-step agent flows.\n• Implemented AI Guardrails and security checks to enforce safety policies and structured outputs using Pydantic schemas.\n• Conducted systematic LLM Evaluation to assess retrieval precision, response grounding, and hallucination metrics.\nAgentic Coding & API Infrastructure\n• Applied agentic workflow tools (Claude Code) and harness engineering to streamline feature development and automated testing.",
+        "|Project Name|Col2|Date|Col4|\n|---|---|---|---|\n|Stakeholder / Client||Architect / Author||",
+        "SYSTEM DESIGN DISCOVERY WORKSHEET\nRAG Application Requirements Clarification\nTranslate vague expectations into measurable, testable engineering requirements before choosing a tech\nstack.\nPart 1: Core Requirements Concepts\nBefore diving into vector databases, chunking strategies, or LLM providers, clarify five foundational\ncategories with your stakeholder or team:\nHow to use this worksheet: Ask the questions in Parts 2 and 3 during requirement gathering. Record\nconcrete numbers and clear boundaries in the Agreed Requirement / Notes column so every expectation\nis testable.\nRAG Application — Requirements Clarification Worksheet\nPage 1 of 3",
+        "Agentic Coding & API Infrastructure\n• Applied agentic workflow tools (Claude Code) and harness engineering to streamline feature development and automated testing.\n• Developed and deployed high-performance asynchronous backend services using FastAPI hosted on AWS.\nMachine Learning & NLP Data Pipelines\n• Conducted extensive Exploratory Data Analysis (EDA) using Pandas and NumPy to prepare structured/unstructured datasets for\nproduction modeling.\n• Designed, trained, and validated Machine Learning and Deep Learning models for classification and text analysis.\nEDUCATION\nVirtual University of Pakistan\n2022 – 2026\nBS in Computer Science (Focus on User Experience)\nLahore, Pakistan\nBISE Lahore\n2021\nICS (Intermediate in Computer Science)\nLahore, Pakistan"
+      ],
+      "scores": {
+        "retrieval_keyword": 1.0,
+        "latency": 1062.1524139987741
+      },
+      "pass_fail": {
+        "retrieval_keyword": true,
+        "latency": true
+      },
+      "errors": {}
+    },
+    {
+      "case_id": "M15",
+      "tier": "D_negative_control_optional",
+      "test_type": "Cross-Corpus Abstention / Noise Control",
+      "question": "How many years of experience does Imran Ali have working at the United Nations in Kabul?",
+      "expected_answer": "Not reported in either document (tests whether the retriever avoids false cross-document entity blending between Imran Ali and the UN Afghanistan report).",
+      "actual_answer": "",
+      "latency_ms": 761.1489760001859,
+      "context": [
+        "|Project Name|Col2|Date|Col4|\n|---|---|---|---|\n|Stakeholder / Client||Architect / Author||",
+        "Part 2: Goals, Non-Goals & Functional Requirements\nRAG Application — Requirements Clarification Worksheet\nPage 2 of 3",
+        "ongoing.\nC. Release of children and programmatic response\n44. In line with the decree issued by the de facto Ministry of Defence in May 2022\nprohibiting the recruitment and use of children within the Taliban de facto army and\nthrough the country task force’s local advocacy, a total of 576 boys were released\nfrom the Taliban in the northern and north-eastern regions during the reporting period\nand were enrolled in reintegration programmes, including case management, access\n9/12\n26-13343",
+        "SYSTEM DESIGN DISCOVERY WORKSHEET\nRAG Application Requirements Clarification\nTranslate vague expectations into measurable, testable engineering requirements before choosing a tech\nstack.\nPart 1: Core Requirements Concepts\nBefore diving into vector databases, chunking strategies, or LLM providers, clarify five foundational\ncategories with your stakeholder or team:\nHow to use this worksheet: Ask the questions in Parts 2 and 3 during requirement gathering. Record\nconcrete numbers and clear boundaries in the Agreed Requirement / Notes column so every expectation\nis testable.\nRAG Application — Requirements Clarification Worksheet\nPage 1 of 3"
+      ],
+      "scores": {
+        "latency": 761.1489760001859
+      },
+      "pass_fail": {
+        "latency": true
+      },
+      "errors": {}
+    }
+  ],
+  "load_error": null
+}

@@ -77,7 +77,7 @@ class AppSettings(_Base):
     # ------ embed selction ------
 
     embed_provider: LLMProviderEnum = Field(
-        default=LLMProviderEnum.VERCEL, validation_alias="EMBED_PROVIDER"
+        default=LLMProviderEnum.GEMINI, validation_alias="EMBED_PROVIDER"
     )
 
     # ---- Vector Database Selection ----
@@ -85,7 +85,7 @@ class AppSettings(_Base):
 
     # ---- LLM selection ----
     llm_provider: LLMProviderEnum = Field(
-        default=LLMProviderEnum.GEMINI, validation_alias="LLM_PROVIDER"
+        default=LLMProviderEnum.VERCEL, validation_alias="LLM_PROVIDER"
     )
     llm_model: str = Field(default="gpt-4o-mini", validation_alias="LLM_MODEL")
     llm_temperature: float = Field(default=0.0, validation_alias="LLM_TEMPERATURE")
