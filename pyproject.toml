@@ -13,7 +13,7 @@ dependencies = [
     "langchain>=0.3",
     "langchain-core>=0.3",
     "langsmith>=0.3",
-    "cryptography<45",
+    "cryptography<51",
     "langchain-google-genai>=4.5.1",
     "mlflow>=3.18.0",
     "langchain-openai>=1.8.3",
