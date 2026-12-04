@@ -228,3 +228,8 @@ __marimo__/
 .env
 .DS_Store
 profile/profile.json
+
+# Local AI agent rules/skills and graphify knowledge graph outputs
+.agents/
+graphify-out/
+
