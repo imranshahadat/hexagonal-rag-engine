@@ -43,6 +43,8 @@ SECRET_PATTERNS: Final[tuple[re.Pattern[str], ...]] = (
     re.compile(r"github_pat_[A-Za-z0-9_]{20,}"),  # GitHub fine-grained PATs
     re.compile(r"gh[pousr]_[A-Za-z0-9]{20,}"),  # classic GitHub tokens
     re.compile(r"AIza[0-9A-Za-z\-_]{30,}"),  # Google API keys
+    re.compile(r"lsv2_(?:pt|sk)_[A-Za-z0-9_]{16,}"),  # LangSmith API keys (v2)
+    re.compile(r"ls__[A-Za-z0-9]{16,}"),  # LangSmith legacy API keys
 )
 
 # Weighted prompt-injection rules: (pattern, label, weight). Weights are

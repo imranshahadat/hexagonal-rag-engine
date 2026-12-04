@@ -14,6 +14,7 @@ import hashlib
 from collections import OrderedDict
 
 from ....core.logging.setup import get_logger
+from ....core.observability import trace_span
 from ...interfaces.embed.base import BaseEmbed, EmbedRequest
 
 
@@ -47,24 +48,36 @@ class CachedEmbed(BaseEmbed):
         """Return the cached vector for this text, or embed it once."""
         key = self._key(request["text"])
 
-        async with self._lock:
-            cached = self._cache.get(key)
-            if cached is not None:
+        async with trace_span(
+            "embed.lru_cache",
+            run_type="chain",
+            inputs={"text_length": len(request["text"]), "inner_provider": self.inner_provider},
+            tags=["component:embed_cache", f"provider:{self.inner_provider}"],
+        ) as span:
+            async with self._lock:
+                cached = self._cache.get(key)
+                if cached is not None:
+                    self._cache.move_to_end(key)
+                    self._hits += 1
+                    self._log.debug("embed_cache_hit", hits=self._hits, misses=self._misses)
+                    span.set_outputs(
+                        {"cache_hit": True, "dimensions": len(cached), "stats": self.stats()}
+                    )
+                    return cached
+
+            embedding = await self._inner.generate_embedding(request)
+
+            async with self._lock:
+                self._cache[key] = embedding
                 self._cache.move_to_end(key)
-                self._hits += 1
-                self._log.debug("embed_cache_hit", hits=self._hits, misses=self._misses)
-                return cached
+                self._misses += 1
+                while len(self._cache) > self._max_entries:
+                    self._cache.popitem(last=False)  # evict least-recently-used
 
-        embedding = await self._inner.generate_embedding(request)
-
-        async with self._lock:
-            self._cache[key] = embedding
-            self._cache.move_to_end(key)
-            self._misses += 1
-            while len(self._cache) > self._max_entries:
-                self._cache.popitem(last=False)  # evict least-recently-used
-
-        return embedding
+            span.set_outputs(
+                {"cache_hit": False, "dimensions": len(embedding), "stats": self.stats()}
+            )
+            return embedding
 
     def stats(self) -> dict[str, int]:
         """Return hit/miss counters — handy for tests and dashboards."""

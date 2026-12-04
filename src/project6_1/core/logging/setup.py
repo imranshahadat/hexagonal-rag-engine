@@ -40,6 +40,8 @@ _REDACT_PATTERNS = (
     re.compile(r"AKIA[0-9A-Z]{16}"),  # AWS access key ids
     re.compile(r"(?i)bearer\s+[A-Za-z0-9\-._~+/]+=*"),  # Bearer tokens
     re.compile(r"(?i)api[_-]?key[\"'=:\s]+[A-Za-z0-9\-_]{8,}"),  # key=... in messages
+    re.compile(r"lsv2_(?:pt|sk)_[A-Za-z0-9_]{16,}"),  # LangSmith API keys (v2)
+    re.compile(r"ls__[A-Za-z0-9]{16,}"),  # LangSmith legacy API keys
 )
 
 _REDACTED = "[REDACTED]"

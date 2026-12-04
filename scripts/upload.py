@@ -30,6 +30,7 @@ if str(_SRC) not in sys.path:
 
 from project6_1.core.config.settings import AppSettings, get_settings  # noqa: E402
 from project6_1.core.exceptions.ingestion import IngestionError  # noqa: E402
+from project6_1.core.observability import configure_langsmith, flush_traces  # noqa: E402
 from project6_1.domains.infrastructure.ingestion.factory import (  # noqa: E402
     available_loaders,
 )
@@ -136,6 +137,7 @@ def main() -> int:
         return 0
 
     settings = get_settings()
+    configure_langsmith(settings)
     service = IngestionService(settings)
 
     if args.list:
@@ -194,6 +196,8 @@ def main() -> int:
             file=sys.stderr,
         )
         return 1
+    finally:
+        flush_traces()
 
     print(f"\n✓ Indexing complete — {len(result['chunks'])} chunk(s) are now searchable.")
     print("  Chat with it:  uv run python scripts/chat.py")

@@ -12,6 +12,7 @@ dependencies = [
     "structlog>=24.1",
     "langchain>=0.3",
     "langchain-core>=0.3",
+    "langsmith>=0.3",
     "cryptography<45",
     "langchain-google-genai>=4.5.1",
     "mlflow>=3.18.0",
@@ -33,6 +34,9 @@ dependencies = [
     "mcp>=2.3.0",
     "httpx>=0.29.0",
     "fastmcp>=4.1.6",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    "python-multipart>=0.0.9",
 ]
 
 [project.optional-dependencies]
@@ -64,6 +68,7 @@ all = [
 
 [project.scripts]
 project6-1 = "project6_1:main"
+project6-api = "project6_1.api.app:run_server"
 
 [build-system]
 requires = ["uv_build>=0.13.8,<0.14.0"]

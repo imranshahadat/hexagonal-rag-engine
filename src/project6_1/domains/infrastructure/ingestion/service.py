@@ -15,6 +15,7 @@ from pathlib import Path
 from ....core.config.settings import AppSettings, get_settings
 from ....core.exceptions.ingestion import IndexingError
 from ....core.logging.setup import get_logger
+from ....core.observability import trace_span
 from ...interfaces.embed.base import BaseEmbed
 from ...interfaces.ingestion.base import (
     BaseLoader,
@@ -78,16 +79,50 @@ class IngestionService:
         filename: str | None = None,
     ) -> IngestionResult:
         """Run upload -> load -> split and return everything produced."""
-        files = self.upload(source, filename=filename)
-        documents = self.load(files)
-        chunks = self.split(documents)
-        self._log.info(
-            "ingestion_complete",
-            files=len(files),
-            documents=len(documents),
-            chunks=len(chunks),
+        source_label = filename or (
+            f"<bytes:{len(source)}>" if isinstance(source, bytes) else str(source)
         )
-        return IngestionResult(files=files, documents=documents, chunks=chunks, warnings=[])
+        with trace_span(
+            "ingestion.ingest",
+            run_type="chain",
+            inputs={"source": source_label},
+            tags=["pipeline:ingestion"],
+            settings=self._settings,
+        ) as span:
+            with trace_span(
+                "ingestion.upload",
+                run_type="tool",
+                inputs={"source": source_label},
+                settings=self._settings,
+            ) as upload_span:
+                files = self.upload(source, filename=filename)
+                upload_span.set_outputs({"staged_files": len(files)})
+            with trace_span(
+                "ingestion.load",
+                run_type="tool",
+                inputs={"files": len(files)},
+                settings=self._settings,
+            ) as load_span:
+                documents = self.load(files)
+                load_span.set_outputs({"documents": len(documents)})
+            with trace_span(
+                "ingestion.split",
+                run_type="tool",
+                inputs={"documents": len(documents)},
+                settings=self._settings,
+            ) as split_span:
+                chunks = self.split(documents)
+                split_span.set_outputs({"chunks": len(chunks)})
+            self._log.info(
+                "ingestion_complete",
+                files=len(files),
+                documents=len(documents),
+                chunks=len(chunks),
+            )
+            span.set_outputs(
+                {"files": len(files), "documents": len(documents), "chunks": len(chunks)}
+            )
+            return IngestionResult(files=files, documents=documents, chunks=chunks, warnings=[])
 
     # ---- indexing ------------------------------------------------------------
 
@@ -111,36 +146,54 @@ class IngestionService:
         worker thread so a 100MB PDF cannot freeze the event loop and
         stall every other in-flight request while it parses.
         """
-        result = await asyncio.to_thread(self.ingest, source, filename=filename)
-        if not result["chunks"]:
-            self._log.warning("index_skipped", reason="no chunks produced")
-            return result
+        source_label = filename or (
+            f"<bytes:{len(source)}>" if isinstance(source, bytes) else str(source)
+        )
+        async with trace_span(
+            "ingestion.ingest_and_index",
+            run_type="chain",
+            inputs={"source": source_label, "batch_size": self._settings.ingest_batch_size},
+            tags=["pipeline:ingestion", "stage:index"],
+            settings=self._settings,
+        ) as span:
+            result = await asyncio.to_thread(self.ingest, source, filename=filename)
+            if not result["chunks"]:
+                self._log.warning("index_skipped", reason="no chunks produced")
+                span.set_outputs({"chunks": 0, "indexed": 0})
+                return result
 
-        vector_store = self._vector_store or self._build_vector_store()
-        embed = self._embed or self._build_embed()
+            vector_store = self._vector_store or self._build_vector_store()
+            embed = self._embed or self._build_embed()
 
-        batch_size = self._settings.ingest_batch_size
-        total = len(result["chunks"])
-        upserted_ids: list[str] = []
-        try:
-            for start in range(0, total, batch_size):
-                batch = result["chunks"][start : start + batch_size]
-                vector_documents = [await self._embed_chunk(embed, chunk) for chunk in batch]
-                await vector_store.upsert(vector_documents)
-                upserted_ids.extend(doc["id"] for doc in vector_documents)
-                self._log.info(
-                    "index_batch_upserted",
-                    upserted=len(batch),
-                    total=total,
+            batch_size = self._settings.ingest_batch_size
+            total = len(result["chunks"])
+            upserted_ids: list[str] = []
+            try:
+                for start in range(0, total, batch_size):
+                    batch = result["chunks"][start : start + batch_size]
+                    vector_documents = [await self._embed_chunk(embed, chunk) for chunk in batch]
+                    await vector_store.upsert(vector_documents)
+                    upserted_ids.extend(doc["id"] for doc in vector_documents)
+                    self._log.info(
+                        "index_batch_upserted",
+                        upserted=len(batch),
+                        total=total,
+                    )
+            except Exception as exc:
+                span.record_state_transition(
+                    "rollback",
+                    before={"upserted_count": len(upserted_ids)},
+                    after={"rolled_back": True},
+                    note=f"{type(exc).__name__}: {exc}",
                 )
-        except Exception as exc:
-            await self._rollback_index(vector_store, upserted_ids, cause=exc)
-            raise IndexingError(
-                f"indexing failed after upserting {len(upserted_ids)} chunks; "
-                f"the affected points were rolled back: {exc}"
-            ) from exc
+                await self._rollback_index(vector_store, upserted_ids, cause=exc)
+                raise IndexingError(
+                    f"indexing failed after upserting {len(upserted_ids)} chunks; "
+                    f"the affected points were rolled back: {exc}"
+                ) from exc
 
-        return result
+            span.set_outputs({"chunks": total, "indexed": len(upserted_ids)})
+            return result
 
     async def _rollback_index(
         self,

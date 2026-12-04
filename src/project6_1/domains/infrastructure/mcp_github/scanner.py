@@ -88,6 +88,8 @@ SECRET_RULES: Final[tuple[Rule, ...]] = (
     (re.compile(r"github_pat_[A-Za-z0-9_]{20,}"), "github_fine_grained_pat", 5),
     (re.compile(r"gh[posur]_[A-Za-z0-9]{30,}"), "github_classic_token", 5),
     (re.compile(r"AIza[0-9A-Za-z_\-]{30,}"), "google_api_key", 5),
+    (re.compile(r"lsv2_(?:pt|sk)_[A-Za-z0-9_]{16,}"), "langsmith_api_key", 5),
+    (re.compile(r"ls__[A-Za-z0-9]{16,}"), "langsmith_legacy_key", 5),
     (re.compile(r"sk-[A-Za-z0-9_\-]{20,}"), "openai_like_key", 4),
     (re.compile(r"AKIA[0-9A-Z]{16}"), "aws_access_key", 5),
     (re.compile(r"xox[baprs]-[A-Za-z0-9\-]{10,}"), "slack_token", 4),

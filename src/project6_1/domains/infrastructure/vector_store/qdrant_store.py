@@ -16,6 +16,7 @@ from ....core.exceptions.vector_store import (
     VectorStoreError,
 )
 from ....core.logging.setup import get_logger
+from ....core.observability import trace_span
 from ...interfaces.vector_store.base import (
     BaseVectorStore,
     SearchQuery,
@@ -188,64 +189,74 @@ class QdrantVectorStore(BaseVectorStore):
         if not documents:
             return
 
-        points: list[models.PointStruct] = []
-        for doc in documents:
-            # Fail fast with a clear message instead of letting Qdrant reply
-            # "400 Vector dimension error: expected dim: 1024, got 3072".
-            if len(doc["embedding"]) != self._vector_size:
-                raise EmbeddingDimensionMismatchError(
-                    f"embedding for document {doc['id']} has {len(doc['embedding'])} "
-                    f"dimensions but collection {self._collection_name!r} expects "
-                    f"{self._vector_size}. Fix: embed with output dimension "
-                    f"{self._vector_size} (EMBED provider settings) or recreate the "
-                    f"collection at the new size."
+        async with trace_span(
+            "vector_store.qdrant.upsert",
+            run_type="tool",
+            inputs={"collection": self._collection_name, "document_count": len(documents)},
+            tags=["provider:qdrant", "operation:upsert"],
+            settings=self._settings,
+        ) as span:
+            points: list[models.PointStruct] = []
+            for doc in documents:
+                # Fail fast with a clear message instead of letting Qdrant reply
+                # "400 Vector dimension error: expected dim: 1024, got 3072".
+                if len(doc["embedding"]) != self._vector_size:
+                    raise EmbeddingDimensionMismatchError(
+                        f"embedding for document {doc['id']} has {len(doc['embedding'])} "
+                        f"dimensions but collection {self._collection_name!r} expects "
+                        f"{self._vector_size}. Fix: embed with output dimension "
+                        f"{self._vector_size} (EMBED provider settings) or recreate the "
+                        f"collection at the new size."
+                    )
+                metadata = doc["metadata"]
+
+                # "" is the key Qdrant uses for the unnamed (default) dense vector.
+                vector: dict[str, Any] = {"": doc["embedding"]}
+                payload: dict[str, Any] = {
+                    "text": doc["text"],
+                    **{k: v for k, v in metadata.items() if k != "sparse_embedding"},
+                }
+                # Case-insensitive filter support: `source` (a filename) is
+                # matched without case via this normalized companion field; the
+                # original value stays untouched in the payload.
+                source = payload.get("source")
+                if isinstance(source, str) and source:
+                    payload[QdrantFilterBuilder.NORMALIZED_SOURCE_FIELD] = source.lower()
+
+                sparse = self._validated_sparse(
+                    metadata.get("sparse_embedding"),
+                    context=f"document {doc['id']}",
                 )
-            metadata = doc["metadata"]
+                if sparse is not None:
+                    vector[self.SPARSE_VECTOR_NAME] = sparse
 
-            # "" is the key Qdrant uses for the unnamed (default) dense vector.
-            vector: dict[str, Any] = {"": doc["embedding"]}
-            payload: dict[str, Any] = {
-                "text": doc["text"],
-                **{k: v for k, v in metadata.items() if k != "sparse_embedding"},
-            }
-            # Case-insensitive filter support: `source` (a filename) is
-            # matched without case via this normalized companion field; the
-            # original value stays untouched in the payload.
-            source = payload.get("source")
-            if isinstance(source, str) and source:
-                payload[QdrantFilterBuilder.NORMALIZED_SOURCE_FIELD] = source.lower()
+                points.append(models.PointStruct(id=doc["id"], vector=vector, payload=payload))
 
-            sparse = self._validated_sparse(
-                metadata.get("sparse_embedding"),
-                context=f"document {doc['id']}",
-            )
-            if sparse is not None:
-                vector[self.SPARSE_VECTOR_NAME] = sparse
-
-            points.append(models.PointStruct(id=doc["id"], vector=vector, payload=payload))
-
-        for start in range(0, len(points), self.UPSERT_BATCH_SIZE):
-            batch = points[start : start + self.UPSERT_BATCH_SIZE]
-            result = self._client.upsert(
-                collection_name=self._collection_name,
-                points=batch,
-                wait=True,
-            )
-            # With wait=True the server has applied the batch; still assert
-            # the reported status so a non-committed response raises instead
-            # of passing as success.
-            status = getattr(result, "status", None)
-            if status is not None and status != models.UpdateStatus.COMPLETED:
-                raise VectorStoreError(
-                    f"Qdrant upsert batch ({len(batch)} points, offset {start}) "
-                    f"returned non-completed status {status!r}; the batch was not "
-                    f" durably written."
+            for start in range(0, len(points), self.UPSERT_BATCH_SIZE):
+                batch = points[start : start + self.UPSERT_BATCH_SIZE]
+                result = self._client.upsert(
+                    collection_name=self._collection_name,
+                    points=batch,
+                    wait=True,
                 )
-        self._log.info(
-            "upserted_documents",
-            count=len(documents),
-            collection=self._collection_name,
-        )
+                # With wait=True the server has applied the batch; still assert
+                # the reported status so a non-committed response raises instead
+                # of passing as success.
+                status = getattr(result, "status", None)
+                if status is not None and status != models.UpdateStatus.COMPLETED:
+                    raise VectorStoreError(
+                        f"Qdrant upsert batch ({len(batch)} points, offset {start}) "
+                        f"returned non-completed status {status!r}; the batch was not "
+                        f" durably written."
+                    )
+            span.set_outputs(
+                {"upserted_count": len(documents), "collection": self._collection_name}
+            )
+            self._log.info(
+                "upserted_documents",
+                count=len(documents),
+                collection=self._collection_name,
+            )
 
     def _validated_sparse(self, sparse: Any, *, context: str) -> models.SparseVector | None:
         """Return a SparseVector for valid sparse data, else None with a warning.
@@ -307,62 +318,84 @@ class QdrantVectorStore(BaseVectorStore):
             query.get("sparse_query_embedding"),
             context="query",
         )
+        hybrid = sparse_query is not None
 
-        if sparse_query is not None:
-            # Hybrid: fetch candidates from both vectors, then fuse ranks.
-            # Filters must be applied inside each prefetch leg.
-            response = self._client.query_points(
-                collection_name=self._collection_name,
-                prefetch=[
-                    # Omitting "using" targets the unnamed dense vector.
-                    models.Prefetch(
-                        query=query["query_embedding"],
-                        limit=query["top_k"],
-                        filter=search_filter,
-                    ),
-                    models.Prefetch(
-                        # sparse_query is already a validated SparseVector.
-                        query=sparse_query,
-                        using=self.SPARSE_VECTOR_NAME,
-                        limit=query["top_k"],
-                        filter=search_filter,
-                    ),
-                ],
-                query=models.FusionQuery(fusion=models.Fusion.RRF),
-                limit=query["top_k"],
-                with_payload=True,
-            )
-        else:
-            response = self._client.query_points(
-                collection_name=self._collection_name,
-                query=query["query_embedding"],
-                limit=query["top_k"],
-                query_filter=search_filter,
-                with_payload=True,
-            )
-
-        search_results: list[SearchResult] = []
-        for point in response.points:
-            payload = point.payload or {}
-            search_results.append(
-                SearchResult(
-                    id=str(point.id),
-                    score=float(point.score),
-                    text=str(payload.get("text") or ""),
-                    # Underscore-prefixed fields are internal (e.g. the
-                    # case-normalized source) and never shown to callers.
-                    metadata={
-                        k: v for k, v in payload.items() if k != "text" and not k.startswith("_")
-                    },
+        async with trace_span(
+            "retriever.qdrant",
+            run_type="retriever",
+            inputs={
+                "collection": self._collection_name,
+                "top_k": query["top_k"],
+                "filter": query.get("filter"),
+                "hybrid_search": hybrid,
+                "embedding_dim": len(query["query_embedding"]),
+            },
+            tags=["provider:qdrant", "hybrid" if hybrid else "dense"],
+            metadata={
+                "collection": self._collection_name,
+                "top_k": query["top_k"],
+                "hybrid_search": hybrid,
+            },
+            settings=self._settings,
+        ) as span:
+            if sparse_query is not None:
+                # Hybrid: fetch candidates from both vectors, then fuse ranks.
+                # Filters must be applied inside each prefetch leg.
+                response = self._client.query_points(
+                    collection_name=self._collection_name,
+                    prefetch=[
+                        # Omitting "using" targets the unnamed dense vector.
+                        models.Prefetch(
+                            query=query["query_embedding"],
+                            limit=query["top_k"],
+                            filter=search_filter,
+                        ),
+                        models.Prefetch(
+                            # sparse_query is already a validated SparseVector.
+                            query=sparse_query,
+                            using=self.SPARSE_VECTOR_NAME,
+                            limit=query["top_k"],
+                            filter=search_filter,
+                        ),
+                    ],
+                    query=models.FusionQuery(fusion=models.Fusion.RRF),
+                    limit=query["top_k"],
+                    with_payload=True,
                 )
-            )
+            else:
+                response = self._client.query_points(
+                    collection_name=self._collection_name,
+                    query=query["query_embedding"],
+                    limit=query["top_k"],
+                    query_filter=search_filter,
+                    with_payload=True,
+                )
 
-        self._log.info(
-            "vector_search",
-            results_count=len(search_results),
-            collection=self._collection_name,
-        )
-        return search_results
+            search_results: list[SearchResult] = []
+            for point in response.points:
+                payload = point.payload or {}
+                search_results.append(
+                    SearchResult(
+                        id=str(point.id),
+                        score=float(point.score),
+                        text=str(payload.get("text") or ""),
+                        # Underscore-prefixed fields are internal (e.g. the
+                        # case-normalized source) and never shown to callers.
+                        metadata={
+                            k: v
+                            for k, v in payload.items()
+                            if k != "text" and not k.startswith("_")
+                        },
+                    )
+                )
+
+            span.record_documents(search_results)
+            self._log.info(
+                "vector_search",
+                results_count=len(search_results),
+                collection=self._collection_name,
+            )
+            return search_results
 
     def _build_filter(self, raw: dict[str, Any] | None) -> models.Filter | None:
         """Convert caller filter conditions into a Qdrant filter.
@@ -375,14 +408,22 @@ class QdrantVectorStore(BaseVectorStore):
 
     async def delete(self, ids: list[str]) -> None:
         """Remove documents by ID."""
-        self._client.delete(
-            collection_name=self._collection_name,
-            points_selector=models.PointIdsList(
-                points=cast("list[models.ExtendedPointId]", ids),
-            ),
-        )
-        self._log.info(
-            "deleted_documents",
-            count=len(ids),
-            collection=self._collection_name,
-        )
+        async with trace_span(
+            "vector_store.qdrant.delete",
+            run_type="tool",
+            inputs={"collection": self._collection_name, "id_count": len(ids)},
+            tags=["provider:qdrant", "operation:delete"],
+            settings=self._settings,
+        ) as span:
+            self._client.delete(
+                collection_name=self._collection_name,
+                points_selector=models.PointIdsList(
+                    points=cast("list[models.ExtendedPointId]", ids),
+                ),
+            )
+            span.set_outputs({"deleted_count": len(ids)})
+            self._log.info(
+                "deleted_documents",
+                count=len(ids),
+                collection=self._collection_name,
+            )

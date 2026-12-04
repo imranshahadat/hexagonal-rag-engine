@@ -23,6 +23,7 @@ import time
 from dataclasses import dataclass, field
 from typing import Any, Final
 
+from ..core.observability import resolve_prompt_template, trace_span
 from ..domains.infrastructure.embed.base import BaseEmbed
 from ..domains.infrastructure.llm.base import BaseLLM
 from ..domains.interfaces.llm.base import Message
@@ -63,6 +64,7 @@ class AgentResponse:
     latency_ms: float
     latency_breakdown: dict[str, float] = field(default_factory=dict[str, float])
     error: str | None = None
+    run_id: str | None = None
 
 
 class PipelineRagAgent:
@@ -99,56 +101,95 @@ class PipelineRagAgent:
         generation_ms = 0.0
         context: list[str] = []
         metadata: list[ChunkMetadata] = []
+        prompt_ref = resolve_prompt_template(
+            "rag_pipeline_grounded_qa",
+            default_template=self.system_prompt,
+            version="local-v1",
+        )
 
-        try:
-            embed_started = time.perf_counter()
-            embedding = await self._embedder.generate_embedding({"text": question})
-            embedding_ms = (time.perf_counter() - embed_started) * 1000
+        async with trace_span(
+            "rag.pipeline_agent",
+            run_type="chain",
+            inputs={
+                "question": question,
+                "top_k": self.top_k,
+                "skip_generation": skip_generation,
+            },
+            tags=["agent:pipeline_rag", f"mode:{self.mode}"],
+            metadata={**self.describe(), **prompt_ref.to_metadata()},
+        ) as span:
+            try:
+                embed_started = time.perf_counter()
+                embedding = await self._embedder.generate_embedding({"text": question})
+                embedding_ms = (time.perf_counter() - embed_started) * 1000
 
-            search_started = time.perf_counter()
-            hits: list[SearchResult] = await self._store.search(
-                {"query_embedding": list(embedding), "top_k": self.top_k, "filter": None}
-            )
-            retrieval_ms = (time.perf_counter() - search_started) * 1000
+                search_started = time.perf_counter()
+                hits: list[SearchResult] = await self._store.search(
+                    {"query_embedding": list(embedding), "top_k": self.top_k, "filter": None}
+                )
+                retrieval_ms = (time.perf_counter() - search_started) * 1000
 
-            context = [hit["text"] for hit in hits]
-            metadata = [_chunk_metadata(hit) for hit in hits]
+                context = [hit["text"] for hit in hits]
+                metadata = [_chunk_metadata(hit) for hit in hits]
+                span.record_state_transition(
+                    "retrieved",
+                    after={"hits": len(hits), "retrieval_ms": round(retrieval_ms, 3)},
+                )
 
-            if not skip_generation:
-                generate_started = time.perf_counter()
-                answer = await self._llm.generate(self._build_messages(question, context))
-                generation_ms = (time.perf_counter() - generate_started) * 1000
-            else:
-                answer = ""
-        except Exception as exc:
-            elapsed_ms = (time.perf_counter() - start) * 1000
-            logger.exception("Agent pipeline failed for question %r", question)
-            return AgentResponse(
-                input_query=question,
-                actual_answer="",
-                context=context,
-                context_metadata=metadata,
-                latency_ms=elapsed_ms,
-                latency_breakdown={
+                if not skip_generation:
+                    generate_started = time.perf_counter()
+                    answer = await self._llm.generate(self._build_messages(question, context))
+                    generation_ms = (time.perf_counter() - generate_started) * 1000
+                else:
+                    answer = ""
+            except Exception as exc:
+                elapsed_ms = (time.perf_counter() - start) * 1000
+                logger.exception("Agent pipeline failed for question %r", question)
+                breakdown = {
                     "embedding_ms": round(embedding_ms, 3),
                     "retrieval_ms": round(retrieval_ms, 3),
                     "generation_ms": round(generation_ms, 3),
-                },
-                error=str(exc),
-            )
+                }
+                span.set_outputs(
+                    {
+                        "actual_answer": "",
+                        "retrieved_count": len(context),
+                        "latency_breakdown": breakdown,
+                        "error": str(exc),
+                    }
+                )
+                return AgentResponse(
+                    input_query=question,
+                    actual_answer="",
+                    context=context,
+                    context_metadata=metadata,
+                    latency_ms=elapsed_ms,
+                    latency_breakdown=breakdown,
+                    error=str(exc),
+                    run_id=span.run_id,
+                )
 
-        return AgentResponse(
-            input_query=question,
-            actual_answer=answer,
-            context=context,
-            context_metadata=metadata,
-            latency_ms=(time.perf_counter() - start) * 1000,
-            latency_breakdown={
+            breakdown = {
                 "embedding_ms": round(embedding_ms, 3),
                 "retrieval_ms": round(retrieval_ms, 3),
                 "generation_ms": round(generation_ms, 3),
-            },
-        )
+            }
+            span.set_outputs(
+                {
+                    "actual_answer": answer,
+                    "retrieved_count": len(context),
+                    "latency_breakdown": breakdown,
+                }
+            )
+            return AgentResponse(
+                input_query=question,
+                actual_answer=answer,
+                context=context,
+                context_metadata=metadata,
+                latency_ms=(time.perf_counter() - start) * 1000,
+                latency_breakdown=breakdown,
+                run_id=span.run_id,
+            )
 
     def describe(self) -> dict[str, object]:
         """Identity of the real components wired into the pipeline."""

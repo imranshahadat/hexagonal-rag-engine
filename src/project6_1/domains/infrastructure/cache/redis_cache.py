@@ -40,6 +40,7 @@ from numpy.typing import NDArray
 
 from ....core.config.settings import AppSettings
 from ....core.logging.setup import get_logger
+from ....core.observability import trace_span
 from ...interfaces.semantic_cache.base import BaseSemanticCache, CacheHit
 
 # After this many consecutive lookup failures the cache is almost certainly
@@ -229,20 +230,48 @@ class RedisSemanticCache(BaseSemanticCache):
         (bad URL, wrong password, module flaking) is visible to operators
         instead of looking like ordinary misses.
         """
-        try:
-            hit = await self._lookup_inner(embedding, scope=scope)
-        except Exception as exc:
-            self._lookup_failures += 1
-            self._log.warning("cache_lookup_failed", error=f"{type(exc).__name__}: {exc}")
-            if self._lookup_failures == _LOOKUP_FAILURE_ALERT_THRESHOLD:
-                self._log.error(
-                    "cache_lookup_failing",
-                    consecutive_failures=self._lookup_failures,
-                    last_error=f"{type(exc).__name__}: {exc}",
+        async with trace_span(
+            "cache.redis.lookup",
+            run_type="retriever",
+            inputs={
+                "scope": scope,
+                "embedding_dim": len(embedding),
+                "threshold": self._settings.cache_similarity_threshold,
+            },
+            tags=["provider:redis", "component:semantic_cache"],
+            settings=self._settings,
+        ) as span:
+            try:
+                hit = await self._lookup_inner(embedding, scope=scope)
+            except Exception as exc:
+                self._lookup_failures += 1
+                self._log.warning("cache_lookup_failed", error=f"{type(exc).__name__}: {exc}")
+                if self._lookup_failures == _LOOKUP_FAILURE_ALERT_THRESHOLD:
+                    self._log.error(
+                        "cache_lookup_failing",
+                        consecutive_failures=self._lookup_failures,
+                        last_error=f"{type(exc).__name__}: {exc}",
+                    )
+                span.set_outputs(
+                    {
+                        "hit": False,
+                        "error": f"{type(exc).__name__}: {exc}",
+                        "consecutive_failures": self._lookup_failures,
+                    }
                 )
-            return None
-        self._lookup_failures = 0
-        return hit
+                return None
+            self._lookup_failures = 0
+            if hit is not None:
+                span.set_outputs(
+                    {
+                        "hit": True,
+                        "similarity": round(hit["similarity"], 4),
+                        "cache_key": hit["cache_key"],
+                    }
+                )
+            else:
+                span.set_outputs({"hit": False})
+            return hit
 
     async def _lookup_inner(self, embedding: list[float], *, scope: str) -> CacheHit | None:
         """Score the scope's entries and keep the best match above threshold."""
@@ -386,21 +415,35 @@ class RedisSemanticCache(BaseSemanticCache):
         key = f"{self._key(scope)}:{uuid.uuid4().hex}"
         emb_blob = np.asarray(embedding, dtype=np.float32).tobytes()
 
-        try:
-            # redis-py's Pipeline stubs are a sync/async union — cast once
-            # at this boundary and use the (real) async API below.
-            pipeline = cast("Any", self._client.pipeline(transaction=True))
-            async with pipeline as pipe:
-                pipe.hset(
-                    key,
-                    mapping={"payload": payload, "emb": emb_blob, "scope": scope},
-                )
-                pipe.expire(key, self._settings.cache_ttl_seconds)
-                await pipe.execute()
-            await self._ensure_search_index(len(embedding))
-            await self._enforce_scope_cap_locked(scope)
-        except Exception as exc:
-            self._log.warning("cache_store_failed", error=f"{type(exc).__name__}: {exc}")
+        async with trace_span(
+            "cache.redis.store",
+            run_type="tool",
+            inputs={
+                "scope": scope,
+                "query_length": len(query),
+                "answer_length": len(answer),
+                "ttl_seconds": self._settings.cache_ttl_seconds,
+            },
+            tags=["provider:redis", "component:semantic_cache"],
+            settings=self._settings,
+        ) as span:
+            try:
+                # redis-py's Pipeline stubs are a sync/async union — cast once
+                # at this boundary and use the (real) async API below.
+                pipeline = cast("Any", self._client.pipeline(transaction=True))
+                async with pipeline as pipe:
+                    pipe.hset(
+                        key,
+                        mapping={"payload": payload, "emb": emb_blob, "scope": scope},
+                    )
+                    pipe.expire(key, self._settings.cache_ttl_seconds)
+                    await pipe.execute()
+                await self._ensure_search_index(len(embedding))
+                await self._enforce_scope_cap_locked(scope)
+                span.set_outputs({"stored": True, "cache_key": key})
+            except Exception as exc:
+                self._log.warning("cache_store_failed", error=f"{type(exc).__name__}: {exc}")
+                span.set_outputs({"stored": False, "error": f"{type(exc).__name__}: {exc}"})
 
     async def _enforce_scope_cap_locked(self, scope: str) -> None:
         """Run cap enforcement while holding the scope's eviction lock.

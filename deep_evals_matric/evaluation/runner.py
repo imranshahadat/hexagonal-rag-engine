@@ -32,7 +32,8 @@ from __future__ import annotations
 import asyncio
 import logging
 from collections.abc import Callable, Sequence
-from typing import Final
+from contextlib import nullcontext
+from typing import Any, Final
 
 from deepeval.models import DeepEvalBaseLLM
 
@@ -69,15 +70,9 @@ def build_stages(
     :class:`EvalConfigError` so typos fail fast before any case runs.
     """
     builders: dict[str, Callable[[], EvalStage]] = {
-        "retrieval": lambda: RetrievalStage(
-            judge=judge, policy=policy, rate_limiter=rate_limiter
-        ),
-        "generator": lambda: GeneratorStage(
-            judge=judge, policy=policy, rate_limiter=rate_limiter
-        ),
-        "security": lambda: SecurityStage(
-            judge=judge, policy=policy, rate_limiter=rate_limiter
-        ),
+        "retrieval": lambda: RetrievalStage(judge=judge, policy=policy, rate_limiter=rate_limiter),
+        "generator": lambda: GeneratorStage(judge=judge, policy=policy, rate_limiter=rate_limiter),
+        "security": lambda: SecurityStage(judge=judge, policy=policy, rate_limiter=rate_limiter),
         "latency": lambda: LatencyStage(),
     }
     names = tuple(stage_names) if stage_names is not None else STAGE_NAMES
@@ -140,47 +135,84 @@ class Evaluator:
 
     async def evaluate_case(self, case: TestCase) -> EvalResult:
         """Run a single test case through the agent and the stage pipeline."""
-        # Retrieval-only cases skip generation: the answer is not scored,
-        # so the agent saves the LLM call (time + tokens).
-        response = await self.agent.ask(
-            case.question, skip_generation=case.scoring_mode is not ScoringMode.FULL
-        )
-        if case.scoring_mode is ScoringMode.FULL and not self._judge_checked:
-            self._preflight_judge()
+        # Optional LangSmith tracing: attach automated evaluator scores back to
+        # the traced RAG run when `project6_1.core.observability` is available.
+        span_cm: Any = nullcontext(None)
+        record_batch_fn: Any = None
+        try:
+            from project6_1.core.observability import record_batch_eval_feedback, trace_span
 
-        scores: dict[str, float] = {}
-        pass_fail: dict[str, bool] = {}
-        errors: dict[str, str] = {}
-        judge_attempted = False
-        judge_scored = False
+            span_cm = trace_span(
+                f"eval.case.{case.id}",
+                run_type="chain",
+                inputs={"case_id": case.id, "question": case.question},
+                tags=["pipeline:eval", f"tier:{case.tier}", f"type:{case.test_type}"],
+                metadata={
+                    "case_id": case.id,
+                    "tier": case.tier,
+                    "test_type": case.test_type,
+                    "scoring_mode": case.scoring_mode.value,
+                },
+            )
+            record_batch_fn = record_batch_eval_feedback
+        except Exception:
+            span_cm = nullcontext(None)
 
-        for stage in self.stages:
-            # Each stage self-gates its judge part on ``judge_ready``; a stage
-            # like retrieval keeps scoring its deterministic part here.
-            outcome = await stage.run(case, response)
-            scores.update(outcome.scores)
-            pass_fail.update(outcome.pass_fail)
-            errors.update(outcome.errors)
-            if stage.uses_judge and outcome.factory_count > 0:
-                judge_attempted = True
-                if outcome.scores:
-                    judge_scored = True
-                if outcome.errors:
-                    self._last_judge_error = next(iter(outcome.errors.values()))
+        async with span_cm as eval_span:
+            # Retrieval-only cases skip generation: the answer is not scored,
+            # so the agent saves the LLM call (time + tokens).
+            response = await self.agent.ask(
+                case.question, skip_generation=case.scoring_mode is not ScoringMode.FULL
+            )
+            if case.scoring_mode is ScoringMode.FULL and not self._judge_checked:
+                self._preflight_judge()
 
-        self._track_judge_health(judge_attempted, judge_scored)
+            scores: dict[str, float] = {}
+            pass_fail: dict[str, bool] = {}
+            errors: dict[str, str] = {}
+            judge_attempted = False
+            judge_scored = False
 
-        return EvalResult(
-            case_id=case.id,
-            question=case.question,
-            tier=case.tier,
-            test_type=case.test_type,
-            expected_answer=case.expected_answer,
-            agent_response=response,
-            scores=scores,
-            pass_fail=pass_fail,
-            errors=errors,
-        )
+            for stage in self.stages:
+                # Each stage self-gates its judge part on ``judge_ready``; a stage
+                # like retrieval keeps scoring its deterministic part here.
+                outcome = await stage.run(case, response)
+                scores.update(outcome.scores)
+                pass_fail.update(outcome.pass_fail)
+                errors.update(outcome.errors)
+                if stage.uses_judge and outcome.factory_count > 0:
+                    judge_attempted = True
+                    if outcome.scores:
+                        judge_scored = True
+                    if outcome.errors:
+                        self._last_judge_error = next(iter(outcome.errors.values()))
+
+            self._track_judge_health(judge_attempted, judge_scored)
+
+            if eval_span is not None:
+                eval_span.set_outputs({"scores": scores, "pass_fail": pass_fail, "errors": errors})
+            target_run_id = getattr(response, "run_id", None) or (
+                getattr(eval_span, "run_id", None) if eval_span is not None else None
+            )
+            if target_run_id and scores and record_batch_fn is not None:
+                record_batch_fn(
+                    str(target_run_id),
+                    scores,
+                    pass_fail,
+                    comment=f"case={case.id} tier={case.tier}",
+                )
+
+            return EvalResult(
+                case_id=case.id,
+                question=case.question,
+                tier=case.tier,
+                test_type=case.test_type,
+                expected_answer=case.expected_answer,
+                agent_response=response,
+                scores=scores,
+                pass_fail=pass_fail,
+                errors=errors,
+            )
 
     def _preflight_judge(self) -> None:
         """Construct every judge stage's metrics once; disable broken parts.

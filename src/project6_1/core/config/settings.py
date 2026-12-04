@@ -6,7 +6,7 @@ from enum import StrEnum
 from pathlib import Path
 from typing import Any
 
-from pydantic import Field, SecretStr, model_validator
+from pydantic import AliasChoices, Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from ..exceptions.base import ConfigError
@@ -67,6 +67,7 @@ class AppSettings(_Base):
     # dev keeps localhost defaults for Qdrant/Redis; prod & staging refuse
     # to start on localhost service URLs (see the validator at the bottom).
     app_env: str = Field(default="dev", validation_alias="APP_ENV")
+    app_version: str = Field(default="0.1.0", validation_alias="APP_VERSION")
 
     # ---- Reranker selection ----
     rerank_provider: LLMProviderEnum = Field(
@@ -255,6 +256,83 @@ class AppSettings(_Base):
     # Public mode = visitor-facing: prompt scanner is strict, write tools are
     # denied outright, every search is re-scoped to the owner's account.
     mcp_public_mode: bool = Field(default=True, validation_alias="MCP_PUBLIC_MODE")
+
+    # ---- LangSmith Observability & Tracing (core/observability) ----
+    # Accepts both canonical LANGSMITH_* and legacy LANGCHAIN_* env vars.
+    # Disabled by default so local runs and tests emit zero network traffic.
+    langsmith_tracing: bool = Field(
+        default=False,
+        validation_alias=AliasChoices("LANGSMITH_TRACING", "LANGCHAIN_TRACING_V2"),
+    )
+    langsmith_api_key: SecretStr | None = Field(
+        default=None,
+        validation_alias=AliasChoices("LANGSMITH_API_KEY", "LANGCHAIN_API_KEY"),
+    )
+    langsmith_endpoint: str = Field(
+        default="https://api.smith.langchain.com",
+        validation_alias=AliasChoices("LANGSMITH_ENDPOINT", "LANGCHAIN_ENDPOINT"),
+    )
+    langsmith_project: str = Field(
+        default="project6-1-rag",
+        validation_alias=AliasChoices("LANGSMITH_PROJECT", "LANGCHAIN_PROJECT"),
+    )
+    langsmith_workspace_id: str | None = Field(
+        default=None,
+        validation_alias="LANGSMITH_WORKSPACE_ID",
+    )
+    langsmith_sampling_rate: float = Field(
+        default=1.0,
+        ge=0.0,
+        le=1.0,
+        validation_alias="LANGSMITH_SAMPLING_RATE",
+    )
+    langsmith_redact_pii: bool = Field(
+        default=True,
+        validation_alias="LANGSMITH_REDACT_PII",
+    )
+    langsmith_hide_inputs: bool = Field(
+        default=False,
+        validation_alias="LANGSMITH_HIDE_INPUTS",
+    )
+    langsmith_hide_outputs: bool = Field(
+        default=False,
+        validation_alias="LANGSMITH_HIDE_OUTPUTS",
+    )
+    langsmith_prompt_repo: str = Field(
+        default="",
+        validation_alias="LANGSMITH_PROMPT_REPO",
+    )
+    langsmith_default_tags: str = Field(
+        default="",
+        validation_alias="LANGSMITH_DEFAULT_TAGS",
+    )
+
+    # ---- FastAPI Web Server (api/) ----
+    api_host: str = Field(default="0.0.0.0", validation_alias="API_HOST")  # noqa: S104
+    api_port: int = Field(default=8000, ge=1, le=65535, validation_alias="API_PORT")
+    cors_origins: str = Field(
+        default="http://localhost:8000,http://127.0.0.1:8000,http://localhost:3000,http://localhost:5173",
+        validation_alias="CORS_ORIGINS",
+    )
+
+    @property
+    def cors_origin_list(self) -> list[str]:
+        """Parsed CORS allowlist for the FastAPI web layer."""
+        return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+
+    @property
+    def langsmith_enabled(self) -> bool:
+        """True when LangSmith tracing is toggled on AND an API key is provided."""
+        return bool(
+            self.langsmith_tracing
+            and self.langsmith_api_key is not None
+            and self.langsmith_api_key.get_secret_value().strip()
+        )
+
+    @property
+    def langsmith_tags(self) -> tuple[str, ...]:
+        """Parsed default LangSmith tags from ``LANGSMITH_DEFAULT_TAGS``."""
+        return tuple(tag.strip() for tag in self.langsmith_default_tags.split(",") if tag.strip())
 
     @property
     def github_owner_allowlist_entries(self) -> tuple[str, ...]:

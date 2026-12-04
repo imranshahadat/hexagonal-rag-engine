@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project6 — Enterprise RAG &amp; Agent Workspace</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">P6</div>
+        <div>
+          <div class="brand-title">Project6 RAG</div>
+          <div class="brand-sub" id="sidebar-env">Hexagonal LLM Platform</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Primary workspaces">
+        <button class="nav-item active" data-view="chat">
+          <span class="nav-icon">◈</span>
+          <span>RAG Chat</span>
+        </button>
+        <button class="nav-item" data-view="documents">
+          <span class="nav-icon">▤</span>
+          <span>Knowledge Base</span>
+        </button>
+        <button class="nav-item" data-view="github">
+          <span class="nav-icon">⌘</span>
+          <span>GitHub MCP Agent</span>
+        </button>
+        <button class="nav-item" data-view="system">
+          <span class="nav-icon">◎</span>
+          <span>System &amp; Evals</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill" id="langsmith-pill">
+          <span class="dot"></span>
+          <span>LangSmith: checking…</span>
+        </div>
+        <div class="footer-actions">
+          <a href="/docs" target="_blank" rel="noopener" class="ghost-link">OpenAPI Docs ↗</a>
+          <button id="theme-toggle" class="icon-btn" title="Toggle theme" aria-label="Toggle theme">◐</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- VIEW 1: RAG CHAT -->
+      <section class="view active" id="view-chat">
+        <header class="view-header">
+          <div>
+            <h1>RAG Chat</h1>
+            <p class="subtitle">
+              Grounded answers with semantic caching, hybrid search, reranking, injection guards &amp; LangSmith threads.
+            </p>
+          </div>
+          <div class="header-controls">
+            <span class="chip" id="chat-thread-chip" title="LangSmith thread_id">thread: …</span>
+            <button class="btn secondary" id="new-thread-btn">New Thread</button>
+          </div>
+        </header>
+
+        <!-- Pipeline & Filter Bar -->
+        <div class="toolbar">
+          <label class="toggle">
+            <input type="checkbox" id="opt-stream" checked />
+            <span>SSE Stream</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="opt-cache" checked />
+            <span>Semantic Cache</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="opt-rerank" checked />
+            <span>Reranker</span>
+          </label>
+          <label class="field-inline">
+            <span>Top-K</span>
+            <input type="number" id="opt-topk" min="1" max="20" value="4" />
+          </label>
+          <div class="filter-group">
+            <select id="filter-field" aria-label="Metadata filter field">
+              <option value="">No filter</option>
+              <option value="source">source</option>
+              <option value="file_type">file_type</option>
+              <option value="kind">kind</option>
+              <option value="page">page</option>
+            </select>
+            <select id="filter-op" aria-label="Filter operator">
+              <option value="eq">=</option>
+              <option value="neq">!=</option>
+              <option value="gte">&gt;=</option>
+              <option value="lte">&lt;=</option>
+              <option value="in">in</option>
+            </select>
+            <input type="text" id="filter-value" placeholder="value (e.g. report.pdf)" />
+          </div>
+        </div>
+
+        <div class="chat-feed" id="chat-feed">
+          <div class="empty-state">
+            <div class="empty-icon">◈</div>
+            <h3>Ask your knowledge base</h3>
+            <p>Upload documents in <strong>Knowledge Base</strong> or ask a question directly. Every turn is grounded in retrieved chunks and traced end-to-end.</p>
+          </div>
+        </div>
+
+        <form class="composer" id="chat-form">
+          <textarea
+            id="chat-input"
+            rows="2"
+            placeholder="Ask a question about your indexed documents… (Enter to send, Shift+Enter for newline)"
+            required
+          ></textarea>
+          <button type="submit" class="btn primary" id="chat-send-btn">Send</button>
+        </form>
+      </section>
+
+      <!-- VIEW 2: KNOWLEDGE BASE / DOCUMENTS -->
+      <section class="view" id="view-documents">
+        <header class="view-header">
+          <div>
+            <h1>Knowledge Base &amp; Ingestion</h1>
+            <p class="subtitle">
+              SSRF-hardened &amp; magic-byte-verified upload staging, OCR-capable parsing, recursive splitting, and transactional Qdrant indexing.
+            </p>
+          </div>
+          <button class="btn secondary" id="refresh-docs-btn">Refresh List</button>
+        </header>
+
+        <div class="grid-2">
+          <!-- File Upload Card -->
+          <div class="card">
+            <h2>Upload Document</h2>
+            <p class="card-hint" id="supported-types-hint">Supported: pdf, docx, txt, md, csv, tsv, json, html</p>
+            <div class="dropzone" id="dropzone">
+              <input type="file" id="file-input" hidden />
+              <div class="dropzone-icon">⬆</div>
+              <div class="dropzone-text">Drop a file here or <button type="button" class="link-btn" id="browse-file-btn">browse</button></div>
+              <div class="dropzone-file" id="selected-file-label">No file selected</div>
+            </div>
+            <div class="form-row">
+              <label class="toggle">
+                <input type="checkbox" id="upload-index-opt" checked />
+                <span>Embed &amp; index into Vector Store</span>
+              </label>
+              <button class="btn primary" id="upload-submit-btn" disabled>Upload &amp; Ingest</button>
+            </div>
+          </div>
+
+          <!-- URL Ingestion Card -->
+          <div class="card">
+            <h2>Ingest from URL</h2>
+            <p class="card-hint">Public http(s):// endpoints only; private IPs and redirect hops are SSRF-blocked.</p>
+            <form id="url-ingest-form" class="stack">
+              <input
+                type="url"
+                id="ingest-url-input"
+                placeholder="https://example.com/report.pdf"
+                required
+              />
+              <div class="form-row">
+                <label class="toggle">
+                  <input type="checkbox" id="url-index-opt" checked />
+                  <span>Embed &amp; index into Vector Store</span>
+                </label>
+                <button type="submit" class="btn primary" id="url-submit-btn">Fetch &amp; Ingest</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="banner hidden" id="ingest-status-banner"></div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Staged Documents</h2>
+            <span class="muted" id="docs-summary">Loading…</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Filename</th>
+                  <th>Type</th>
+                  <th>Size</th>
+                  <th>Loader</th>
+                </tr>
+              </thead>
+              <tbody id="docs-tbody">
+                <tr><td colspan="4" class="muted">Loading staged files…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: GITHUB MCP AGENT -->
+      <section class="view" id="view-github">
+        <header class="view-header">
+          <div>
+            <h1>GitHub MCP Q&amp;A Agent</h1>
+            <p class="subtitle">
+              Read-only Gemini function-calling agent with 6-stage defense-in-depth security guards, SHA-256 rug-pull checks, and audit trails.
+            </p>
+          </div>
+          <div class="header-controls">
+            <span class="chip" id="gh-thread-chip">thread: …</span>
+            <button class="btn secondary" id="gh-new-thread-btn">New Thread</button>
+          </div>
+        </header>
+
+        <div class="chat-feed" id="gh-feed">
+          <div class="empty-state">
+            <div class="empty-icon">⌘</div>
+            <h3>Ask about your GitHub repositories</h3>
+            <p>Example: <em>"List my most recently updated repositories and summarize their tech stack."</em></p>
+          </div>
+        </div>
+
+        <form class="composer" id="gh-form">
+          <textarea
+            id="gh-input"
+            rows="2"
+            placeholder="Ask a read-only question about allowed GitHub repositories…"
+            required
+          ></textarea>
+          <button type="submit" class="btn primary" id="gh-send-btn">Ask Agent</button>
+        </form>
+      </section>
+
+      <!-- VIEW 4: SYSTEM HEALTH & EVALUATIONS -->
+      <section class="view" id="view-system">
+        <header class="view-header">
+          <div>
+            <h1>System Health &amp; Evaluation History</h1>
+            <p class="subtitle">
+              Live dependency probes, redacted runtime configuration, and DeepEval/GEval benchmark history.
+            </p>
+          </div>
+          <button class="btn secondary" id="refresh-system-btn">Run Health Checks</button>
+        </header>
+
+        <div class="health-grid" id="health-grid">
+          <div class="card">Running startup health checks…</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2>Active Configuration (Redacted)</h2>
+            <dl class="kv-list" id="config-kv"></dl>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Evaluation History</h2>
+              <span class="muted" id="evals-count">0 runs</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Run ID</th>
+                    <th>Mode</th>
+                    <th>Cases</th>
+                    <th>Judge</th>
+                    <th>Duration</th>
+                  </tr>
+                </thead>
+                <tbody id="evals-tbody">
+                  <tr><td colspan="5" class="muted">No evaluation history found.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

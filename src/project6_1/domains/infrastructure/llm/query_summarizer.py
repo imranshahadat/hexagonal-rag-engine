@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from ....core.config.settings import AppSettings
 from ....core.logging.setup import get_logger
+from ....core.observability import resolve_prompt_template, trace_span
 from ...interfaces.llm.base import BaseLLM, Message
 from ...interfaces.query_summarizer.base import (
     BaseQuerySummarizer,
@@ -49,66 +50,94 @@ class LLMQuerySummarizer(BaseQuerySummarizer):
             return SummarizedQuery(text=stripped, was_summarized=False)
 
         max_words = self._settings.summarizer_max_words
-        text = ""  # assigned on every loop pass; keeps the unbound check happy
-        for attempt in range(1, _MAX_SUMMARIZE_ATTEMPTS + 1):
-            try:
-                condensed = await self._llm.generate(
-                    [
-                        Message(
-                            role="system",
-                            content=(
-                                "Condense the user's question into one short, "
-                                "self-contained search query. Keep names, numbers "
-                                "and dates. "
-                                + (
-                                    # Final attempt is told the budget explicitly,
-                                    # since the first reply exceeded it.
-                                    f"Use at most {max_words} words. " if attempt > 1 else ""
-                                )
-                                + "Reply with the query only — no preamble."
+        base_prompt = (
+            "Condense the user's question into one short, "
+            "self-contained search query. Keep names, numbers and dates. "
+            "Reply with the query only — no preamble."
+        )
+        prompt_ref = resolve_prompt_template(
+            "rag_query_summarizer",
+            default_template=base_prompt,
+            version="local-v1",
+            settings=self._settings,
+        )
+        async with trace_span(
+            "rag.query_summarizer",
+            run_type="chain",
+            inputs={"query": stripped, "max_words": max_words},
+            tags=["stage:query_summarizer"],
+            metadata=prompt_ref.to_metadata(),
+            settings=self._settings,
+        ) as span:
+            text = ""  # assigned on every loop pass; keeps the unbound check happy
+            for attempt in range(1, _MAX_SUMMARIZE_ATTEMPTS + 1):
+                try:
+                    condensed = await self._llm.generate(
+                        [
+                            Message(
+                                role="system",
+                                content=(
+                                    "Condense the user's question into one short, "
+                                    "self-contained search query. Keep names, numbers "
+                                    "and dates. "
+                                    + (
+                                        # Final attempt is told the budget explicitly,
+                                        # since the first reply exceeded it.
+                                        f"Use at most {max_words} words. " if attempt > 1 else ""
+                                    )
+                                    + "Reply with the query only — no preamble."
+                                ),
                             ),
-                        ),
-                        Message(role="user", content=stripped),
-                    ]
-                )
-            except Exception as exc:
-                self._log.warning(
-                    "summarizer_fallback_to_original",
-                    error=f"{type(exc).__name__}: {exc}",
-                )
+                            Message(role="user", content=stripped),
+                        ]
+                    )
+                except Exception as exc:
+                    self._log.warning(
+                        "summarizer_fallback_to_original",
+                        error=f"{type(exc).__name__}: {exc}",
+                    )
+                    span.set_outputs(
+                        {
+                            "text": stripped,
+                            "was_summarized": False,
+                            "fallback_error": f"{type(exc).__name__}: {exc}",
+                        }
+                    )
+                    return SummarizedQuery(text=stripped, was_summarized=False)
+
+                # Check the reply's full (untruncated) length first: a chatty
+                # model must be re-asked — never silently re-summarized in an
+                # unbounded loop — and the loop below is capped by
+                # _MAX_SUMMARIZE_ATTEMPTS.
+                text = self._clean(condensed, truncate=False)
+                if self._count_words(text) <= max_words:
+                    break
+                if attempt == _MAX_SUMMARIZE_ATTEMPTS:
+                    # Bounded exit: hard-truncate the last over-budget reply
+                    # instead of asking the model again.
+                    self._log.warning(
+                        "summarizer_over_budget_truncated",
+                        attempts=attempt,
+                        words=self._count_words(text),
+                        max_words=max_words,
+                    )
+                    text = self._clean(condensed)
+                    break
+                self._log.info("summarizer_retrying", attempt=attempt, max_words=max_words)
+
+            if not text or text.lower() == stripped.lower():
+                span.set_outputs({"text": stripped, "was_summarized": False})
                 return SummarizedQuery(text=stripped, was_summarized=False)
 
-            # Check the reply's full (untruncated) length first: a chatty
-            # model must be re-asked — never silently re-summarized in an
-            # unbounded loop — and the loop below is capped by
-            # _MAX_SUMMARIZE_ATTEMPTS.
-            text = self._clean(condensed, truncate=False)
-            if self._count_words(text) <= max_words:
-                break
-            if attempt == _MAX_SUMMARIZE_ATTEMPTS:
-                # Bounded exit: hard-truncate the last over-budget reply
-                # instead of asking the model again.
-                self._log.warning(
-                    "summarizer_over_budget_truncated",
-                    attempts=attempt,
-                    words=self._count_words(text),
-                    max_words=max_words,
-                )
-                text = self._clean(condensed)
-                break
-            self._log.info("summarizer_retrying", attempt=attempt, max_words=max_words)
-
-        if not text or text.lower() == stripped.lower():
-            return SummarizedQuery(text=stripped, was_summarized=False)
-
-        saved = len(stripped) - len(text)
-        self._log.info(
-            "query_summarized",
-            original_chars=len(stripped),
-            summarized_chars=len(text),
-            chars_saved=saved,
-        )
-        return SummarizedQuery(text=text, was_summarized=True)
+            saved = len(stripped) - len(text)
+            self._log.info(
+                "query_summarized",
+                original_chars=len(stripped),
+                summarized_chars=len(text),
+                chars_saved=saved,
+            )
+            span.set_outputs({"text": text, "was_summarized": True, "chars_saved": saved})
+            return SummarizedQuery(text=text, was_summarized=True)
 
     def _clean(self, text: str, *, truncate: bool = True) -> str:
         """Strip quotes, filler prefixes and whitespace from a model reply.

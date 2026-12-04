@@ -15,6 +15,7 @@ import numpy as np
 from ....core.config.settings import AppSettings
 from ....core.exceptions.llm import LLMError
 from ....core.logging.setup import get_logger
+from ....core.observability import compute_usage, estimate_text_tokens, trace_span
 from ....core.resilience.retry import with_retry
 from ...interfaces.embed.base import BaseEmbed, EmbedRequest
 
@@ -49,10 +50,35 @@ class BaseLangChainEmbed(BaseEmbed):
             return await asyncio.to_thread(self._generate_embedding_sync, request)
 
         try:
-            result = await with_retry(
-                _call_with_retry, max_attempts=max(1, self._settings.llm_max_retries)
-            )
-            return self._normalize_vector(result)
+            text_preview = request["text"][:500]
+            async with trace_span(
+                f"embed.{self.PROVIDER}.generate",
+                run_type="embedding",
+                inputs={"text": text_preview, "text_length": len(request["text"])},
+                tags=[f"provider:{self.PROVIDER}", f"model:{self._embed_model_name}"],
+                metadata={
+                    "ls_model_name": self._embed_model_name,
+                    "ls_provider": self.PROVIDER,
+                },
+                settings=self._settings,
+            ) as span:
+                result = await with_retry(
+                    _call_with_retry, max_attempts=max(1, self._settings.llm_max_retries)
+                )
+                normalized = self._normalize_vector(result)
+                usage = compute_usage(
+                    self._embed_model_name,
+                    input_tokens=estimate_text_tokens(request["text"]),
+                    output_tokens=0,
+                )
+                span.record_llm_usage(
+                    usage,
+                    model_name=self._embed_model_name,
+                    provider=self.PROVIDER,
+                    hyperparameters={"usage_estimated": True},
+                )
+                span.set_outputs({"dimensions": len(normalized)})
+                return normalized
         except Exception as exc:
             error = exc
             raise

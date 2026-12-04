@@ -58,6 +58,7 @@ class OpenAILLM(BaseLangChainLLM):
             # One line — picks LLMAuthError / LLMRateLimitError / etc. automatically.
             raise LLMError.from_provider_error(err, provider=self.PROVIDER) from err
 
+        self._record_response_usage(response)
         return extract_text_from_content(
             response.content,
             provider_name=self.PROVIDER,

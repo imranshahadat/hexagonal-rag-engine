@@ -9,6 +9,7 @@ from abc import abstractmethod
 from ....core.config.settings import AppSettings
 from ....core.exceptions.llm import LLMError
 from ....core.logging.setup import get_logger
+from ....core.observability import trace_span
 from ....core.resilience.retry import with_retry
 from ...interfaces.reranker.base import BaseReranker, RerankRequest, RerankResult
 
@@ -61,9 +62,38 @@ class BaseLangChainReranker(BaseReranker):
                 raise LLMError.from_provider_error(raw_err, provider=self.PROVIDER) from raw_err
 
         try:
-            return await with_retry(
-                _call_with_retry, max_attempts=max(1, self._settings.llm_max_retries)
-            )
+            async with trace_span(
+                f"reranker.{self.PROVIDER}.rerank",
+                run_type="retriever",
+                inputs={
+                    "query": request["query"],
+                    "doc_count": len(request["documents"]),
+                    "top_k": effective_top_k,
+                },
+                tags=[f"provider:{self.PROVIDER}", f"model:{self._rerank_model_name}"],
+                metadata={
+                    "ls_model_name": self._rerank_model_name,
+                    "ls_provider": self.PROVIDER,
+                    "top_k": effective_top_k,
+                },
+                settings=self._settings,
+            ) as span:
+                reranked = await with_retry(
+                    _call_with_retry, max_attempts=max(1, self._settings.llm_max_retries)
+                )
+                span.record_documents(
+                    [
+                        {
+                            "page_content": item["document"],
+                            "metadata": {
+                                "index": item["index"],
+                                "score": item["score"],
+                            },
+                        }
+                        for item in reranked
+                    ]
+                )
+                return reranked
         except Exception as exc:
             error = exc
             raise

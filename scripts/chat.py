@@ -30,6 +30,7 @@ import asyncio
 import contextlib
 import re
 import sys
+import uuid
 from pathlib import Path
 from typing import Any
 
@@ -41,6 +42,14 @@ if str(_SRC) not in sys.path:
 from project6_1.core.config.settings import AppSettings, get_settings  # noqa: E402
 from project6_1.core.exceptions.base import APIKeyMissingError  # noqa: E402
 from project6_1.core.exceptions.llm import LLMError  # noqa: E402
+from project6_1.core.observability import (  # noqa: E402
+    configure_langsmith,
+    flush_traces,
+    record_feedback,
+    resolve_prompt_template,
+    trace_scope,
+    trace_span,
+)
 from project6_1.core.security.guard import (  # noqa: E402
     UNTRUSTED_BEGIN,
     UNTRUSTED_END,
@@ -104,7 +113,13 @@ def parse_session_filter(spec: str) -> dict[str, Any] | None:
 class RagChat:
     """Wires every pipeline component once, then answers questions."""
 
-    def __init__(self) -> None:
+    def __init__(
+        self,
+        *,
+        thread_id: str | None = None,
+        user_id: str | None = None,
+        tags: tuple[str, ...] = (),
+    ) -> None:
         from project6_1.core.dependency.providers import (
             get_llm,
             get_query_summarizer,
@@ -116,6 +131,7 @@ class RagChat:
         )
 
         self.settings: AppSettings = get_settings()
+        configure_langsmith(self.settings)
         self.llm: BaseLLM = get_llm()
         self.embed: BaseEmbed = build_embed(self.settings)
         self.vector_store: BaseVectorStore = build_vector_store(self.settings)
@@ -128,6 +144,11 @@ class RagChat:
         self.use_cache = self.cache is not None
         self.top_k = _TOP_K
         self.history: list[Message] = []
+        self.thread_id: str = thread_id or str(uuid.uuid4())
+        self.session_id: str = str(uuid.uuid4())
+        self.user_id: str | None = user_id
+        self.trace_tags: tuple[str, ...] = tags
+        self.last_run_id: str | None = None
 
     def _build_reranker_optional(self) -> BaseReranker | None:
         """Build the reranker, or None when it is disabled or not installed."""
@@ -144,102 +165,169 @@ class RagChat:
     async def ask(self, question: str) -> str:
         """Run the complete RAG pipeline for one question and return the answer."""
         stats: list[str] = []
-
-        # 1) optional query summarizer (falls back to original on any failure)
-        effective = question
-        if self.settings.query_summarizer_enabled:
-            summarized = await self.summarizer.summarize(question)
-            effective = summarized["text"]
-            if summarized["was_summarized"]:
-                stats.append(f"summary: {len(question)} -> {len(effective)} chars")
-
-        # 2) embed the (possibly condensed) query
-        query_embedding = await self.embed.generate_embedding({"text": effective})
-
-        # 3) semantic cache — a hit skips retrieval AND the LLM entirely
-        if self.use_cache and self.cache is not None:
-            hit = await self.cache.lookup(query_embedding, scope="chat-cli")
-            if hit is not None:
-                stats.append(f"cache HIT ({hit['similarity']:.3f})")
-                return self._render(hit["answer"], [], stats)
-
-        # 4) vector search, with the session filter if one is active
-        search_query: SearchQuery = {
-            "query_embedding": query_embedding,
-            "top_k": _FETCH_K,
-            "filter": self.filter,
-        }
-        results = await self.vector_store.search(search_query)
-        stats.append(f"search: {len(results)} hits")
-        if not results:
-            no_evidence_msg = (
-                "You are a helpful assistant. The knowledge base has no "
-                "relevant documents for this question; say so briefly."
-            )
-            answer = await self.llm.generate(
-                [
-                    Message(role="system", content=no_evidence_msg),
-                    Message(role="user", content=question),
-                ]
-            )
-            return self._render(answer, [], stats)
-
-        # 5) optional rerank (Cohere) — keep the best top_k chunks
-        if self.reranker is not None:
-            try:
-                reranked = await self.reranker.rerank(
-                    {"query": effective, "documents": [r["text"] for r in results]},
-                    top_k=self.top_k,
-                )
-                results = [results[r["index"]] for r in reranked if r["index"] < len(results)][
-                    : self.top_k
-                ]
-                stats.append(f"rerank: kept {len(results)}")
-            except Exception as error:
-                print(f"  (rerank failed, using raw search order: {error})")
-                results = results[: self.top_k]
-        else:
-            results = results[: self.top_k]
-
-        # 6) answer with the LLM, grounded in the retrieved chunks.
-        # Chunks are scanned first (injected-instruction text withheld) and
-        # framed as untrusted data, so a poisoned document cannot steer the
-        # model just by sitting in the context.
-        chunks = sanitize_chunks([r["text"] for r in results])
-        withheld = sum(1 for chunk in chunks if chunk == WITHHELD_NOTE)
-        if withheld:
-            stats.append(f"guard: {withheld} chunk(s) withheld")
-        context = "\n\n---\n\n".join(
-            f"[{i + 1}] ({self._source_label(r['metadata'])})\n{chunk}"
-            for i, (r, chunk) in enumerate(zip(results, chunks, strict=True))
-        )
-        system = (
+        grounded_template = (
             "Answer the user's question using ONLY the context below. "
             "Cite sources like [1], [2] when you use them. If the context "
             "does not contain the answer, say so plainly. "
-            f"{UNTRUSTED_RULE}\n\n"
-            f"{UNTRUSTED_BEGIN}\n{context}\n{UNTRUSTED_END}"
+            f"{UNTRUSTED_RULE}"
         )
-        messages: list[Message] = [
-            Message(role="system", content=system),
-            *self.history[-_HISTORY_TURNS * 2 :],
-            Message(role="user", content=question),
-        ]
-        answer = await self.llm.generate(messages)
+        prompt_ref = resolve_prompt_template(
+            "rag_chat_grounded",
+            default_template=grounded_template,
+            version="local-v1",
+            settings=self.settings,
+        )
 
-        # 7) store in the semantic cache for next time
-        if self.use_cache and self.cache is not None:
-            await self.cache.store(
-                query=question,
-                answer=answer,
-                embedding=query_embedding,
-                scope="chat-cli",
-            )
-            stats.append("cache: stored")
+        with trace_scope(
+            thread_id=self.thread_id,
+            session_id=self.session_id,
+            user_id=self.user_id,
+            prompt_name=prompt_ref.name,
+            prompt_version=prompt_ref.version,
+            tags=("interface:chat_cli", "pipeline:rag", *self.trace_tags),
+            metadata={
+                "collection": self.settings.qdrant_collection_name,
+                "top_k": self.top_k,
+                "cache_enabled": self.use_cache,
+                "reranker_enabled": self.reranker is not None,
+                "history_turns": len(self.history) // 2,
+            },
+            settings=self.settings,
+        ):
+            async with trace_span(
+                "rag.chat_turn",
+                run_type="chain",
+                inputs={
+                    "question": question,
+                    "filter": self.filter,
+                    "history_messages": len(self.history),
+                },
+                tags=["pipeline:rag", "interface:chat_cli"],
+                metadata=prompt_ref.to_metadata(),
+                settings=self.settings,
+            ) as root_span:
+                self.last_run_id = root_span.run_id
 
-        self.history.append(Message(role="user", content=question))
-        self.history.append(Message(role="assistant", content=answer))
-        return self._render(answer, results, stats)
+                # 1) optional query summarizer (falls back to original on any failure)
+                effective = question
+                if self.settings.query_summarizer_enabled:
+                    summarized = await self.summarizer.summarize(question)
+                    effective = summarized["text"]
+                    if summarized["was_summarized"]:
+                        stats.append(f"summary: {len(question)} -> {len(effective)} chars")
+                        root_span.record_state_transition(
+                            "query_summarized",
+                            after={"chars_before": len(question), "chars_after": len(effective)},
+                        )
+
+                # 2) embed the (possibly condensed) query
+                query_embedding = await self.embed.generate_embedding({"text": effective})
+
+                # 3) semantic cache — a hit skips retrieval AND the LLM entirely
+                if self.use_cache and self.cache is not None:
+                    hit = await self.cache.lookup(query_embedding, scope="chat-cli")
+                    if hit is not None:
+                        stats.append(f"cache HIT ({hit['similarity']:.3f})")
+                        root_span.record_state_transition(
+                            "semantic_cache_hit",
+                            after={"similarity": round(hit["similarity"], 4)},
+                        )
+                        root_span.set_outputs(
+                            {"answer": hit["answer"], "cache_hit": True, "sources": 0}
+                        )
+                        return self._render(hit["answer"], [], stats)
+
+                # 4) vector search, with the session filter if one is active
+                search_query: SearchQuery = {
+                    "query_embedding": query_embedding,
+                    "top_k": _FETCH_K,
+                    "filter": self.filter,
+                }
+                results = await self.vector_store.search(search_query)
+                stats.append(f"search: {len(results)} hits")
+                root_span.record_state_transition("retrieved", after={"hits": len(results)})
+                if not results:
+                    no_evidence_msg = (
+                        "You are a helpful assistant. The knowledge base has no "
+                        "relevant documents for this question; say so briefly."
+                    )
+                    answer = await self.llm.generate(
+                        [
+                            Message(role="system", content=no_evidence_msg),
+                            Message(role="user", content=question),
+                        ]
+                    )
+                    root_span.set_outputs({"answer": answer, "cache_hit": False, "sources": 0})
+                    return self._render(answer, [], stats)
+
+                # 5) optional rerank (Cohere) — keep the best top_k chunks
+                if self.reranker is not None:
+                    try:
+                        reranked = await self.reranker.rerank(
+                            {"query": effective, "documents": [r["text"] for r in results]},
+                            top_k=self.top_k,
+                        )
+                        results = [
+                            results[r["index"]] for r in reranked if r["index"] < len(results)
+                        ][: self.top_k]
+                        stats.append(f"rerank: kept {len(results)}")
+                        root_span.record_state_transition("reranked", after={"kept": len(results)})
+                    except Exception as error:
+                        print(f"  (rerank failed, using raw search order: {error})")
+                        results = results[: self.top_k]
+                else:
+                    results = results[: self.top_k]
+
+                # 6) answer with the LLM, grounded in the retrieved chunks.
+                # Chunks are scanned first (injected-instruction text withheld) and
+                # framed as untrusted data, so a poisoned document cannot steer the
+                # model just by sitting in the context.
+                chunks = sanitize_chunks([r["text"] for r in results])
+                withheld = sum(1 for chunk in chunks if chunk == WITHHELD_NOTE)
+                if withheld:
+                    stats.append(f"guard: {withheld} chunk(s) withheld")
+                    root_span.record_state_transition(
+                        "guard_sanitized", after={"withheld_chunks": withheld}
+                    )
+                context = "\n\n---\n\n".join(
+                    f"[{i + 1}] ({self._source_label(r['metadata'])})\n{chunk}"
+                    for i, (r, chunk) in enumerate(zip(results, chunks, strict=True))
+                )
+                system = f"{prompt_ref.template}\n\n{UNTRUSTED_BEGIN}\n{context}\n{UNTRUSTED_END}"
+                messages: list[Message] = [
+                    Message(role="system", content=system),
+                    *self.history[-_HISTORY_TURNS * 2 :],
+                    Message(role="user", content=question),
+                ]
+                answer = await self.llm.generate(messages)
+
+                # 7) store in the semantic cache for next time
+                if self.use_cache and self.cache is not None:
+                    await self.cache.store(
+                        query=question,
+                        answer=answer,
+                        embedding=query_embedding,
+                        scope="chat-cli",
+                    )
+                    stats.append("cache: stored")
+
+                prev_turns = len(self.history) // 2
+                self.history.append(Message(role="user", content=question))
+                self.history.append(Message(role="assistant", content=answer))
+                root_span.record_state_transition(
+                    "history_updated",
+                    before={"turns": prev_turns},
+                    after={"turns": len(self.history) // 2},
+                )
+                root_span.set_outputs(
+                    {
+                        "answer": redact_secrets(answer),
+                        "cache_hit": False,
+                        "sources": len(results),
+                        "withheld_chunks": withheld,
+                    }
+                )
+                return self._render(answer, results, stats)
 
     # ---- helpers -------------------------------------------------------------
 
@@ -283,112 +371,176 @@ HELP_TEXT = """commands:
   /sources on|off               toggle source display
   /topk N                       chunks passed to the LLM (default 4)
   /cache on|off                 toggle semantic cache (needs Redis)
-  /reset                        clear chat history
+  /feedback up|down [note]      send thumbs up/down score to LangSmith for last turn
+  /reset                        clear chat history (starts a new LangSmith thread_id)
   /quit                         exit
 """
 
 
-async def run_onboard(question: str) -> None:
+async def run_onboard(
+    question: str,
+    *,
+    thread_id: str | None = None,
+    user_id: str | None = None,
+    tags: tuple[str, ...] = (),
+) -> None:
     """Answer a single -q question then exit."""
-    chat = RagChat()
-    print(await chat.ask(question))
+    chat = RagChat(thread_id=thread_id, user_id=user_id, tags=tags)
+    try:
+        print(await chat.ask(question))
+    finally:
+        flush_traces()
 
 
-async def run_interactive() -> None:
+async def run_interactive(
+    *,
+    thread_id: str | None = None,
+    user_id: str | None = None,
+    tags: tuple[str, ...] = (),
+) -> None:
     """REPL loop with slash commands."""
     print(BANNER)
-    chat = RagChat()
+    chat = RagChat(thread_id=thread_id, user_id=user_id, tags=tags)
     print(
         f"  llm={chat.settings.llm_provider.value}/{chat.settings.llm_model or '(default)'}"
         f"  embed={chat.settings.embed_provider.value}"
         f"  store={chat.settings.vector_store_provider}"
         f"  rerank={'on' if chat.reranker else 'off'}"
         f"  cache={'on' if chat.cache else 'off'}"
+        f"  langsmith={'on' if chat.settings.langsmith_enabled else 'off'}"
     )
-    print(f"  collection={chat.settings.qdrant_collection_name}\n")
+    print(f"  collection={chat.settings.qdrant_collection_name}  thread={chat.thread_id}\n")
 
     from project6_1.domains.interfaces.metadata_filter.base import (
         parse_filter_conditions,
     )
 
-    while True:
-        try:
-            # Blocking on purpose: this is a terminal REPL, not a server.
-            line = input("you> ").strip()  # noqa: ASYNC250
-        except (EOFError, KeyboardInterrupt):
-            print("\nbye.")
-            return
-        if not line:
-            continue
-        if line in ("/quit", "/exit", "/q"):
-            print("bye.")
-            return
-        if line == "/help":
-            print(HELP_TEXT)
-            continue
-        if line == "/reset":
-            chat.history.clear()
-            print("  history cleared.")
-            continue
-        if line.startswith("/sources"):
-            chat.show_sources = line.split()[-1].lower() != "off"
-            print(f"  sources display: {'on' if chat.show_sources else 'off'}")
-            continue
-        if line.startswith("/topk"):
+    try:
+        while True:
             try:
-                chat.top_k = max(1, int(line.split()[1]))
-                print(f"  top_k = {chat.top_k}")
-            except (IndexError, ValueError):
-                print("  usage: /topk 8")
-            continue
-        if line.startswith("/cache"):
-            if chat.cache is None:
-                print("  cache disabled in .env (CACHE_ENABLED=false)")
+                # Blocking on purpose: this is a terminal REPL, not a server.
+                line = input("you> ").strip()  # noqa: ASYNC250
+            except (EOFError, KeyboardInterrupt):
+                print("\nbye.")
+                return
+            if not line:
                 continue
-            chat.use_cache = line.split()[-1].lower() != "off"
-            print(f"  cache: {'on' if chat.use_cache else 'off'}")
-            continue
-        if line.startswith("/filter"):
-            arg = line[len("/filter") :].strip()
-            if arg in ("", "show"):
-                print(f"  active filter: {chat.filter or '(none)'}")
+            if line in ("/quit", "/exit", "/q"):
+                print("bye.")
+                return
+            if line == "/help":
+                print(HELP_TEXT)
                 continue
-            try:
-                candidate = parse_session_filter(arg)
-            except ValueError as error:
-                print(f"  {error}")
+            if line == "/reset":
+                chat.history.clear()
+                chat.thread_id = str(uuid.uuid4())
+                chat.last_run_id = None
+                print(f"  history cleared (new thread={chat.thread_id}).")
                 continue
-            try:
-                parse_filter_conditions(
-                    candidate, allowed_fields=chat.settings.allowed_metadata_filter_fields
+            if line.startswith("/feedback"):
+                parts = line.split(maxsplit=2)
+                if len(parts) < 2 or parts[1].lower() not in ("up", "down"):
+                    print("  usage: /feedback up|down [optional comment]")
+                    continue
+                if not chat.last_run_id:
+                    print(
+                        "  no traced turn yet (enable LANGSMITH_TRACING=true and ask a question)."
+                    )
+                    continue
+                score = 1.0 if parts[1].lower() == "up" else 0.0
+                comment = parts[2] if len(parts) > 2 else None
+                sent = record_feedback(
+                    chat.last_run_id,
+                    "user_feedback",
+                    score=score,
+                    value=parts[1].lower(),
+                    comment=comment,
+                    settings=chat.settings,
                 )
-            except Exception as error:
-                print(f"  rejected: {error}")
+                print(
+                    f"  feedback recorded ({parts[1].lower()}, run={chat.last_run_id})"
+                    if sent
+                    else "  feedback skipped (LangSmith tracing disabled or unreachable)."
+                )
                 continue
-            chat.filter = candidate
-            print(f"  filter set: {chat.filter}")
-            continue
+            if line.startswith("/sources"):
+                chat.show_sources = line.split()[-1].lower() != "off"
+                print(f"  sources display: {'on' if chat.show_sources else 'off'}")
+                continue
+            if line.startswith("/topk"):
+                try:
+                    chat.top_k = max(1, int(line.split()[1]))
+                    print(f"  top_k = {chat.top_k}")
+                except (IndexError, ValueError):
+                    print("  usage: /topk 8")
+                continue
+            if line.startswith("/cache"):
+                if chat.cache is None:
+                    print("  cache disabled in .env (CACHE_ENABLED=false)")
+                    continue
+                chat.use_cache = line.split()[-1].lower() != "off"
+                print(f"  cache: {'on' if chat.use_cache else 'off'}")
+                continue
+            if line.startswith("/filter"):
+                arg = line[len("/filter") :].strip()
+                if arg in ("", "show"):
+                    print(f"  active filter: {chat.filter or '(none)'}")
+                    continue
+                try:
+                    candidate = parse_session_filter(arg)
+                except ValueError as error:
+                    print(f"  {error}")
+                    continue
+                try:
+                    parse_filter_conditions(
+                        candidate, allowed_fields=chat.settings.allowed_metadata_filter_fields
+                    )
+                except Exception as error:
+                    print(f"  rejected: {error}")
+                    continue
+                chat.filter = candidate
+                print(f"  filter set: {chat.filter}")
+                continue
 
-        # a real question
-        try:
-            print("\n" + await chat.ask(line) + "\n")
-        except (LLMError, APIKeyMissingError) as error:
-            print(f"\n  pipeline error: {type(error).__name__}: {error}\n")
-        except KeyboardInterrupt:
-            print("\n  (interrupted)")
+            # a real question
+            try:
+                print("\n" + await chat.ask(line) + "\n")
+            except (LLMError, APIKeyMissingError) as error:
+                print(f"\n  pipeline error: {type(error).__name__}: {error}\n")
+            except KeyboardInterrupt:
+                print("\n  (interrupted)")
+    finally:
+        flush_traces()
 
 
 def main() -> int:
     """CLI entry: -q for one-shot, otherwise interactive REPL."""
     parser = argparse.ArgumentParser(prog="chat.py", description="Chat with your documents.")
     parser.add_argument("-q", "--question", help="ask one question and exit")
+    parser.add_argument("--thread-id", help="LangSmith thread_id to group multi-turn runs")
+    parser.add_argument("--user-id", help="user_id metadata attached to LangSmith traces")
+    parser.add_argument("--tags", default="", help="comma-separated custom LangSmith tags")
     args = parser.parse_args()
+    extra_tags = tuple(t.strip() for t in args.tags.split(",") if t.strip())
 
     try:
         if args.question:
-            asyncio.run(run_onboard(args.question))
+            asyncio.run(
+                run_onboard(
+                    args.question,
+                    thread_id=args.thread_id,
+                    user_id=args.user_id,
+                    tags=extra_tags,
+                )
+            )
         else:
-            asyncio.run(run_interactive())
+            asyncio.run(
+                run_interactive(
+                    thread_id=args.thread_id,
+                    user_id=args.user_id,
+                    tags=extra_tags,
+                )
+            )
     except (LLMError, APIKeyMissingError) as error:
         print(f"\n✗ cannot start: {type(error).__name__}: {error}", file=sys.stderr)
         print(

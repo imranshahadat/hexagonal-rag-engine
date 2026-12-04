@@ -88,6 +88,7 @@ class GeminiChatModel(BaseLangChainLLM):
                 provider_name=self.PROVIDER,
             ) from provider_error
 
+        self._record_response_usage(response)
         return _extract_text_from_content(
             response.content,
             provider_name=self.PROVIDER,

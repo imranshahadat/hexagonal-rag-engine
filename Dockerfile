@@ -23,9 +23,12 @@ RUN apt-get update \
 WORKDIR /app
 COPY --from=builder /app/.venv /app/.venv
 COPY --from=builder /app/src /app/src
+COPY frontend ./frontend
 
 ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1
 
-# Startup health checks: verify Qdrant / Redis / LLM / embed wiring.
-CMD ["python", "-m", "project6_1"]
+EXPOSE 8000
+
+# Launch the FastAPI backend + static frontend (run `python -m project6_1` for CLI health checks).
+CMD ["uvicorn", "project6_1.api.app:app", "--host", "0.0.0.0", "--port", "8000"]

@@ -18,6 +18,7 @@ from ...domains.interfaces.llm.base import BaseLLM
 from ...domains.interfaces.query_summarizer.base import BaseQuerySummarizer
 from ...domains.interfaces.semantic_cache.base import BaseSemanticCache
 from ..logging.setup import get_logger
+from ..observability.langsmith import configure_langsmith, reset_langsmith_client
 
 # Per-provider default base URLs. Providers that don't use an HTTP base URL
 # (the in-process ``fake`` adapter, Google Gemini via the google-generativeai
@@ -76,6 +77,7 @@ def reset_llm_cache() -> None:
     get_llm.cache_clear()
     reset_summarizer_cache()
     reset_settings_cache()
+    reset_langsmith_client()
 
 
 @lru_cache(maxsize=1)
@@ -181,5 +183,19 @@ async def run_startup_health_checks(settings: AppSettings | None = None) -> dict
             )
     except Exception as error:
         _record("semantic_cache", error)
+
+    # LangSmith observability (optional component; only added to the startup
+    # status map when explicitly enabled so existing health-check contracts stay stable).
+    if s.langsmith_tracing:
+        try:
+            client = configure_langsmith(s)
+            if client is None:
+                statuses["langsmith"] = "failed: LANGSMITH_API_KEY is not configured"
+                log.warning("health_check", component="langsmith", status=statuses["langsmith"])
+            else:
+                statuses["langsmith"] = f"ok (project={s.langsmith_project})"
+                log.info("health_check", component="langsmith", status=statuses["langsmith"])
+        except Exception as error:
+            _record("langsmith", error)
 
     return statuses
