@@ -222,13 +222,33 @@ class IngestionService:
 
     async def _embed_chunk(self, embed: BaseEmbed, chunk: Chunk) -> VectorDocument:
         """Embed one chunk and shape it as a vector-store document."""
-        embedding = await embed.generate_embedding({"text": chunk["text"]})
+        embedding = await embed.generate_embedding(
+            {"text": chunk["text"], "task_type": "retrieval_document"}
+        )
+        metadata = {
+            **chunk["metadata"],
+            "embed_provider": self._settings.embed_provider.value,
+            "embed_model": self._active_embed_model_name(),
+        }
         return VectorDocument(
             id=point_id_from(chunk["id"]),
             text=chunk["text"],
             embedding=embedding,
-            metadata=chunk["metadata"],
+            metadata=metadata,
         )
+
+    def _active_embed_model_name(self) -> str:
+        """Return the configured embedding model name for provenance metadata."""
+        provider = self._settings.embed_provider.value.lower()
+        if provider == "gemini":
+            return self._settings.gemini_embedding_model
+        if provider == "cohere":
+            return self._settings.cohere_embed_models
+        if provider == "vercel":
+            return self._settings.vercel_embedding_model
+        if provider == "openrouter":
+            return self._settings.openrouter_embedding_model
+        return provider
 
     def _build_embed(self) -> BaseEmbed:
         # Imported lazily: provider adapters pull heavy SDKs; the pure

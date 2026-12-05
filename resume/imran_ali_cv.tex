@@ -1,0 +1,125 @@
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{geometry}
+\geometry{left=0.55in, right=0.55in, top=0.45in, bottom=0.45in}
+\input{glyphtounicode}
+
+% Font options (Clean, professional, ATS-friendly)
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section formatting (Small Caps avoids \uppercase compilation crashes)
+\titleformat{\section}{\large\bfseries\scshape\raggedright}{}{0em}{}[\titlerule\vspace{-0.08in}]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+
+% Ensure PDF is machine readable (ATS friendly)
+\pdfgentounicode=1
+
+% Custom commands for clean, consistent formatting
+\newcommand{\resumeItem}[1]{\item\small{#1}}
+\newcommand{\resumeSubheading}[4]{
+\vspace{-2pt}\item
+  \begin{tabular*}{0.99\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & \textbf{#2} \\
+    \textit{\small #3} & \textit{\small #4} \\
+  \end{tabular*}\vspace{-4pt}
+}
+\newcommand{\resumeSubheadingNoDate}[2]{
+\vspace{-1pt}\item
+  \begin{tabular*}{0.99\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & \small\textbf{#2} \\
+  \end{tabular*}\vspace{-4pt}
+}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\newcommand{\resumeSubHeadingList}{\begin{itemize}[leftmargin=0.12in, label={}, itemsep=2pt, topsep=2pt]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}\vspace{-2pt}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.16in, label=\textbullet, itemsep=1pt, topsep=2pt, parsep=0pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-3pt}}
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+  \textbf{\Huge Imran Ali} \\
+  \vspace{3pt}
+  \small Lahore, Pakistan $|$ +92 305 6151224 $|$
+  \href{mailto:imranali.13imran@gmail.com}{imranali.13imran@gmail.com} $|$
+  \href{https://github.com/imranshahadat}{github.com/imranshahadat} $|$
+  \href{https://linkedin.com/in/your-linkedin}{linkedin.com/in/your-linkedin}
+\end{center}
+\vspace{-8pt}
+
+%----------SUMMARY----------
+\section*{Professional Summary}
+\small
+Backend AI Engineer specializing in scalable, production-grade Generative AI, RAG, and Agentic systems. Experienced in transforming fragile LLM prototypes into resilient, high-concurrency platforms using Hexagonal Architecture, asynchronous Python (FastAPI, SSE), vector search (Qdrant, Pinecone), Redis semantic caching, and Model Context Protocol (MCP). Focused on end-to-end LLMOps observability, systematic evaluation, strict typing, and defense-in-depth AI security.
+
+%----------SKILLS----------
+\section{Technical Skills}
+\resumeSubHeadingList
+  \resumeItem{\textbf{Languages \& Core:} Python (3.12+), Asyncio, SQL, Pydantic v2, Hexagonal Architecture, REST \& SSE APIs}
+  \resumeItem{\textbf{AI, RAG \& Agents:} LangChain, LangGraph, Model Context Protocol (MCP), Qdrant (Hybrid RRF), Pinecone, Cohere Rerank, OpenAI/Gemini/Vercel Gateways}
+  \resumeItem{\textbf{Backend \& Infra:} FastAPI, Uvicorn, PostgreSQL (asyncpg), Redis / RediSearch, ARQ, AWS (S3, EC2, Lambda), Docker, uv}
+  \resumeItem{\textbf{LLMOps \& Security:} LangSmith Tracing (TTFT, Cost, PII Redaction), DeepEval/GEval, Tenacity Retries, Prompt-Injection Guards, JWT, Rate Limiting}
+  \resumeItem{\textbf{Testing \& Delivery:} Pytest (Async), Pyright (Strict), Ruff, Structlog, GitHub Actions CI/CD, GHCR, Dependabot}
+\resumeSubHeadingListEnd
+
+%----------EXPERIENCE / PROJECTS----------
+\section{Proof of Work \& Projects}
+\resumeSubHeadingList
+
+  \resumeSubheadingNoDate{Enterprise Hexagonal LLM, RAG \& MCP Platform}{\href{https://github.com/imranshahadat/llm_fabric_errors}{github.com/imranshahadat/llm\_fabric\_errors}}
+  \resumeItemListStart
+    \resumeItem{\textbf{Hexagonal Multi-Provider Core:} Architected a clean Ports \& Adapters backend (8 pure-Python domain ports) supporting 6 LLM, embedding, and reranker providers via registry factories with unified exception mapping and \textbf{Tenacity} exponential-backoff retries.}
+    \resumeItem{\textbf{Hardened Ingestion \& Hybrid Retrieval:} Built SSRF- and magic-byte-validated document staging (PDF/Tesseract OCR, DOCX, HTML, CSV, JSON, MD), table-aware recursive chunking, batched \textbf{Qdrant} indexing with transactional rollback, dense + \textbf{RRF hybrid search}, and allowlisted metadata filtering.}
+    \resumeItem{\textbf{Multi-Tier Caching \& Reranking:} Cut redundant latency and token spend via an async-safe LRU embedding cache, \textbf{Redis / RediSearch HNSW KNN} semantic cache (with bounded SCAN fallback and distributed Lua eviction locks), optional query summarization, and \textbf{Cohere} reranking.}
+    \resumeItem{\textbf{Defense-in-Depth GitHub MCP Agent:} Engineered a read-only Gemini function-calling agent over GitHub MCP featuring a 6-stage security pipeline: 20-tool allowlist, SHA-256 rug-pull verification, owner/repo argument pinning, token/loop caps, and prompt/output injection \& secret-redaction guards.}
+    \resumeItem{\textbf{Full-Stack LangSmith Observability \& Evals:} Integrated end-to-end \textbf{LangSmith} tracing (nested spans, multi-turn \texttt{thread\_id}, streaming TTFT, cached/reasoning token \& USD cost tracking, PII anonymizer, Prompt Hub, feedback APIs) alongside a resilient \textbf{DeepEval + GEval} harness with 429/503 circuit breaking.}
+    \resumeItem{\textbf{FastAPI SSE Platform \& GitHub CI/CD:} Delivered a \textbf{FastAPI} REST/SSE backend + responsive web UI, multi-stage \textbf{Docker} stack, \textbf{198} automated tests (\textbf{Pyright strict} + \textbf{Ruff} 0-error gate), and \textbf{GitHub Actions} CI/CD publishing images to GHCR.}
+  \resumeItemListEnd
+
+  \resumeSubheadingNoDate{Production-Grade Agentic RAG Platform}{\href{https://github.com/imranshahadat/Project5}{github.com/imranshahadat/Project5}}
+  \resumeItemListStart
+    \resumeItem{\textbf{Eliminated OOM Crashes:} Replaced in-memory file loading with 1MB chunked streaming to temporary disk, reducing memory footprint by \textbf{80\%} and enabling stable processing of 50MB+ documents.}
+    \resumeItem{\textbf{Guaranteed Task Reliability:} Migrated from ephemeral FastAPI \texttt{BackgroundTasks} to a persistent \textbf{ARQ + Redis} queue, ensuring \textbf{99.9\%} ingestion reliability across unexpected server restarts.}
+    \resumeItem{\textbf{Resolved Race Conditions:} Enforced strict upload sequencing (Stream $\rightarrow$ DB Record $\rightarrow$ S3 Upload $\rightarrow$ ARQ Queue) with explicit failure-state tracking to eliminate silent ingestion errors.}
+    \resumeItem{\textbf{High-Concurrency Data Layer:} Migrated from synchronous SQLAlchemy to \textbf{asyncpg} with connection pooling to sustain \textbf{100+} concurrent requests without event-loop blocking.}
+    \resumeItem{\textbf{API Security Hardening:} Implemented JWT authentication with \texttt{httpOnly} cookies and strict rate limiting (5 req/min) to prevent unauthorized access and cloud quota exhaustion.}
+  \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%----------EDUCATION----------
+\section{Education}
+\resumeSubHeadingList
+  \resumeSubheading
+      {Virtual University of Pakistan}{Expected 2026}
+      {Bachelor of Science in Computer Science (BSCS)}{Lahore, Pakistan}
+  \resumeSubheading
+      {BISE Lahore}{2021}
+      {Intermediate in Computer Science (ICS)}{Lahore, Pakistan}
+\resumeSubHeadingListEnd
+
+\end{document}

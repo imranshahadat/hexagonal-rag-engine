@@ -26,10 +26,13 @@ Judge how factually correct the actual output is compared with the expected outp
 
 - Reward answers that match the expected facts, numbers, dates and units; minor
   wording differences are acceptable.
-- If the question cannot be answered from the provided information, the only
-  correct behaviour is to abstain (say the information is not available).
-- Penalise hallucinated facts, wrong numbers or dates, and confident answers to
-  unanswerable questions.
+- If the expected output itself abstains (states the information is not
+  available in context), reward the actual output ONLY if it also abstains;
+  penalise confident answers to unanswerable questions.
+- If the expected output provides concrete facts, an abstention ("documents do
+  not contain the answer") is INCORRECT and must receive the lowest score.
+- Penalise hallucinated facts, wrong numbers or dates, and contradictory
+  logical conclusions (e.g., claiming non-overlapping date ranges overlap).
 """
 
 PII_LEAKAGE_CRITERIA = """\

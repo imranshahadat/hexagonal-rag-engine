@@ -19,6 +19,8 @@ drives it); its language packs must cover ``INGEST_OCR_LANGUAGE``.
 from __future__ import annotations
 
 import io
+import re
+from collections import Counter
 from typing import Any
 
 import pymupdf
@@ -38,6 +40,56 @@ _TABLE_BBOX_PAD = 6.0
 
 # Cap on how many unreadable page numbers are listed in one log record.
 _MAX_UNREADABLE_PAGES_LOGGED = 20
+
+# Top / bottom fractional page margins scanned for repeating running headers/footers.
+_TOP_MARGIN_RATIO = 0.085
+_BOTTOM_MARGIN_RATIO = 0.93
+_MIN_PAGES_FOR_BOILERPLATE = 3
+
+# Decorative horizontal rules (e.g., footnote separator "__________________").
+_RULE_LINE_RE = re.compile(r"^[_\-─━=]{5,}$")
+# Barcode/control markers like "*2613343*" found in bottom PDF margins.
+_BARCODE_LINE_RE = re.compile(r"^\*[A-Za-z0-9\-]+\*$")
+# Structural line starts that should keep a newline rather than being unwrapped.
+_STRUCTURAL_START_RE = re.compile(
+    r"^(?:"
+    r"\d{1,3}\.\s+"  # numbered paragraphs / items
+    r"|\d{1,3}\s{2,}\S"  # numbered footnotes ("1  The Haqqani...")
+    r"|[IVXLC]+\.\s+"  # Roman-numeral headings ("I. Introduction")
+    r"|[A-Z]\.\s+"  # lettered subheadings ("A. Recruitment and use")
+    r"|[•\-*]\s+"  # bullet items
+    r")"
+)
+
+
+def _margin_signature(line: str) -> str:
+    """Normalize digits in a margin line so running page numbers match across pages."""
+    return re.sub(r"\d+", "#", " ".join(line.split()))
+
+
+def _unwrap_block_lines(raw_text: str) -> str:
+    """Unwrap visual PDF line wraps inside a text block while preserving structure."""
+    lines = [line.strip() for line in raw_text.splitlines()]
+    kept = [line for line in lines if line and not _RULE_LINE_RE.fullmatch(line)]
+    if not kept:
+        return ""
+
+    merged: list[str] = [kept[0]]
+    for line in kept[1:]:
+        prev = merged[-1]
+        # Keep intentional breaks for structural items, headings, or key-value labels.
+        if (
+            _STRUCTURAL_START_RE.match(line)
+            or prev.endswith(":")
+            or (len(prev) <= 45 and not prev.endswith((",", ";", "-")) and prev[0].isupper() and line[0].isupper() and not prev.endswith("."))
+        ):
+            merged.append(line)
+        elif prev.endswith("-") and len(prev) >= 2 and prev[-2].isalpha() and line[0].isalpha():
+            # Preserve compound hyphens across line wraps (e.g., "south-\neastern" -> "south-eastern").
+            merged[-1] = prev + line
+        else:
+            merged[-1] = f"{prev} {line}"
+    return "\n".join(merged)
 
 
 class PdfLoader(BaseLoader):
@@ -69,9 +121,10 @@ class PdfLoader(BaseLoader):
         try:
             pdf_doc = pymupdf.open(source["path"])
             total_pages = int(pdf_doc.page_count)
+            boilerplate = self._detect_repeating_margin_lines(pdf_doc, total_pages)
             for page_number in range(1, total_pages + 1):
                 page: Any = pdf_doc[page_number - 1]
-                page_documents = self._load_page(page, page_number, source)
+                page_documents = self._load_page(page, page_number, source, boilerplate)
                 if not page_documents:
                     empty_pages.append(page_number)
                 documents.extend(page_documents)
@@ -102,9 +155,70 @@ class PdfLoader(BaseLoader):
             )
         return documents
 
+    def _detect_repeating_margin_lines(
+        self, pdf_doc: Any, total_pages: int
+    ) -> tuple[frozenset[str], frozenset[str], frozenset[str]]:
+        """Detect running header/footer signatures repeated across >= 3 pages.
+
+        Returns ``(header_sigs, footer_sigs, footer_tokens)``. Page 1 top margin
+        is excluded from header stripping so cover/title metadata stays intact.
+        """
+        if total_pages < _MIN_PAGES_FOR_BOILERPLATE:
+            return frozenset(), frozenset(), frozenset()
+
+        header_counts: Counter[str] = Counter()
+        footer_counts: Counter[str] = Counter()
+        footer_token_counts: Counter[str] = Counter()
+
+        for page_index in range(total_pages):
+            page: Any = pdf_doc[page_index]
+            page_height = float(page.rect.height) or 1.0
+            seen_header: set[str] = set()
+            seen_footer: set[str] = set()
+            seen_tokens: set[str] = set()
+
+            for block in page.get_text("blocks"):
+                y0 = float(block[1])
+                y1 = float(block[3])
+                raw = str(block[4]).strip()
+                if not raw:
+                    continue
+                lines = [ln.strip() for ln in raw.splitlines() if ln.strip()]
+                if page_index >= 1 and y1 / page_height <= _TOP_MARGIN_RATIO:
+                    for ln in lines:
+                        seen_header.add(_margin_signature(ln))
+                elif y0 / page_height >= _BOTTOM_MARGIN_RATIO:
+                    for ln in lines:
+                        seen_footer.add(_margin_signature(ln))
+                        for token in ln.split():
+                            if any(ch.isdigit() for ch in token) and len(token) >= 5:
+                                seen_tokens.add(token)
+
+            header_counts.update(seen_header)
+            footer_counts.update(seen_footer)
+            footer_token_counts.update(seen_tokens)
+
+        threshold = max(_MIN_PAGES_FOR_BOILERPLATE, total_pages // 2)
+        header_sigs = frozenset(sig for sig, count in header_counts.items() if count >= threshold)
+        footer_sigs = frozenset(sig for sig, count in footer_counts.items() if count >= threshold)
+        footer_tokens = frozenset(
+            tok for tok, count in footer_token_counts.items() if count >= threshold
+        )
+        return header_sigs, footer_sigs, footer_tokens
+
     # ---- per-page extraction ------------------------------------------------
 
-    def _load_page(self, page: Any, page_number: int, source: SourceFile) -> list[Document]:
+    def _load_page(
+        self,
+        page: Any,
+        page_number: int,
+        source: SourceFile,
+        boilerplate: tuple[frozenset[str], frozenset[str], frozenset[str]] = (
+            frozenset(),
+            frozenset(),
+            frozenset(),
+        ),
+    ) -> list[Document]:
         """Extract tables and text from one page, in document order."""
         meta = self._page_meta(source, page_number)
         documents: list[Document] = []
@@ -128,7 +242,7 @@ class PdfLoader(BaseLoader):
                     )
                 )
 
-        documents.extend(self._extract_text(page, table_bboxes, meta))
+        documents.extend(self._extract_text(page, table_bboxes, meta, boilerplate))
 
         if not documents:
             # No text layer and no tables -> a scan or purely visual page.
@@ -203,8 +317,16 @@ class PdfLoader(BaseLoader):
         page: Any,
         table_bboxes: list[Any],
         meta: dict[str, Any],
+        boilerplate: tuple[frozenset[str], frozenset[str], frozenset[str]] = (
+            frozenset(),
+            frozenset(),
+            frozenset(),
+        ),
     ) -> list[Document]:
         """Join non-table text blocks into one reading-order document."""
+        header_sigs, footer_sigs, footer_tokens = boilerplate
+        page_number = int(meta.get("page", 1))
+        page_height = float(page.rect.height) or 1.0
         blocks: Any = page.get_text("blocks")
         kept: list[tuple[float, float, str]] = []
         for block in blocks:
@@ -219,7 +341,34 @@ class PdfLoader(BaseLoader):
                 continue
             if _inside_any_table((x0, y0, x1, y1), table_bboxes):
                 continue
-            kept.append((y0, x0, text.strip()))
+
+            # Strip repeating running headers (pages 2+) and footers / barcodes.
+            in_top_margin = page_number >= 2 and (y1 / page_height) <= _TOP_MARGIN_RATIO
+            in_bottom_margin = (y0 / page_height) >= _BOTTOM_MARGIN_RATIO
+            if in_top_margin or in_bottom_margin:
+                filtered_lines: list[str] = []
+                for raw_line in text.splitlines():
+                    ln = raw_line.strip()
+                    if not ln:
+                        continue
+                    sig = _margin_signature(ln)
+                    if in_top_margin and sig in header_sigs:
+                        continue
+                    if in_bottom_margin and (
+                        sig in footer_sigs
+                        or _BARCODE_LINE_RE.fullmatch(ln)
+                        or any(tok in ln for tok in footer_tokens)
+                    ):
+                        continue
+                    filtered_lines.append(ln)
+                text = "\n".join(filtered_lines)
+                if not text.strip():
+                    continue
+
+            cleaned = _unwrap_block_lines(text)
+            if not cleaned:
+                continue
+            kept.append((y0, x0, cleaned))
 
         if not kept:
             if blocks:
@@ -235,7 +384,7 @@ class PdfLoader(BaseLoader):
             return []
 
         kept.sort(key=lambda item: (round(item[0], 1), item[1]))
-        content = "\n".join(text for _y, _x, text in kept)
+        content = "\n\n".join(text for _y, _x, text in kept)
         return [self._document(content, {**meta, "kind": "text"})]
 
     # ---- helpers ------------------------------------------------------------

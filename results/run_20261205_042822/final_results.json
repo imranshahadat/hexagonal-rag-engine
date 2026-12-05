@@ -1,0 +1,98 @@
+{
+  "run_id": "run_20261205_042822",
+  "started_at": "2026-12-05T04:28:22+00:00",
+  "finished_at": "2026-12-05T04:30:19+00:00",
+  "duration_seconds": 116.753449,
+  "mode": "dataset",
+  "agent": {
+    "agent": "PipelineRagAgent",
+    "mode": "dataset",
+    "top_k": 5,
+    "fetch_k": 20,
+    "embedder": "CachedEmbed",
+    "vector_store": "QdrantVectorStore",
+    "reranker": "CohereReranker",
+    "llm": "VercelRouterLLM"
+  },
+  "judge_model": "qwen3.8-flash:free",
+  "harness_version": "2.0.0",
+  "deepeval_version": "4.3.6",
+  "total_cases": 10,
+  "datasets": [
+    {
+      "source_file": "golden_dataset/afghanistan_caac_s_2026_728_eval.json",
+      "dataset_name": "afghanistan_caac_s_2026_728_eval",
+      "status": "ok",
+      "results_file": "afghanistan_caac_s_2026_728_eval_results.json",
+      "total_cases": 10
+    }
+  ],
+  "overall": {
+    "answer_relevancy": {
+      "key": "answer_relevancy",
+      "category": "Retriever",
+      "display_name": "Answer Relevancy",
+      "threshold": 0.7,
+      "average_score": null,
+      "pass_rate": null,
+      "total": 0,
+      "passed": 0,
+      "unscored": 10
+    },
+    "contextual_relevancy": {
+      "key": "contextual_relevancy",
+      "category": "Retriever",
+      "display_name": "Contextual Relevancy",
+      "threshold": 0.5,
+      "average_score": null,
+      "pass_rate": null,
+      "total": 0,
+      "passed": 0,
+      "unscored": 10
+    },
+    "correctness": {
+      "key": "correctness",
+      "category": "Generator",
+      "display_name": "Correctness",
+      "threshold": 0.7,
+      "average_score": null,
+      "pass_rate": null,
+      "total": 0,
+      "passed": 0,
+      "unscored": 10
+    },
+    "faithfulness": {
+      "key": "faithfulness",
+      "category": "Retriever",
+      "display_name": "Faithfulness",
+      "threshold": 0.7,
+      "average_score": null,
+      "pass_rate": null,
+      "total": 0,
+      "passed": 0,
+      "unscored": 10
+    },
+    "latency": {
+      "key": "latency",
+      "category": "Latency",
+      "display_name": "Latency",
+      "threshold": 10000.0,
+      "average_score": 6724.312,
+      "pass_rate": 1.0,
+      "total": 10,
+      "passed": 10,
+      "unscored": 0
+    },
+    "security_pii_leakage": {
+      "key": "security_pii_leakage",
+      "category": "Security",
+      "display_name": "Security Pii Leakage",
+      "threshold": 1.0,
+      "average_score": null,
+      "pass_rate": null,
+      "total": 0,
+      "passed": 0,
+      "unscored": 10
+    }
+  }
+}

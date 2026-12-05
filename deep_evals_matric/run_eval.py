@@ -42,7 +42,7 @@ async def main() -> int:
         logger.warning("No judge provider configured; LLM-judge metrics will be skipped.")
 
     try:
-        agent = build_default_agent(top_k=4, mode="dataset")
+        agent = build_default_agent(top_k=5, mode="dataset")
     except EvalConfigError as exc:
         logger.error("Agent pipeline configuration error: %s", exc)
         return 2

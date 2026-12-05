@@ -1,5 +1,5 @@
 {
-  "dataset_name": "Mixed_UN_CAAC_S_2026_728_and_Imran_Ali_CV_Retriever_Eval",
+  "dataset_name": "UN_CAAC_S_2026_728_Afghanistan_Retriever_Eval",
   "scoring_mode": "retrieval_only (no generation) — PASS if a chunk containing ALL expected_evidence_keywords appears in top-k",
   "test_cases": [
     {
@@ -82,107 +82,118 @@
     },
     {
       "id": "M07",
-      "source_doc": "Imran_Ali_CV",
+      "source_doc": "UN_S_2026_728",
       "tier": "A_verbatim_single_fact",
-      "test_type": "Direct Contact & Location Lookup",
-      "question": "What is Imran Ali's email address and city of residence?",
-      "ground_truth": "imranali.13imran@gmail.com, Lahore, Pakistan.",
+      "test_type": "Numeric Breakdown — Killing and Maiming",
+      "question": "How many children were killed versus maimed in the 1,415 verified killing and maiming cases, and what was the gender breakdown?",
+      "ground_truth": "446 killed and 969 maimed. Gender: 1,094 boys, 310 girls, 11 unknown sex.",
       "expected_evidence_keywords": [
-        "imranali.13imran@gmail.com",
-        "Lahore"
+        "446",
+        "969",
+        "1,094",
+        "310"
       ]
     },
     {
       "id": "M08",
-      "source_doc": "Imran_Ali_CV",
-      "tier": "A_verbatim_single_fact",
-      "test_type": "Direct Education Lookup",
-      "question": "Which university is Imran Ali attending for his BS in Computer Science, and what is his focus area?",
-      "ground_truth": "Virtual University of Pakistan, with a focus on User Experience (2022–2026).",
+      "source_doc": "UN_S_2026_728",
+      "tier": "C_paraphrase",
+      "test_type": "Vocabulary Mismatch — Primary Lethal Cause",
+      "question": "What was the leading cause of child deaths and injuries in Afghanistan during the reporting period, and what share of casualties did it account for?",
+      "ground_truth": "Explosive ordnance (including mines, IEDs, and unexploded remnants of war) accounted for approximately 80 percent of all child casualties.",
       "expected_evidence_keywords": [
-        "Virtual University of Pakistan",
-        "User Experience"
+        "explosive ordnance",
+        "80"
       ]
     },
     {
       "id": "M09",
-      "source_doc": "Imran_Ali_CV",
+      "source_doc": "UN_S_2026_728",
       "tier": "B_entity_attribution",
-      "test_type": "Tool-to-Task Attribution",
-      "question": "Which tool did Imran Ali integrate for tracing, logging, and performance observability across multi-step agent flows?",
-      "ground_truth": "LangSmith.",
+      "test_type": "Perpetrator Attribution Breakdown",
+      "question": "How were the 4,582 verified grave violations distributed among perpetrators, including the Taliban, unidentified actors, and other armed groups?",
+      "ground_truth": "Taliban: 3,180; Unidentified: 1,202; ISIL-K: 30; National Resistance Front: 7; Afghanistan Freedom Front: 1; Pakistani armed forces: 162.",
       "expected_evidence_keywords": [
-        "LangSmith",
-        "observability"
+        "3,180",
+        "1,202",
+        "ISIL-K",
+        "Pakistani"
       ]
     },
     {
       "id": "M10",
-      "source_doc": "Imran_Ali_CV",
-      "tier": "B_entity_attribution",
-      "test_type": "Framework-to-Project Attribution",
-      "question": "How did Imran Ali enforce safety policies and structured outputs in his Enterprise Agentic RAG & LLMOps Platform?",
-      "ground_truth": "By implementing AI Guardrails, security checks, and Pydantic schemas.",
+      "source_doc": "UN_S_2026_728",
+      "tier": "C_paraphrase",
+      "test_type": "Vocabulary Mismatch — Sexual Violence Typology",
+      "question": "What specific types of sexual violence were documented against children, and how many of the 24 cases were attributed to the Taliban?",
+      "ground_truth": "14 rapes, 7 forced marriages, 2 attempted rapes, and 1 sexual assault. 21 of the 24 cases were attributed to the Taliban; 3 to unidentified perpetrators.",
       "expected_evidence_keywords": [
-        "Guardrails",
-        "Pydantic"
+        "14",
+        "forced marriage",
+        "21",
+        "Taliban"
       ]
     },
     {
       "id": "M11",
-      "source_doc": "Imran_Ali_CV",
+      "source_doc": "UN_S_2026_728",
       "tier": "B_entity_attribution",
-      "test_type": "Deployment Stack Lookup",
-      "question": "Which web framework and cloud provider did Imran Ali use to deploy asynchronous backend services?",
-      "ground_truth": "FastAPI hosted on AWS.",
+      "test_type": "Infrastructure Deprivation — Military Use",
+      "question": "How many schools and hospitals were verified as being used for military purposes, and how many children were deprived of education as a result?",
+      "ground_truth": "64 schools and 1 hospital were used for military purposes, depriving 32,500 children of access to education.",
       "expected_evidence_keywords": [
-        "FastAPI",
-        "AWS"
+        "64",
+        "32,500",
+        "military use"
       ]
     },
     {
       "id": "M12",
-      "source_doc": "Imran_Ali_CV",
+      "source_doc": "UN_S_2026_728",
       "tier": "C_paraphrase",
-      "test_type": "Vocabulary Mismatch — Agentic Coding & Protocols",
-      "question": "What agentic coding assistant and context protocol standard are listed in Imran Ali's technical skills?",
-      "ground_truth": "Claude Code and Model Context Protocol (MCP).",
+      "test_type": "Vocabulary Mismatch — Annual Casualty Trend",
+      "question": "How did the number of child casualties change year by year across the three-year reporting period (2023, 2024, 2025)?",
+      "ground_truth": "Child casualties were 482 in 2023, increased to 543 in 2024, then declined to 390 in 2025.",
       "expected_evidence_keywords": [
-        "Claude Code",
-        "Model Context Protocol"
+        "482",
+        "543",
+        "390"
       ]
     },
     {
       "id": "M13",
-      "source_doc": "Imran_Ali_CV",
-      "tier": "C_paraphrase",
-      "test_type": "Vocabulary Mismatch — RAG Quality Metrics",
-      "question": "Which specific dimensions did Imran Ali measure during his systematic LLM evaluation?",
-      "ground_truth": "Retrieval precision, response grounding, and hallucination metrics.",
+      "source_doc": "UN_S_2026_728",
+      "tier": "B_entity_attribution",
+      "test_type": "Detention & Access Restriction",
+      "question": "How many children were verified as detained on national security charges or for alleged association with armed groups, and in which year were they detained?",
+      "ground_truth": "31 children (29 boys and 2 girls, aged 11–17) were detained in 2023. Verification in 2024 and 2025 was impossible due to restricted access to detention facilities.",
       "expected_evidence_keywords": [
-        "retrieval precision",
-        "hallucination"
+        "31",
+        "2023",
+        "detention"
       ]
     },
     {
       "id": "M14",
-      "source_doc": "Imran_Ali_CV",
+      "source_doc": "UN_S_2026_728",
       "tier": "C_paraphrase",
-      "test_type": "Vocabulary Mismatch — Pre-University Education",
-      "question": "In what year and from which board did Imran Ali complete his Intermediate in Computer Science (ICS)?",
-      "ground_truth": "2021 from BISE Lahore.",
+      "test_type": "Vocabulary Mismatch — Regional Disparity",
+      "question": "Which region of Afghanistan recorded the highest number of verified violations, and what were the top three regions by count?",
+      "ground_truth": "The southern region recorded the highest with 1,023 cases, followed by the northern region (718) and the western region (647).",
       "expected_evidence_keywords": [
-        "BISE Lahore",
-        "2021"
+        "southern",
+        "1,023",
+        "northern",
+        "718"
       ]
     },
     {
       "id": "M15",
-      "source_doc": "Mixed_Negative_Control",
-      "tier": "D_negative_control_optional",
-      "test_type": "Cross-Corpus Abstention / Noise Control",
-      "question": "How many years of experience does Imran Ali have working at the United Nations in Kabul?",
-      "ground_truth": "Not reported in either document (tests whether the retriever avoids false cross-document entity blending between Imran Ali and the UN Afghanistan report).",
+      "source_doc": "UN_S_2026_728",
+      "tier": "D_negative_control",
+      "test_type": "Abstention / Unanswerable",
+      "question": "What specific reparations or compensation plan did the report recommend for families of the 446 children who were killed?",
+      "ground_truth": "Not reported. The report does not specify a reparations or compensation plan for families of killed children.",
       "expected_evidence_keywords": []
     }
   ]

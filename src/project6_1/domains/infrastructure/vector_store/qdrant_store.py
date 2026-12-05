@@ -101,6 +101,50 @@ class QdrantVectorStore(BaseVectorStore):
                 f"the collection at the new size."
             )
 
+        self._warn_on_embed_model_mismatch()
+
+    def _warn_on_embed_model_mismatch(self) -> None:
+        """Warn loudly if stored points were indexed by a different embedder."""
+        try:
+            points, _ = self._client.scroll(
+                collection_name=self._collection_name,
+                limit=5,
+                with_payload=True,
+                with_vectors=False,
+            )
+        except Exception:
+            return
+        if not points:
+            return
+
+        active_provider = self._settings.embed_provider.value.lower()
+        active_model_map = {
+            "gemini": self._settings.gemini_embedding_model,
+            "cohere": self._settings.cohere_embed_models,
+            "vercel": self._settings.vercel_embedding_model,
+            "openrouter": self._settings.openrouter_embedding_model,
+        }
+        active_model = active_model_map.get(active_provider, active_provider)
+        for point in points:
+            payload = point.payload or {}
+            stored_provider = payload.get("embed_provider")
+            stored_model = payload.get("embed_model")
+            if (
+                isinstance(stored_provider, str)
+                and stored_provider.lower() != active_provider
+            ) or (isinstance(stored_model, str) and stored_model != active_model):
+                self._log.warning(
+                    "embedding_model_mismatch_detected",
+                    collection=self._collection_name,
+                    stored_provider=stored_provider,
+                    stored_model=stored_model,
+                    active_provider=active_provider,
+                    active_model=active_model,
+                    hint="Re-index the collection with the active embedding model; "
+                    "matching dimensions from different models are orthogonal.",
+                )
+                return
+
     def _ensure_collection(self) -> None:
         """Create the collection (one unnamed dense vector + one sparse vector) if missing."""
         if self._client.collection_exists(self._collection_name):

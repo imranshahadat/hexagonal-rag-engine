@@ -90,19 +90,33 @@ async def _index_chunks(chunks: list[Chunk], settings: AppSettings) -> None:
 
     embed = build_embed(settings)
     vector_store = build_vector_store(settings)
+    embed_model_by_provider = {
+        "gemini": settings.gemini_embedding_model,
+        "cohere": settings.cohere_embed_models,
+        "vercel": settings.vercel_embedding_model,
+        "openrouter": settings.openrouter_embedding_model,
+    }
+    embed_provider = settings.embed_provider.value.lower()
+    embed_model = embed_model_by_provider.get(embed_provider, embed_provider)
 
     total = len(chunks)
     for start in range(0, total, _INDEX_BATCH_SIZE):
         batch = chunks[start : start + _INDEX_BATCH_SIZE]
         vector_documents: list[VectorDocument] = []
         for chunk in batch:
-            embedding = await embed.generate_embedding({"text": chunk["text"]})
+            embedding = await embed.generate_embedding(
+                {"text": chunk["text"], "task_type": "retrieval_document"}
+            )
             vector_documents.append(
                 VectorDocument(
                     id=str(uuid.UUID(hex=chunk["id"])),
                     text=chunk["text"],
                     embedding=embedding,
-                    metadata=chunk["metadata"],
+                    metadata={
+                        **chunk["metadata"],
+                        "embed_provider": embed_provider,
+                        "embed_model": embed_model,
+                    },
                 )
             )
         await vector_store.upsert(vector_documents)

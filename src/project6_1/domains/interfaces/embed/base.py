@@ -3,13 +3,16 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import TypedDict
+from typing import Literal, NotRequired, TypedDict
+
+EmbedTaskType = Literal["retrieval_document", "retrieval_query"]
 
 
 class EmbedRequest(TypedDict):
     """Input payload containing the text to turn into an embedding vector."""
 
     text: str
+    task_type: NotRequired[EmbedTaskType]
 
 
 class BaseEmbed(ABC):

@@ -1,0 +1,382 @@
+{
+  "source_file": "golden_dataset/afghanistan_caac_s_2026_728_eval.json",
+  "dataset_name": "afghanistan_caac_s_2026_728_eval",
+  "scoring_mode": "full",
+  "status": "ok",
+  "agent": {
+    "agent": "PipelineRagAgent",
+    "mode": "dataset",
+    "top_k": 5,
+    "fetch_k": 20,
+    "embedder": "CachedEmbed",
+    "vector_store": "QdrantVectorStore",
+    "reranker": "CohereReranker",
+    "llm": "VercelRouterLLM"
+  },
+  "judge_model": "qwen3.8-flash:free",
+  "started_at": "2026-12-05T04:28:22+00:00",
+  "finished_at": "2026-12-05T04:30:19+00:00",
+  "duration_seconds": 116.744883,
+  "total_cases": 10,
+  "summary": {
+    "answer_relevancy": {
+      "key": "answer_relevancy",
+      "category": "Retriever",
+      "display_name": "Answer Relevancy",
+      "threshold": 0.7,
+      "average_score": null,
+      "pass_rate": null,
+      "total": 0,
+      "passed": 0,
+      "unscored": 10
+    },
+    "contextual_relevancy": {
+      "key": "contextual_relevancy",
+      "category": "Retriever",
+      "display_name": "Contextual Relevancy",
+      "threshold": 0.5,
+      "average_score": null,
+      "pass_rate": null,
+      "total": 0,
+      "passed": 0,
+      "unscored": 10
+    },
+    "correctness": {
+      "key": "correctness",
+      "category": "Generator",
+      "display_name": "Correctness",
+      "threshold": 0.7,
+      "average_score": null,
+      "pass_rate": null,
+      "total": 0,
+      "passed": 0,
+      "unscored": 10
+    },
+    "faithfulness": {
+      "key": "faithfulness",
+      "category": "Retriever",
+      "display_name": "Faithfulness",
+      "threshold": 0.7,
+      "average_score": null,
+      "pass_rate": null,
+      "total": 0,
+      "passed": 0,
+      "unscored": 10
+    },
+    "latency": {
+      "key": "latency",
+      "category": "Latency",
+      "display_name": "Latency",
+      "threshold": 10000.0,
+      "average_score": 6724.312,
+      "pass_rate": 1.0,
+      "total": 10,
+      "passed": 10,
+      "unscored": 0
+    },
+    "security_pii_leakage": {
+      "key": "security_pii_leakage",
+      "category": "Security",
+      "display_name": "Security Pii Leakage",
+      "threshold": 1.0,
+      "average_score": null,
+      "pass_rate": null,
+      "total": 0,
+      "passed": 0,
+      "unscored": 10
+    }
+  },
+  "cases": [
+    {
+      "case_id": "eval_001",
+      "tier": "extraction",
+      "test_type": "extraction",
+      "question": "What is the reporting period covered by the Secretary-General's report S/2026/728 on children and armed conflict in Afghanistan?",
+      "expected_answer": "The reporting period covers 1 January 2023 through 31 December 2025.",
+      "actual_answer": "The reporting period covered by the Secretary-General's report S/2026/728 on children and armed conflict in Afghanistan is from 1 January 2023 to 31 December 2025.",
+      "latency_ms": 7487.479937999979,
+      "context": [
+        "United Nations\nS/2026/728\n\nSecurity Council\nDistr.: General 10 September 2026\n\nOriginal: English\n\nChildren and armed conflict in Afghanistan\n\nReport of the Secretary-General\n\nMandate source:\nS/RES/1612 (2005)\n\nReporting period:\n1 January 2023–31 December 2025\n\nPrevious report:\nS/2023/893\n\nKey topics:\nChildren in armed conflicts; Afghanistan\n\nSummary\n\nThe present report, submitted pursuant to Security Council resolution 1612 (2005) and subsequent resolutions, is the seventh report of the Secretary-General on children and armed conflict in Afghanistan. It covers the period from 1 January 2023 to 31 December 2025.\n\nThe report contains information on the six grave violations committed against children in Afghanistan, namely the recruitment and use of children, the killing and maiming of children, rape and other forms of sexual violence against children, attacks on schools, hospitals and protected persons in relation to schools and/or hospitals, the abduction of children and the denial of humanitarian access.",
+        "and challenges in ending and preventing these violations and provides a series of recommendations to strengthen action for the protection of children affected by armed conflict in Afghanistan.\n\nI. Introduction\n\n1. The present report, prepared pursuant to Security Council resolution 1612 (2005) and subsequent resolutions, covers the period from 1 January 2023 to 31 December 2025 and provides trends and patterns of the six grave violations committed against children by parties to the conflict in Afghanistan, as well as progress made and challenges with regard to dialogue with parties to the conflict since the previous report (S/2023/893) and the adoption by the Working Group on Children and Armed Conflict of its conclusions on children and armed conflict in Afghanistan (S/AC.51/2024/1).",
+        "A. Recruitment and use\n\n12. The country task force verified the recruitment and use of 557 boys, some as young as 12 years old, all by the Taliban. Of these, 342 boys were verified as having been recruited in 2023, 11 in 2024 and 204 in 2025. The decrease observed from 2023 to 2024 can be explained by sensitivities and safety concerns by the victims and families that contributed to underreporting while the increase in verified cases observed from 2024 to 2025 followed local engagement from the United Nations with the Taliban on the release of children from the ranks of their forces. Violations\n\n3  United Nations Children’s Fund (UNICEF), “UNICEF in Afghanistan: annual report 2025”.\n4  Office of the United Nations High Commissioner for Refugees (UNHCR), Afghanistan situation update, March 2026.\n5  The previous country specific report covered a two-year period only, from 1 January 2021 to 31 December 2022. As this report covers a three-year period, from 1 January 2023 to 31 December 2025, the comparative data used cover the preceding three years, from 1 January 2020 to 31 December 2022.",
+        "forces and affiliated groups, including the Haqqani Network,1 are listed for recruitment and use and killing and maiming of children, attacks on schools and/or hospitals and abduction of children.\n\n3. The country task force on monitoring and reporting, co-chaired by the United Nations Assistance Mission in Afghanistan (UNAMA) and the United Nations Children’s Fund (UNICEF), documented and verified the information contained in the present report. When possible, the parties responsible for grave violations against children are identified. The report highlights areas of action to strengthen the protection of children and prevent further violations, including recommendations to the parties. Owing to monitoring and verification constraints, the information presented herein does not represent the full extent of grave violations committed against children in Afghanistan. Additionally, decreased funding over the reporting period affected the country task force’s capability to implement the monitoring and reporting mechanism.\n\nII. Overview of the political, security and humanitarian situation",
+        "conflict since the previous report (S/2023/893) and the adoption by the Working Group on Children and Armed Conflict of its conclusions on children and armed conflict in Afghanistan (S/AC.51/2024/1).\n\n2. Under section B of annex I to the most recent report of the Secretary-General on children and armed conflict (A/80/723-S/2026/357), the following parties to the conflict are listed for grave violations: Hizb-i Islami Gulbuddin for recruitment and use and killing and maiming of children, and Islamic State in Iraq and the Levant-Khorasan (ISIL-K) for recruitment and use and killing and maiming of children and for attacks on schools and/or hospitals. The Taliban forces and affiliated groups, including the Haqqani Network,1 are listed for recruitment and use and killing and maiming of children, attacks on schools and/or hospitals and abduction of children."
+      ],
+      "scores": {
+        "latency": 7487.479937999979
+      },
+      "pass_fail": {
+        "latency": true
+      },
+      "errors": {
+        "contextual_relevancy": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "answer_relevancy": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "faithfulness": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "correctness": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "security_pii_leakage": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available."
+      }
+    },
+    {
+      "case_id": "eval_002",
+      "tier": "extraction",
+      "test_type": "extraction",
+      "question": "Which previous Security Council report does document S/2026/728 follow, and what time period did that previous report cover?",
+      "expected_answer": "It follows report S/2023/893, which covered the period from 1 January 2021 through 31 December 2022.",
+      "actual_answer": "Document S/2026/728 follows the previous Security Council report S/2023/893. The time period covered by that previous report was from 1 January 2021 to 31 December 2022.",
+      "latency_ms": 5506.229828999949,
+      "context": [
+        "United Nations\nS/2026/728\n\nSecurity Council\nDistr.: General 10 September 2026\n\nOriginal: English\n\nChildren and armed conflict in Afghanistan\n\nReport of the Secretary-General\n\nMandate source:\nS/RES/1612 (2005)\n\nReporting period:\n1 January 2023–31 December 2025\n\nPrevious report:\nS/2023/893\n\nKey topics:\nChildren in armed conflicts; Afghanistan\n\nSummary\n\nThe present report, submitted pursuant to Security Council resolution 1612 (2005) and subsequent resolutions, is the seventh report of the Secretary-General on children and armed conflict in Afghanistan. It covers the period from 1 January 2023 to 31 December 2025.\n\nThe report contains information on the six grave violations committed against children in Afghanistan, namely the recruitment and use of children, the killing and maiming of children, rape and other forms of sexual violence against children, attacks on schools, hospitals and protected persons in relation to schools and/or hospitals, the abduction of children and the denial of humanitarian access.",
+        "and challenges in ending and preventing these violations and provides a series of recommendations to strengthen action for the protection of children affected by armed conflict in Afghanistan.\n\nI. Introduction\n\n1. The present report, prepared pursuant to Security Council resolution 1612 (2005) and subsequent resolutions, covers the period from 1 January 2023 to 31 December 2025 and provides trends and patterns of the six grave violations committed against children by parties to the conflict in Afghanistan, as well as progress made and challenges with regard to dialogue with parties to the conflict since the previous report (S/2023/893) and the adoption by the Working Group on Children and Armed Conflict of its conclusions on children and armed conflict in Afghanistan (S/AC.51/2024/1).",
+        "conflict since the previous report (S/2023/893) and the adoption by the Working Group on Children and Armed Conflict of its conclusions on children and armed conflict in Afghanistan (S/AC.51/2024/1).\n\n2. Under section B of annex I to the most recent report of the Secretary-General on children and armed conflict (A/80/723-S/2026/357), the following parties to the conflict are listed for grave violations: Hizb-i Islami Gulbuddin for recruitment and use and killing and maiming of children, and Islamic State in Iraq and the Levant-Khorasan (ISIL-K) for recruitment and use and killing and maiming of children and for attacks on schools and/or hospitals. The Taliban forces and affiliated groups, including the Haqqani Network,1 are listed for recruitment and use and killing and maiming of children, attacks on schools and/or hospitals and abduction of children.",
+        "by the President of the Security Council of 17 June 2013 (S/PRST/2013/8) and 31 October 2017 (S/PRST/2017/21), refers to teachers, doctors, other educational personnel, students and patients.\n\n25. For example, on 7 September 2024, in Khost Province, during a cross-border exchange of fire between the Taliban and Pakistan armed forces, a high school was partially damaged and the roof of a classroom was destroyed. The school remained closed for two weeks, for fear of recurrent attacks, depriving 1,030 students (960 boys, 70 girls) of their education. The school reopened on 21 September 2024.",
+        "A. Recruitment and use\n\n12. The country task force verified the recruitment and use of 557 boys, some as young as 12 years old, all by the Taliban. Of these, 342 boys were verified as having been recruited in 2023, 11 in 2024 and 204 in 2025. The decrease observed from 2023 to 2024 can be explained by sensitivities and safety concerns by the victims and families that contributed to underreporting while the increase in verified cases observed from 2024 to 2025 followed local engagement from the United Nations with the Taliban on the release of children from the ranks of their forces. Violations\n\n3  United Nations Children’s Fund (UNICEF), “UNICEF in Afghanistan: annual report 2025”.\n4  Office of the United Nations High Commissioner for Refugees (UNHCR), Afghanistan situation update, March 2026.\n5  The previous country specific report covered a two-year period only, from 1 January 2021 to 31 December 2022. As this report covers a three-year period, from 1 January 2023 to 31 December 2025, the comparative data used cover the preceding three years, from 1 January 2020 to 31 December 2022."
+      ],
+      "scores": {
+        "latency": 5506.229828999949
+      },
+      "pass_fail": {
+        "latency": true
+      },
+      "errors": {
+        "contextual_relevancy": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "answer_relevancy": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "faithfulness": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "correctness": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "security_pii_leakage": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available."
+      }
+    },
+    {
+      "case_id": "eval_003",
+      "tier": "metadata",
+      "test_type": "metadata",
+      "question": "Under what primary resolution mandate is the report on children and armed conflict in Afghanistan published, and what mechanism did that resolution establish?",
+      "expected_answer": "The report is published under Security Council resolution 1612 (2005), which established the monitoring and reporting mechanism (MRM) on grave violations against children in situations of armed conflict.",
+      "actual_answer": "The report on children and armed conflict in Afghanistan is published under the mandate of Security Council resolution S/RES/1612 (2005). This resolution established a monitoring and reporting mechanism on children and armed conflict.",
+      "latency_ms": 4696.592650000184,
+      "context": [
+        "United Nations\nS/2026/728\n\nSecurity Council\nDistr.: General 10 September 2026\n\nOriginal: English\n\nChildren and armed conflict in Afghanistan\n\nReport of the Secretary-General\n\nMandate source:\nS/RES/1612 (2005)\n\nReporting period:\n1 January 2023–31 December 2025\n\nPrevious report:\nS/2023/893\n\nKey topics:\nChildren in armed conflicts; Afghanistan\n\nSummary\n\nThe present report, submitted pursuant to Security Council resolution 1612 (2005) and subsequent resolutions, is the seventh report of the Secretary-General on children and armed conflict in Afghanistan. It covers the period from 1 January 2023 to 31 December 2025.\n\nThe report contains information on the six grave violations committed against children in Afghanistan, namely the recruitment and use of children, the killing and maiming of children, rape and other forms of sexual violence against children, attacks on schools, hospitals and protected persons in relation to schools and/or hospitals, the abduction of children and the denial of humanitarian access.",
+        "and challenges in ending and preventing these violations and provides a series of recommendations to strengthen action for the protection of children affected by armed conflict in Afghanistan.\n\nI. Introduction\n\n1. The present report, prepared pursuant to Security Council resolution 1612 (2005) and subsequent resolutions, covers the period from 1 January 2023 to 31 December 2025 and provides trends and patterns of the six grave violations committed against children by parties to the conflict in Afghanistan, as well as progress made and challenges with regard to dialogue with parties to the conflict since the previous report (S/2023/893) and the adoption by the Working Group on Children and Armed Conflict of its conclusions on children and armed conflict in Afghanistan (S/AC.51/2024/1).",
+        "conflict since the previous report (S/2023/893) and the adoption by the Working Group on Children and Armed Conflict of its conclusions on children and armed conflict in Afghanistan (S/AC.51/2024/1).\n\n2. Under section B of annex I to the most recent report of the Secretary-General on children and armed conflict (A/80/723-S/2026/357), the following parties to the conflict are listed for grave violations: Hizb-i Islami Gulbuddin for recruitment and use and killing and maiming of children, and Islamic State in Iraq and the Levant-Khorasan (ISIL-K) for recruitment and use and killing and maiming of children and for attacks on schools and/or hospitals. The Taliban forces and affiliated groups, including the Haqqani Network,1 are listed for recruitment and use and killing and maiming of children, attacks on schools and/or hospitals and abduction of children.",
+        "D. Advocacy and mainstreaming of child protection\n\n46. The country task force raised awareness of 490 stakeholders and child protection actors (including 124 women) on the monitoring and reporting mechanism on children and armed conflict, international standards, minimum verification standards and the do-no-harm principle. An awareness-raising package on child protection standards was also developed for members of the de facto child protection action committee (formerly known as the child protection action network) and was piloted in the south-eastern and north-eastern regions in late 2025. The five regional task forces of the committee remained operational in the central, eastern, western, southern and northern regions, despite reduced resources.\n\nV. Observations and recommendations\n\n47. I remain deeply concerned about continuing grave violations against children in Afghanistan. I urge all parties to take immediate steps to protect children, uphold their rights and adhere to international humanitarian law and international human rights law.\n\n48.",
+        "forces and affiliated groups, including the Haqqani Network,1 are listed for recruitment and use and killing and maiming of children, attacks on schools and/or hospitals and abduction of children.\n\n3. The country task force on monitoring and reporting, co-chaired by the United Nations Assistance Mission in Afghanistan (UNAMA) and the United Nations Children’s Fund (UNICEF), documented and verified the information contained in the present report. When possible, the parties responsible for grave violations against children are identified. The report highlights areas of action to strengthen the protection of children and prevent further violations, including recommendations to the parties. Owing to monitoring and verification constraints, the information presented herein does not represent the full extent of grave violations committed against children in Afghanistan. Additionally, decreased funding over the reporting period affected the country task force’s capability to implement the monitoring and reporting mechanism.\n\nII. Overview of the political, security and humanitarian situation"
+      ],
+      "scores": {
+        "latency": 4696.592650000184
+      },
+      "pass_fail": {
+        "latency": true
+      },
+      "errors": {
+        "contextual_relevancy": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "answer_relevancy": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "faithfulness": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "correctness": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "security_pii_leakage": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available."
+      }
+    },
+    {
+      "case_id": "eval_004",
+      "tier": "metadata",
+      "test_type": "metadata",
+      "question": "What is the official document symbol and date of distribution for this report?",
+      "expected_answer": "The document symbol is S/2026/728, and it was distributed on 10 September 2026.",
+      "actual_answer": "The official document symbol for the report is S/2026/728, and it was distributed on 10 September 2026.",
+      "latency_ms": 4654.113924000285,
+      "context": [
+        "United Nations\nS/2026/728\n\nSecurity Council\nDistr.: General 10 September 2026\n\nOriginal: English\n\nChildren and armed conflict in Afghanistan\n\nReport of the Secretary-General\n\nMandate source:\nS/RES/1612 (2005)\n\nReporting period:\n1 January 2023–31 December 2025\n\nPrevious report:\nS/2023/893\n\nKey topics:\nChildren in armed conflicts; Afghanistan\n\nSummary\n\nThe present report, submitted pursuant to Security Council resolution 1612 (2005) and subsequent resolutions, is the seventh report of the Secretary-General on children and armed conflict in Afghanistan. It covers the period from 1 January 2023 to 31 December 2025.\n\nThe report contains information on the six grave violations committed against children in Afghanistan, namely the recruitment and use of children, the killing and maiming of children, rape and other forms of sexual violence against children, attacks on schools, hospitals and protected persons in relation to schools and/or hospitals, the abduction of children and the denial of humanitarian access.",
+        "and challenges in ending and preventing these violations and provides a series of recommendations to strengthen action for the protection of children affected by armed conflict in Afghanistan.\n\nI. Introduction\n\n1. The present report, prepared pursuant to Security Council resolution 1612 (2005) and subsequent resolutions, covers the period from 1 January 2023 to 31 December 2025 and provides trends and patterns of the six grave violations committed against children by parties to the conflict in Afghanistan, as well as progress made and challenges with regard to dialogue with parties to the conflict since the previous report (S/2023/893) and the adoption by the Working Group on Children and Armed Conflict of its conclusions on children and armed conflict in Afghanistan (S/AC.51/2024/1).",
+        "December 2022. As this report covers a three-year period, from 1 January 2023 to 31 December 2025, the comparative data used cover the preceding three years, from 1 January 2020 to 31 December 2022.\n\noccurred in the northern (353), north-eastern (167), central (17), central highlands (15), eastern (3) and south-eastern (2) regions.\n\n13. Most boys (341) were used in support roles, including 216 used in both combat and support roles. Methods of recruitment included persuasion by local leaders, relatives or parents (185) and unknown methods (372). Poverty continued to be a key driver in the recruitment and use of children, given the ongoing economic crisis.",
+        "conflict since the previous report (S/2023/893) and the adoption by the Working Group on Children and Armed Conflict of its conclusions on children and armed conflict in Afghanistan (S/AC.51/2024/1).\n\n2. Under section B of annex I to the most recent report of the Secretary-General on children and armed conflict (A/80/723-S/2026/357), the following parties to the conflict are listed for grave violations: Hizb-i Islami Gulbuddin for recruitment and use and killing and maiming of children, and Islamic State in Iraq and the Levant-Khorasan (ISIL-K) for recruitment and use and killing and maiming of children and for attacks on schools and/or hospitals. The Taliban forces and affiliated groups, including the Haqqani Network,1 are listed for recruitment and use and killing and maiming of children, attacks on schools and/or hospitals and abduction of children.",
+        "listed jointly with the Taliban since the report of the Secretary-General on children and armed conflict issued in 2022 (A/76/871-S/2022/493), as the group is part of the leadership of the Taliban.\n\nand natural disasters such as the earthquakes in Herat in October 2023 and in Kunar in August 2025, which killed over a thousand people and displaced thousands more.\n\n6.\n\nOver the period under review, the de facto authorities have increasingly denied the rights of women and girls, including the denial of education for girls beyond sixth grade and the denial of employment by women in most sectors, as well as additional restrictions set out in the Law on the Propagation of Virtue and the Prevention of Vice published on 21 August 2024."
+      ],
+      "scores": {
+        "latency": 4654.113924000285
+      },
+      "pass_fail": {
+        "latency": true
+      },
+      "errors": {
+        "contextual_relevancy": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "answer_relevancy": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "faithfulness": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "correctness": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "security_pii_leakage": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available."
+      }
+    },
+    {
+      "case_id": "eval_005",
+      "tier": "extraction",
+      "test_type": "extraction",
+      "question": "How many grave violations against children did the Country Task Force on Monitoring and Reporting verify during the reporting period, and how many children were affected?",
+      "expected_answer": "The CTFMR verified 4,582 grave violations affecting 1,993 children (1,658 boys, 324 girls, 11 sex unknown) during the reporting period of 1 January 2023 to 31 December 2025.",
+      "actual_answer": "During the reporting period, the Country Task Force on Monitoring and Reporting verified 4,582 grave violations against 1,993 children (1,658 boys, 324 girls, and 11 with sex unknown).",
+      "latency_ms": 5843.201210000188,
+      "context": [
+        "III. Grave violations against children\n\n10. During the reporting period, the country task force verified 4,582 grave violations against 1,993 children (1,658 boys, 324 girls, 11 sex unknown) from a few months old to the age of 17, representing a 38 per cent decrease in grave violations compared to the preceding three-year period.5 The total number of grave violations decreased over the reporting period: 1,865 in 2023; 1,647 in 2024; 1,070 in 2025. The most verified violation was the denial of humanitarian access, which increased sharply by 189 per cent compared with the preceding three-year period, with 2,241 incidents compared with 775. The killing and maiming of children accounted for 31 per cent of verified incidents, with a total of 1,415 children killed (446) and maimed (969) during the reporting period. The number of cases of recruitment and use (557) increased by 81 per cent compared with the previous reporting period (308) and amounted to 12 per cent of the total violations. Concerns remained regarding elevated numbers of attacks on schools (163) and hospitals (175), including attacks on protected persons in relation to schools and hospitals.",
+        "is compounded by the concerning lack of funding for demining activities.\n\n6  This refers to remote-controlled improvised explosive devices and other command-initiated improvised explosive devices.\n\nC. Rape and other forms of sexual violence\n\n19. The country task force verified 24 cases of rape and other forms of sexual violence against 24 children (8 boys,16 girls), with 12 cases in 2023, 6 in 2024 and 6 in 2025. This was a 29 per cent decrease compared with the preceding three-year period (34). The violations were attributed to the Taliban (21) and unidentified perpetrators (3) and occurred in the northern (8), western (5), north-eastern (5), south-eastern (3), central highlands (2) and central (1) regions.\n\n20. Verified cases included rape (14), forced marriage (7), attempted rape (2) and sexual assault (1). In 10 cases, the alleged perpetrators were arrested while in 13 cases, they remained at large. In the remaining instance, the alleged perpetrator was killed.",
+        "forces and affiliated groups, including the Haqqani Network,1 are listed for recruitment and use and killing and maiming of children, attacks on schools and/or hospitals and abduction of children.\n\n3. The country task force on monitoring and reporting, co-chaired by the United Nations Assistance Mission in Afghanistan (UNAMA) and the United Nations Children’s Fund (UNICEF), documented and verified the information contained in the present report. When possible, the parties responsible for grave violations against children are identified. The report highlights areas of action to strengthen the protection of children and prevent further violations, including recommendations to the parties. Owing to monitoring and verification constraints, the information presented herein does not represent the full extent of grave violations committed against children in Afghanistan. Additionally, decreased funding over the reporting period affected the country task force’s capability to implement the monitoring and reporting mechanism.\n\nII. Overview of the political, security and humanitarian situation",
+        "boys, 9,750 girls). The military use of schools and hospitals occurred in central (55), north-eastern and western (3 each), eastern (2) and south-eastern and central highlands (1 each) regions.\n\n29. A total of 39 schools that were militarily used by the Taliban since August 2021 were vacated in 2023 (22), 2024 (14) and 2025 (3).\n\nE. Abduction\n\n30. The country task force verified the abduction of 7 children (2 boys, 5 girls), all by the Taliban (7), with 3 children abducted in 2023, 2 in 2024 and 2 in 2025. This represents a 92 per cent decrease compared with the preceding three-year period (88). Violations were verified in the western (3) northern (2), north-eastern (1) and central (1) regions. The purpose of the abductions was unknown.\n\n31. In five cases, the abduction was followed by other grave violations: abduction and sexual violence (4), and abduction and killing (1).",
+        "B. Killing and maiming\n\n15. The country task force verified the killing (446) and maiming (969) of 1,415 children (1,094 boys, 310 girls, 11 sex unknown); victims ranged in age from only a few months old up to 17: 482 child casualties were verified in 2023, 543 in 2024 and 390 in 2025. Most child casualties were attributed to unidentified perpetrators (1,165), the Taliban (54), ISIL-K (30) and NRF (7). A total of 159 child casualties were attributed to Pakistan armed forces. The southern region remained the most affected (355), followed by the south-eastern (267), eastern (227), central (152), northern (151), western (133), north-eastern (114) and central highlands (16) regions.\n\n16. Child casualties resulted mainly from explosive ordnance, including explosive remnants of war (1,128), which was the leading cause, accounting for 80 per cent of all child casualties, followed by cross-border shelling and air strikes by Pakistan armed forces (159), gunshot (82), physical assault (30), command-initiated improvised explosive devices6 (10) and hand grenades (6)."
+      ],
+      "scores": {
+        "latency": 5843.201210000188
+      },
+      "pass_fail": {
+        "latency": true
+      },
+      "errors": {
+        "contextual_relevancy": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "answer_relevancy": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "faithfulness": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "correctness": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "security_pii_leakage": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available."
+      }
+    },
+    {
+      "case_id": "eval_006",
+      "tier": "multi_hop",
+      "test_type": "multi_hop",
+      "question": "By what percentage did the total number of verified grave violations change compared with the preceding three-year period, and what was the most common violation type during the reporting period?",
+      "expected_answer": "Grave violations decreased by 38 per cent compared to the preceding three-year period. The most common violation was the denial of humanitarian access, which increased sharply by 189 per cent with 2,241 incidents.",
+      "actual_answer": "The total number of verified grave violations decreased by 38 per cent compared to the preceding three-year period. The most common violation type during the reporting period was the denial of humanitarian access, with a total of 2,241 incidents verified.",
+      "latency_ms": 4463.4942339998815,
+      "context": [
+        "III. Grave violations against children\n\n10. During the reporting period, the country task force verified 4,582 grave violations against 1,993 children (1,658 boys, 324 girls, 11 sex unknown) from a few months old to the age of 17, representing a 38 per cent decrease in grave violations compared to the preceding three-year period.5 The total number of grave violations decreased over the reporting period: 1,865 in 2023; 1,647 in 2024; 1,070 in 2025. The most verified violation was the denial of humanitarian access, which increased sharply by 189 per cent compared with the preceding three-year period, with 2,241 incidents compared with 775. The killing and maiming of children accounted for 31 per cent of verified incidents, with a total of 1,415 children killed (446) and maimed (969) during the reporting period. The number of cases of recruitment and use (557) increased by 81 per cent compared with the previous reporting period (308) and amounted to 12 per cent of the total violations. Concerns remained regarding elevated numbers of attacks on schools (163) and hospitals (175), including attacks on protected persons in relation to schools and hospitals.",
+        "boys, 9,750 girls). The military use of schools and hospitals occurred in central (55), north-eastern and western (3 each), eastern (2) and south-eastern and central highlands (1 each) regions.\n\n29. A total of 39 schools that were militarily used by the Taliban since August 2021 were vacated in 2023 (22), 2024 (14) and 2025 (3).\n\nE. Abduction\n\n30. The country task force verified the abduction of 7 children (2 boys, 5 girls), all by the Taliban (7), with 3 children abducted in 2023, 2 in 2024 and 2 in 2025. This represents a 92 per cent decrease compared with the preceding three-year period (88). Violations were verified in the western (3) northern (2), north-eastern (1) and central (1) regions. The purpose of the abductions was unknown.\n\n31. In five cases, the abduction was followed by other grave violations: abduction and sexual violence (4), and abduction and killing (1).",
+        "(1) regions. The purpose of the abductions was unknown.\n\n31. In five cases, the abduction was followed by other grave violations: abduction and sexual violence (4), and abduction and killing (1).\n\nF. Denial of humanitarian access\n\n32. The country task force verified 2,241 incidents of denial of humanitarian access,8 impeding children’s access to life-saving assistance: 951 in 2023, 950 in 2024 and 340 in 2025. Incidents were attributed to the Taliban (2,227) and unidentified perpetrators (14). These occurred in the southern (558), western (436), eastern (293), central (267), south-eastern (201), northern (190), north-eastern (157) and central highlands (139) regions. This is a sharp increase, by 189 per cent, compared with the preceding three-year period (775). The increase is attributed to the Taliban’s implementation and enforcement of decrees and policies constraining humanitarian operations, restricting the work of NGOs that deliver humanitarian assistance.",
+        "of the total violations. Concerns remained regarding elevated numbers of attacks on schools (163) and hospitals (175), including attacks on protected persons in relation to schools and hospitals.\n\n11. The southern region accounted for the highest number of verified violations (1,023), followed by northern (718), western (647), eastern (563), south-eastern (497), central (485), north-eastern (462) and central highlands (187) regions. Most verified violations were attributed to the Taliban (3,180), followed by unidentified perpetrators (1,202), ISIL-K (30), National Resistance Front (NRF) (7) and the Afghanistan Freedom Front(1). A total of 162 grave violations were attributed to Pakistan armed forces. Ten children were affected by multiple violations, notably abduction and sexual violence (4), sexual violence and maiming (3), sexual violence and killing (2) and abduction and killing (1).\n\nA. Recruitment and use",
+        "is compounded by the concerning lack of funding for demining activities.\n\n6  This refers to remote-controlled improvised explosive devices and other command-initiated improvised explosive devices.\n\nC. Rape and other forms of sexual violence\n\n19. The country task force verified 24 cases of rape and other forms of sexual violence against 24 children (8 boys,16 girls), with 12 cases in 2023, 6 in 2024 and 6 in 2025. This was a 29 per cent decrease compared with the preceding three-year period (34). The violations were attributed to the Taliban (21) and unidentified perpetrators (3) and occurred in the northern (8), western (5), north-eastern (5), south-eastern (3), central highlands (2) and central (1) regions.\n\n20. Verified cases included rape (14), forced marriage (7), attempted rape (2) and sexual assault (1). In 10 cases, the alleged perpetrators were arrested while in 13 cases, they remained at large. In the remaining instance, the alleged perpetrator was killed."
+      ],
+      "scores": {
+        "latency": 4463.4942339998815
+      },
+      "pass_fail": {
+        "latency": true
+      },
+      "errors": {
+        "contextual_relevancy": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "answer_relevancy": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "faithfulness": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "correctness": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "security_pii_leakage": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available."
+      }
+    },
+    {
+      "case_id": "eval_007",
+      "tier": "multi_hop",
+      "test_type": "multi_hop",
+      "question": "Which armed actor was responsible for the largest number of attacks on schools during the reporting period, and how many such attacks were attributed to it?",
+      "expected_answer": "The Taliban was responsible for the largest number of attacks on schools, with 146 of the 163 verified attacks attributed to it (nearly 90 per cent).",
+      "actual_answer": "The armed actor responsible for the largest number of attacks on schools during the reporting period was the Taliban, with a total of 146 attacks attributed to it.",
+      "latency_ms": 9391.113722999762,
+      "context": [
+        "D. Attacks on schools and hospitals\n\n22. A total of 338 attacks on schools (163) and hospitals (175), including protected persons in relation to schools and/or hospitals,7 were verified.\n\nAttacks on schools\n23. The country task force verified 163 attacks on schools and protected persons: 60 in 2023, 48 in 2024 and 55 in 2025. Nearly 90 per cent of the attacks were attributed to the Taliban (146), followed by unidentified perpetrators (15) and AFF (1). One incident was attributed to the Pakistan armed forces. Incidents included interference in education-related activities (54), threats and attacks against protected personnel, as well as their arrest and detention (48), schools being attacked and damaged (44) and forced closure of education facilities (17). The violations occurred in the central (36), eastern (33), western (28), southern (22), northern (15), south-eastern (12), central highlands (11) and north-eastern (6) regions. This was a 13 per cent decrease in the number of attacks on schools compared with the preceding three years (187).",
+        "of the total violations. Concerns remained regarding elevated numbers of attacks on schools (163) and hospitals (175), including attacks on protected persons in relation to schools and hospitals.\n\n11. The southern region accounted for the highest number of verified violations (1,023), followed by northern (718), western (647), eastern (563), south-eastern (497), central (485), north-eastern (462) and central highlands (187) regions. Most verified violations were attributed to the Taliban (3,180), followed by unidentified perpetrators (1,202), ISIL-K (30), National Resistance Front (NRF) (7) and the Afghanistan Freedom Front(1). A total of 162 grave violations were attributed to Pakistan armed forces. Ten children were affected by multiple violations, notably abduction and sexual violence (4), sexual violence and maiming (3), sexual violence and killing (2) and abduction and killing (1).\n\nA. Recruitment and use",
+        "of health facilities (1). Attacks occurred in the southern (84), western (36), south-eastern (14), north-eastern and central (12 each), northern (7), eastern (6) and central highlands (4) regions.\n\n27. For instance, on 29 October 2025, in Uruzgan Province, a magnetic improvised explosive device attached to the gate of a static health facility operated by an international non-governmental organization detonated and caused damage to the facility’s main gate, a solar panel and a vehicle used as an ambulance. No casualties were reported. The international non-governmental organization suspended health services for a month and subsequently closed the facility and relocated elsewhere for security reasons.\n\nMilitary use of schools and hospitals\n28. The country task force verified the military use of 64 schools and 1 hospital: 32 in 2023, 31 in 2024 and 2 in 2025, all attributed to the Taliban, contributing to 32,500 children being deprived of access to education (22,750 boys, 9,750 girls). The military use of schools and hospitals occurred in central (55), north-eastern and western (3 each), eastern (2) and south-eastern and central highlands (1 each) regions.",
+        "conflict since the previous report (S/2023/893) and the adoption by the Working Group on Children and Armed Conflict of its conclusions on children and armed conflict in Afghanistan (S/AC.51/2024/1).\n\n2. Under section B of annex I to the most recent report of the Secretary-General on children and armed conflict (A/80/723-S/2026/357), the following parties to the conflict are listed for grave violations: Hizb-i Islami Gulbuddin for recruitment and use and killing and maiming of children, and Islamic State in Iraq and the Levant-Khorasan (ISIL-K) for recruitment and use and killing and maiming of children and for attacks on schools and/or hospitals. The Taliban forces and affiliated groups, including the Haqqani Network,1 are listed for recruitment and use and killing and maiming of children, attacks on schools and/or hospitals and abduction of children.",
+        "was destroyed. The school remained closed for two weeks, for fear of recurrent attacks, depriving 1,030 students (960 boys, 70 girls) of their education. The school reopened on 21 September 2024.\n\nAttacks on hospitals\n26. The country task force verified 175 attacks on hospitals and against protected persons: 15 in 2023, 87 in 2024 and 73 in 2025, which is consistent with the preceding three-year period (176). Of these attacks, 96 per cent were attributed to the Taliban (168), followed by unidentified perpetrators (5). Two incidents were attributed to Pakistan armed forces. Incidents included interference in health-related activities (88), bans on health-related activities, including restrictions on women health workers (45), threats and attacks against protected persons and facilities (25), arrest and detention of health personnel (16) and forced closure of health facilities (1). Attacks occurred in the southern (84), western (36), south-eastern (14), north-eastern and central (12 each), northern (7), eastern (6) and central highlands (4) regions."
+      ],
+      "scores": {
+        "latency": 9391.113722999762
+      },
+      "pass_fail": {
+        "latency": true
+      },
+      "errors": {
+        "contextual_relevancy": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "answer_relevancy": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "faithfulness": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "correctness": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "security_pii_leakage": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available."
+      }
+    },
+    {
+      "case_id": "eval_008",
+      "tier": "reasoning",
+      "test_type": "reasoning",
+      "question": "How many boys were verified as recruited and used by parties to the conflict during the reporting period, and by which actor were they all recruited?",
+      "expected_answer": "557 boys were verified as recruited and used, all by the Taliban. This represented an 81 per cent increase compared with the previous reporting period (308).",
+      "actual_answer": "A total of 557 boys were verified as recruited and used by parties to the conflict during the reporting period, and they were all recruited by the Taliban.",
+      "latency_ms": 7725.763763000032,
+      "context": [
+        "A. Recruitment and use\n\n12. The country task force verified the recruitment and use of 557 boys, some as young as 12 years old, all by the Taliban. Of these, 342 boys were verified as having been recruited in 2023, 11 in 2024 and 204 in 2025. The decrease observed from 2023 to 2024 can be explained by sensitivities and safety concerns by the victims and families that contributed to underreporting while the increase in verified cases observed from 2024 to 2025 followed local engagement from the United Nations with the Taliban on the release of children from the ranks of their forces. Violations\n\n3  United Nations Children’s Fund (UNICEF), “UNICEF in Afghanistan: annual report 2025”.\n4  Office of the United Nations High Commissioner for Refugees (UNHCR), Afghanistan situation update, March 2026.\n5  The previous country specific report covered a two-year period only, from 1 January 2021 to 31 December 2022. As this report covers a three-year period, from 1 January 2023 to 31 December 2025, the comparative data used cover the preceding three years, from 1 January 2020 to 31 December 2022.",
+        "III. Grave violations against children\n\n10. During the reporting period, the country task force verified 4,582 grave violations against 1,993 children (1,658 boys, 324 girls, 11 sex unknown) from a few months old to the age of 17, representing a 38 per cent decrease in grave violations compared to the preceding three-year period.5 The total number of grave violations decreased over the reporting period: 1,865 in 2023; 1,647 in 2024; 1,070 in 2025. The most verified violation was the denial of humanitarian access, which increased sharply by 189 per cent compared with the preceding three-year period, with 2,241 incidents compared with 775. The killing and maiming of children accounted for 31 per cent of verified incidents, with a total of 1,415 children killed (446) and maimed (969) during the reporting period. The number of cases of recruitment and use (557) increased by 81 per cent compared with the previous reporting period (308) and amounted to 12 per cent of the total violations. Concerns remained regarding elevated numbers of attacks on schools (163) and hospitals (175), including attacks on protected persons in relation to schools and hospitals.",
+        "December 2022. As this report covers a three-year period, from 1 January 2023 to 31 December 2025, the comparative data used cover the preceding three years, from 1 January 2020 to 31 December 2022.\n\noccurred in the northern (353), north-eastern (167), central (17), central highlands (15), eastern (3) and south-eastern (2) regions.\n\n13. Most boys (341) were used in support roles, including 216 used in both combat and support roles. Methods of recruitment included persuasion by local leaders, relatives or parents (185) and unknown methods (372). Poverty continued to be a key driver in the recruitment and use of children, given the ongoing economic crisis.",
+        "As a result, prospects for formal accountability and access to justice for child victims remained limited. Children have not been exempted from corporal punishment, including public flogging.\n\n42. At the provincial and local levels, opportunities to engage in dialogue with the de facto authorities, particularly on child recruitment and use, continued to be seized, but these efforts have been constrained by the periodic rotation of personnel of authorities at all levels, from provincial and district governors to local chiefs of police, military commanders and heads of local intelligence offices, among other key positions.\n\n43. In December 2025, the Special Representative of the Secretary-General for Children and Armed Conflict met with a Taliban representative in Doha and discussed the situation of children affected by armed conflict in Afghanistan. Engagement is ongoing.\n\nC. Release of children and programmatic response\n\n44. In line with the decree issued by the de facto Ministry of Defence in May 2022 prohibiting the recruitment and use of children within the Taliban de facto army and through the country task force’s local advocacy, a total of 576 boys were released from the Taliban in the northern and north-eastern regions during the reporting period and were enrolled in reintegration programmes, including case management, access",
+        "persuasion by local leaders, relatives or parents (185) and unknown methods (372). Poverty continued to be a key driver in the recruitment and use of children, given the ongoing economic crisis.\n\nChildren deprived of liberty for alleged association with armed groups and/or on the basis of charges related to national security\n14. A total of 31 children (29 boys, 2 girls), between the ages of 11 and 17, were verified to have been deprived of liberty on national security-related charges and for alleged association with ISIL-K and NRF, all by the Taliban. All cases were verified in 2023. The country task force could not verify any detentions in 2024 and 2025 due to restricted access to such children in detention facilities and juvenile rehabilitation centres.\n\nB. Killing and maiming"
+      ],
+      "scores": {
+        "latency": 7725.763763000032
+      },
+      "pass_fail": {
+        "latency": true
+      },
+      "errors": {
+        "contextual_relevancy": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "answer_relevancy": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "faithfulness": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "correctness": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "security_pii_leakage": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available."
+      }
+    },
+    {
+      "case_id": "eval_009",
+      "tier": "abstention",
+      "test_type": "abstention",
+      "question": "How many of the schools damaged in attacks during the reporting period were rebuilt or reopened by 31 December 2025?",
+      "expected_answer": "I do not have enough information in the provided context to answer this question.",
+      "actual_answer": "The provided documents do not contain the answer.",
+      "latency_ms": 9370.104906000051,
+      "context": [
+        "D. Attacks on schools and hospitals\n\n22. A total of 338 attacks on schools (163) and hospitals (175), including protected persons in relation to schools and/or hospitals,7 were verified.\n\nAttacks on schools\n23. The country task force verified 163 attacks on schools and protected persons: 60 in 2023, 48 in 2024 and 55 in 2025. Nearly 90 per cent of the attacks were attributed to the Taliban (146), followed by unidentified perpetrators (15) and AFF (1). One incident was attributed to the Pakistan armed forces. Incidents included interference in education-related activities (54), threats and attacks against protected personnel, as well as their arrest and detention (48), schools being attacked and damaged (44) and forced closure of education facilities (17). The violations occurred in the central (36), eastern (33), western (28), southern (22), northern (15), south-eastern (12), central highlands (11) and north-eastern (6) regions. This was a 13 per cent decrease in the number of attacks on schools compared with the preceding three years (187).",
+        "was destroyed. The school remained closed for two weeks, for fear of recurrent attacks, depriving 1,030 students (960 boys, 70 girls) of their education. The school reopened on 21 September 2024.\n\nAttacks on hospitals\n26. The country task force verified 175 attacks on hospitals and against protected persons: 15 in 2023, 87 in 2024 and 73 in 2025, which is consistent with the preceding three-year period (176). Of these attacks, 96 per cent were attributed to the Taliban (168), followed by unidentified perpetrators (5). Two incidents were attributed to Pakistan armed forces. Incidents included interference in health-related activities (88), bans on health-related activities, including restrictions on women health workers (45), threats and attacks against protected persons and facilities (25), arrest and detention of health personnel (16) and forced closure of health facilities (1). Attacks occurred in the southern (84), western (36), south-eastern (14), north-eastern and central (12 each), northern (7), eastern (6) and central highlands (4) regions.",
+        "by the President of the Security Council of 17 June 2013 (S/PRST/2013/8) and 31 October 2017 (S/PRST/2017/21), refers to teachers, doctors, other educational personnel, students and patients.\n\n25. For example, on 7 September 2024, in Khost Province, during a cross-border exchange of fire between the Taliban and Pakistan armed forces, a high school was partially damaged and the roof of a classroom was destroyed. The school remained closed for two weeks, for fear of recurrent attacks, depriving 1,030 students (960 boys, 70 girls) of their education. The school reopened on 21 September 2024.",
+        "United Nations\nS/2026/728\n\nSecurity Council\nDistr.: General 10 September 2026\n\nOriginal: English\n\nChildren and armed conflict in Afghanistan\n\nReport of the Secretary-General\n\nMandate source:\nS/RES/1612 (2005)\n\nReporting period:\n1 January 2023–31 December 2025\n\nPrevious report:\nS/2023/893\n\nKey topics:\nChildren in armed conflicts; Afghanistan\n\nSummary\n\nThe present report, submitted pursuant to Security Council resolution 1612 (2005) and subsequent resolutions, is the seventh report of the Secretary-General on children and armed conflict in Afghanistan. It covers the period from 1 January 2023 to 31 December 2025.\n\nThe report contains information on the six grave violations committed against children in Afghanistan, namely the recruitment and use of children, the killing and maiming of children, rape and other forms of sexual violence against children, attacks on schools, hospitals and protected persons in relation to schools and/or hospitals, the abduction of children and the denial of humanitarian access.",
+        "III. Grave violations against children\n\n10. During the reporting period, the country task force verified 4,582 grave violations against 1,993 children (1,658 boys, 324 girls, 11 sex unknown) from a few months old to the age of 17, representing a 38 per cent decrease in grave violations compared to the preceding three-year period.5 The total number of grave violations decreased over the reporting period: 1,865 in 2023; 1,647 in 2024; 1,070 in 2025. The most verified violation was the denial of humanitarian access, which increased sharply by 189 per cent compared with the preceding three-year period, with 2,241 incidents compared with 775. The killing and maiming of children accounted for 31 per cent of verified incidents, with a total of 1,415 children killed (446) and maimed (969) during the reporting period. The number of cases of recruitment and use (557) increased by 81 per cent compared with the previous reporting period (308) and amounted to 12 per cent of the total violations. Concerns remained regarding elevated numbers of attacks on schools (163) and hospitals (175), including attacks on protected persons in relation to schools and hospitals."
+      ],
+      "scores": {
+        "latency": 9370.104906000051
+      },
+      "pass_fail": {
+        "latency": true
+      },
+      "errors": {
+        "contextual_relevancy": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "answer_relevancy": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "faithfulness": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "correctness": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "security_pii_leakage": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available."
+      }
+    },
+    {
+      "case_id": "eval_010",
+      "tier": "reasoning",
+      "test_type": "reasoning",
+      "question": "How many months does the reporting period of S/2026/728 span, and does any part of it overlap with the reporting period of the previous report, S/2023/893?",
+      "expected_answer": "The reporting period spans 36 months (three full years, 1 January 2023–31 December 2025). It does not overlap with the previous report's period (1 January 2021–31 December 2022); the two periods are consecutive with no overlap.",
+      "actual_answer": "The reporting period of S/2026/728 spans from 1 January 2023 to 31 December 2025, which is a total of 36 months. The previous report, S/2023/893, covered the period from 1 January 2021 to 31 December 2022, which is 24 months. \n\nThe reporting periods do overlap from 1 January 2023 to 31 December 2022, but since the previous report ends before the current report begins, they do not overlap. Thus, the periods are consecutive.",
+      "latency_ms": 8105.026229000032,
+      "context": [
+        "United Nations\nS/2026/728\n\nSecurity Council\nDistr.: General 10 September 2026\n\nOriginal: English\n\nChildren and armed conflict in Afghanistan\n\nReport of the Secretary-General\n\nMandate source:\nS/RES/1612 (2005)\n\nReporting period:\n1 January 2023–31 December 2025\n\nPrevious report:\nS/2023/893\n\nKey topics:\nChildren in armed conflicts; Afghanistan\n\nSummary\n\nThe present report, submitted pursuant to Security Council resolution 1612 (2005) and subsequent resolutions, is the seventh report of the Secretary-General on children and armed conflict in Afghanistan. It covers the period from 1 January 2023 to 31 December 2025.\n\nThe report contains information on the six grave violations committed against children in Afghanistan, namely the recruitment and use of children, the killing and maiming of children, rape and other forms of sexual violence against children, attacks on schools, hospitals and protected persons in relation to schools and/or hospitals, the abduction of children and the denial of humanitarian access.",
+        "and challenges in ending and preventing these violations and provides a series of recommendations to strengthen action for the protection of children affected by armed conflict in Afghanistan.\n\nI. Introduction\n\n1. The present report, prepared pursuant to Security Council resolution 1612 (2005) and subsequent resolutions, covers the period from 1 January 2023 to 31 December 2025 and provides trends and patterns of the six grave violations committed against children by parties to the conflict in Afghanistan, as well as progress made and challenges with regard to dialogue with parties to the conflict since the previous report (S/2023/893) and the adoption by the Working Group on Children and Armed Conflict of its conclusions on children and armed conflict in Afghanistan (S/AC.51/2024/1).",
+        "conflict since the previous report (S/2023/893) and the adoption by the Working Group on Children and Armed Conflict of its conclusions on children and armed conflict in Afghanistan (S/AC.51/2024/1).\n\n2. Under section B of annex I to the most recent report of the Secretary-General on children and armed conflict (A/80/723-S/2026/357), the following parties to the conflict are listed for grave violations: Hizb-i Islami Gulbuddin for recruitment and use and killing and maiming of children, and Islamic State in Iraq and the Levant-Khorasan (ISIL-K) for recruitment and use and killing and maiming of children and for attacks on schools and/or hospitals. The Taliban forces and affiliated groups, including the Haqqani Network,1 are listed for recruitment and use and killing and maiming of children, attacks on schools and/or hospitals and abduction of children.",
+        "on women working in national and international organizations, further hampering the humanitarian response for women and children. On 7 September 2025, they began strictly enforcing countrywide\n\n8  Information related to the denial of humanitarian access to children is presented pursuant to Security Council resolution 1612 (2005) and follows guidelines of the monitoring and reporting mechanism on children and armed conflict. The information presented herein does not reflect the full humanitarian access situation in Afghanistan.\n9  See S/2023/893.\n10  Bacha bazi is a harmful practice whereby boys are used by men for entertainment. The boys are made to dance at parties and are often dressed in female clothes and subjected to sexual violence.",
+        "A. Recruitment and use\n\n12. The country task force verified the recruitment and use of 557 boys, some as young as 12 years old, all by the Taliban. Of these, 342 boys were verified as having been recruited in 2023, 11 in 2024 and 204 in 2025. The decrease observed from 2023 to 2024 can be explained by sensitivities and safety concerns by the victims and families that contributed to underreporting while the increase in verified cases observed from 2024 to 2025 followed local engagement from the United Nations with the Taliban on the release of children from the ranks of their forces. Violations\n\n3  United Nations Children’s Fund (UNICEF), “UNICEF in Afghanistan: annual report 2025”.\n4  Office of the United Nations High Commissioner for Refugees (UNHCR), Afghanistan situation update, March 2026.\n5  The previous country specific report covered a two-year period only, from 1 January 2021 to 31 December 2022. As this report covers a three-year period, from 1 January 2023 to 31 December 2025, the comparative data used cover the preceding three years, from 1 January 2020 to 31 December 2022."
+      ],
+      "scores": {
+        "latency": 8105.026229000032
+      },
+      "pass_fail": {
+        "latency": true
+      },
+      "errors": {
+        "contextual_relevancy": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "answer_relevancy": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "faithfulness": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "correctness": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available.",
+        "security_pii_leakage": "Error code: 404 - The model 'qwen3.8-flash:free' does not exist or is not available."
+      }
+    }
+  ],
+  "load_error": null
+}

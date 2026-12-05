@@ -1,6 +1,6 @@
 {
   "dataset_name": "afghanistan_caac_s_2026_728_eval",
-  "description": "Golden evaluation dataset (v3, corrected) for testing RAG generator faithfulness and answer relevance based on UN report S/2026/728. All ground truths verified against the actual document. Includes multi-hop, numeric-reasoning, and abstention (unanswerable) samples.",
+  "description": "Golden evaluation dataset (v4, expanded) for testing RAG generator faithfulness and answer relevance based on UN report S/2026/728. All ground truths verified against the actual document and secondary sources. Includes multi-hop, numeric-reasoning, and abstention (unanswerable) samples.",
   "eval_samples": [
     {
       "id": "eval_001",
@@ -100,6 +100,82 @@
         "The previous country specific report covered a two-year period only, from 1 January 2021 to 31 December 2022. As this report covers a three-year period, from 1 January 2023 to 31 December 2025, the comparative data used cover the preceding three years, from 1 January 2020 to 31 December 2022."
       ],
       "question_type": "reasoning"
+    },
+    {
+      "id": "eval_011",
+      "question": "How many children were killed versus maimed in the 1,415 verified killing and maiming cases, and what was the gender breakdown?",
+      "ground_truth": "446 children were killed and 969 were maimed. The gender breakdown was 1,094 boys, 310 girls, and 11 of unknown sex.",
+      "contexts": [
+        "Killing and maiming: 1,415 children killed (446) and maimed (969) (1,094 boys, 310 girls, 11 unknown sex)"
+      ],
+      "question_type": "extraction"
+    },
+    {
+      "id": "eval_012",
+      "question": "What was the leading cause of child deaths and injuries in Afghanistan during the reporting period, and how many specific cases did it account for?",
+      "ground_truth": "Explosive ordnance (including mines, IEDs, and unexploded remnants of war) was the leading cause, accounting for approximately 80 percent of all child casualties, with 1,128 specific cases verified.",
+      "contexts": [
+        "Eighty percent of all child casualties resulted from explosive ordnance.",
+        "Unexploded ordnance and other explosive remnants of war remained the leading cause of death and injury, accounting for 1,128 cases, or approximately 80 percent of all verified child casualties."
+      ],
+      "question_type": "reasoning"
+    },
+    {
+      "id": "eval_013",
+      "question": "How were the 4,582 verified grave violations distributed among perpetrators, including the Taliban, unidentified actors, and other armed groups?",
+      "ground_truth": "Taliban: 3,180; Unidentified: 1,202; ISIL-K: 30; National Resistance Front: 7; Afghanistan Freedom Front: 1; Pakistani armed forces: 162.",
+      "contexts": [
+        "The Taliban were attributed responsibility for 3,180 of the verified violations, while 1,202 were attributed to unidentified perpetrators. The Islamic State in Iraq and the Levant-Khorasan Province (ISIL-K) was responsible for 30 cases, the National Resistance Front for seven and the Afghanistan Freedom Front for one. A further 162 violations were attributed to Pakistani armed forces."
+      ],
+      "question_type": "multi_hop"
+    },
+    {
+      "id": "eval_014",
+      "question": "What specific types of sexual violence were documented against children, and how many of the 24 cases were attributed to the Taliban?",
+      "ground_truth": "The 24 cases included 14 rapes, 7 forced marriages, 2 attempted rapes, and 1 sexual assault, involving 8 boys and 16 girls. Twenty-one cases were attributed to the Taliban; 3 to unidentified perpetrators.",
+      "contexts": [
+        "Rape and other forms of sexual violence: 24 cases of rape and other forms of sexual violence against 24 children (8 boys, 16 girls)",
+        "The UN also verified 24 cases of rape and other forms of sexual violence against children, involving eight boys and 16 girls. The cases included 14 rapes, seven forced marriages, two attempted rapes and one sexual assault. Twenty-one cases were attributed to the Taliban, while three involved unidentified perpetrators."
+      ],
+      "question_type": "multi_hop"
+    },
+    {
+      "id": "eval_015",
+      "question": "How many schools and hospitals were verified as being used for military purposes, and how many children were deprived of education as a result?",
+      "ground_truth": "64 schools and 1 hospital were used for military purposes by the Taliban, depriving approximately 32,500 children of access to education.",
+      "contexts": [
+        "The military use of 64 schools and one hospital also deprived 32,500 children of access to education.",
+        "The report also documented the military use of 64 schools and one hospital by the Taliban, depriving approximately 32,500 children of access to education."
+      ],
+      "question_type": "extraction"
+    },
+    {
+      "id": "eval_016",
+      "question": "How did the number of child casualties change year by year across the three-year reporting period (2023, 2024, 2025)?",
+      "ground_truth": "Child casualties were 482 in 2023, increased to 543 in 2024, then declined to 390 in 2025.",
+      "contexts": [
+        "Child casualties declined from 482 in 2023 to 390 in 2025, following an increase to 543 in 2024."
+      ],
+      "question_type": "reasoning"
+    },
+    {
+      "id": "eval_017",
+      "question": "How many children were verified as detained on national security charges or for alleged association with armed groups, and in which year were they detained?",
+      "ground_truth": "31 children (29 boys and 2 girls, aged 11–17) were detained in 2023 on national security-related charges or for alleged association with ISIL-K and the National Resistance Front. Verification in 2024 and 2025 was impossible due to restricted access to detention facilities.",
+      "contexts": [
+        "The UN also verified that 31 children, including 29 boys and two girls aged between 11 and 17, had been detained by the Taliban in 2023 on national security-related charges or for alleged association with ISIL-K and the National Resistance Front. The organisation said it could not verify detention cases in 2024 and 2025 because of restricted access to children held in detention facilities and juvenile rehabilitation centres."
+      ],
+      "question_type": "extraction"
+    },
+    {
+      "id": "eval_018",
+      "question": "What specific reparations or compensation plan did the report recommend for families of the 446 children who were killed?",
+      "ground_truth": "I do not have enough information in the provided context to answer this question. The report does not specify a reparations or compensation plan for families of killed children.",
+      "contexts": [
+        "Killing and maiming: 1,415 children killed (446) and maimed (969) (1,094 boys, 310 girls, 11 unknown sex)",
+        "The most verified violation was the denial of humanitarian access, which increased sharply by 189 per cent compared with the preceding three-year period, with 2,241 incidents compared with 775."
+      ],
+      "question_type": "abstention"
     }
   ]
 }

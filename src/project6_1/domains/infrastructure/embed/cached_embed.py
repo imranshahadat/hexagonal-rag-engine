@@ -40,13 +40,14 @@ class CachedEmbed(BaseEmbed):
         return str(getattr(self._inner, "PROVIDER", "unknown"))
 
     @staticmethod
-    def _key(text: str) -> str:
-        """Cache key: sha256 of the exact text (embedding is text-sensitive)."""
-        return hashlib.sha256(text.encode("utf-8")).hexdigest()
+    def _key(text: str, task_type: str | None = None) -> str:
+        """Cache key: sha256 of task_type + exact text (embedding is task- and text-sensitive)."""
+        raw = f"{task_type or ''}\0{text}"
+        return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
     async def generate_embedding(self, request: EmbedRequest) -> list[float]:
         """Return the cached vector for this text, or embed it once."""
-        key = self._key(request["text"])
+        key = self._key(request["text"], request.get("task_type"))
 
         async with trace_span(
             "embed.lru_cache",

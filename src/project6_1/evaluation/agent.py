@@ -27,6 +27,7 @@ from ..core.observability import resolve_prompt_template, trace_span
 from ..domains.infrastructure.embed.base import BaseEmbed
 from ..domains.infrastructure.llm.base import BaseLLM
 from ..domains.interfaces.llm.base import Message
+from ..domains.interfaces.reranker.base import BaseReranker
 from ..domains.interfaces.vector_store.base import BaseVectorStore, SearchResult
 
 logger = logging.getLogger(__name__)
@@ -38,7 +39,14 @@ DEFAULT_SYSTEM_PROMPT: Final[str] = (
     "question using ONLY the context documents provided in the message. "
     "If the context does not contain the answer, reply that the provided "
     "documents do not contain the answer. Do not use outside knowledge and "
-    "do not invent facts, numbers or sources."
+    "do not invent facts, numbers or sources. "
+    "When answering questions involving dates, time ranges, counts, or "
+    "percentages, explicitly state the exact start and end dates or numbers "
+    "from the context and verify comparisons step by step (if an earlier "
+    "period ends before a later period begins, they are consecutive and do "
+    "not overlap). Include key supporting figures, totals, and breakdowns "
+    "explicitly stated in the context when directly relevant, while keeping "
+    "the answer concise."
 )
 
 
@@ -82,22 +90,27 @@ class PipelineRagAgent:
         store: BaseVectorStore,
         llm: BaseLLM,
         *,
-        top_k: int = 4,
+        reranker: BaseReranker | None = None,
+        top_k: int = 5,
+        fetch_k: int = 20,
         mode: str = "dataset",
         system_prompt: str = DEFAULT_SYSTEM_PROMPT,
     ) -> None:
         self.top_k = max(1, top_k)
+        self.fetch_k = max(self.top_k, fetch_k)
         self.mode = mode
         self.system_prompt = system_prompt
         self._embedder = embedder
         self._store = store
         self._llm = llm
+        self._reranker = reranker
 
     async def ask(self, question: str, *, skip_generation: bool = False) -> AgentResponse:
         """Run the real pipeline for one question."""
         start = time.perf_counter()
         embedding_ms = 0.0
         retrieval_ms = 0.0
+        rerank_ms = 0.0
         generation_ms = 0.0
         context: list[str] = []
         metadata: list[ChunkMetadata] = []
@@ -113,6 +126,7 @@ class PipelineRagAgent:
             inputs={
                 "question": question,
                 "top_k": self.top_k,
+                "fetch_k": self.fetch_k if self._reranker is not None else self.top_k,
                 "skip_generation": skip_generation,
             },
             tags=["agent:pipeline_rag", f"mode:{self.mode}"],
@@ -120,20 +134,72 @@ class PipelineRagAgent:
         ) as span:
             try:
                 embed_started = time.perf_counter()
-                embedding = await self._embedder.generate_embedding({"text": question})
+                embedding = await self._embedder.generate_embedding(
+                    {"text": question, "task_type": "retrieval_query"}
+                )
                 embedding_ms = (time.perf_counter() - embed_started) * 1000
 
+                search_k = self.fetch_k if self._reranker is not None else self.top_k
                 search_started = time.perf_counter()
                 hits: list[SearchResult] = await self._store.search(
-                    {"query_embedding": list(embedding), "top_k": self.top_k, "filter": None}
+                    {"query_embedding": list(embedding), "top_k": search_k, "filter": None}
                 )
                 retrieval_ms = (time.perf_counter() - search_started) * 1000
+
+                if self._reranker is not None and hits:
+                    rerank_started = time.perf_counter()
+                    try:
+                        reranked = await self._reranker.rerank(
+                            {"query": question, "documents": [hit["text"] for hit in hits]},
+                            top_k=self.top_k,
+                        )
+                        hit_by_text: dict[str, SearchResult] = {}
+                        for hit in hits:
+                            hit_by_text.setdefault(hit["text"], hit)
+                        selected: list[SearchResult] = []
+                        for item in reranked:
+                            doc_text = item["document"]
+                            orig = hit_by_text.get(doc_text)
+                            if orig is not None:
+                                selected.append(
+                                    SearchResult(
+                                        id=orig["id"],
+                                        score=float(item["score"]),
+                                        text=doc_text,
+                                        metadata=orig["metadata"],
+                                    )
+                                )
+                            else:
+                                selected.append(
+                                    SearchResult(
+                                        id="",
+                                        score=float(item["score"]),
+                                        text=doc_text,
+                                        metadata={},
+                                    )
+                                )
+                        hits = selected
+                    except Exception as rerank_exc:
+                        logger.warning(
+                            "Reranker failed; degrading to dense top-%d: %s",
+                            self.top_k,
+                            rerank_exc,
+                        )
+                        hits = hits[: self.top_k]
+                    finally:
+                        rerank_ms = (time.perf_counter() - rerank_started) * 1000
+                else:
+                    hits = hits[: self.top_k]
 
                 context = [hit["text"] for hit in hits]
                 metadata = [_chunk_metadata(hit) for hit in hits]
                 span.record_state_transition(
                     "retrieved",
-                    after={"hits": len(hits), "retrieval_ms": round(retrieval_ms, 3)},
+                    after={
+                        "hits": len(hits),
+                        "retrieval_ms": round(retrieval_ms, 3),
+                        "rerank_ms": round(rerank_ms, 3),
+                    },
                 )
 
                 if not skip_generation:
@@ -148,6 +214,7 @@ class PipelineRagAgent:
                 breakdown = {
                     "embedding_ms": round(embedding_ms, 3),
                     "retrieval_ms": round(retrieval_ms, 3),
+                    "rerank_ms": round(rerank_ms, 3),
                     "generation_ms": round(generation_ms, 3),
                 }
                 span.set_outputs(
@@ -172,6 +239,7 @@ class PipelineRagAgent:
             breakdown = {
                 "embedding_ms": round(embedding_ms, 3),
                 "retrieval_ms": round(retrieval_ms, 3),
+                "rerank_ms": round(rerank_ms, 3),
                 "generation_ms": round(generation_ms, 3),
             }
             span.set_outputs(
@@ -197,8 +265,10 @@ class PipelineRagAgent:
             "agent": "PipelineRagAgent",
             "mode": self.mode,
             "top_k": self.top_k,
+            "fetch_k": self.fetch_k if self._reranker is not None else self.top_k,
             "embedder": type(self._embedder).__name__,
             "vector_store": type(self._store).__name__,
+            "reranker": type(self._reranker).__name__ if self._reranker is not None else None,
             "llm": type(self._llm).__name__,
         }
 

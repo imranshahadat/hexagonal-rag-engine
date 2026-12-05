@@ -60,7 +60,7 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--top-k",
         type=int,
-        default=4,
+        default=5,
         help="Chunks retrieved from the vector store per question",
     )
     parser.add_argument(

@@ -52,11 +52,16 @@ class CohereEmbeddingModel(BaseLangChainEmbed):
 
     def _generate_embedding_sync(self, request: EmbedRequest) -> list[float]:
         """Request an embedding from Cohere, sized to match the vector store."""
+        input_type = (
+            "search_document"
+            if request.get("task_type") == "retrieval_document"
+            else "search_query"
+        )
         try:
             response = self._client.v2.embed(
                 model=self._embed_model_name,
                 texts=[request["text"]],
-                input_type="search_query",
+                input_type=input_type,
                 embedding_types=["float"],
                 # Force the collection's dimension — never trust the model
                 # default (2048/1536), it would break every Qdrant upsert.

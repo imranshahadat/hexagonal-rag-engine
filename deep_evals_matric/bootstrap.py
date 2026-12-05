@@ -40,16 +40,17 @@ _FAKE_LLM_PROVIDER = "fake"
 
 _EMBED_FACTORY_MODULE = f"{_APP_PACKAGE}.domains.infrastructure.embed.factory"
 _VECTOR_STORE_FACTORY_MODULE = f"{_APP_PACKAGE}.domains.infrastructure.vector_store.factory"
+_RERANKER_FACTORY_MODULE = f"{_APP_PACKAGE}.domains.infrastructure.reranker.factory"
 _LLM_FACTORY_MODULE = f"{_APP_PACKAGE}.domains.infrastructure.llm.factory"
 _SETTINGS_MODULE = f"{_APP_PACKAGE}.core.config.settings"
 
 
-def build_default_agent(top_k: int = 4, mode: str = "dataset") -> RagAgentProtocol:
+def build_default_agent(top_k: int = 5, mode: str = "dataset") -> RagAgentProtocol:
     """Build the real pipeline agent from the application's own wiring.
 
     Reads the application settings (``.env``), constructs the configured
-    embedder, Qdrant vector store and chat LLM, and returns a
-    :class:`PipelineRagAgent` running against the real ingested data.
+    embedder, Qdrant vector store, optional reranker, and chat LLM, and
+    returns a :class:`PipelineRagAgent` running against the real ingested data.
 
     Raises :class:`EvalConfigError` with an actionable message when the
     application is not importable, the settings are invalid, a component
@@ -66,14 +67,33 @@ def build_default_agent(top_k: int = 4, mode: str = "dataset") -> RagAgentProtoc
     )
     llm = _build_component("chat LLM", _LLM_FACTORY_MODULE, "build_llm", settings)
 
-    agent = PipelineRagAgent(embedder=embedder, store=store, llm=llm, top_k=top_k, mode=mode)
+    reranker: Any = None
+    try:
+        reranker = _build_component(
+            "reranker", _RERANKER_FACTORY_MODULE, "build_reranker", settings
+        )
+    except EvalConfigError as exc:
+        logger.warning("Reranker unavailable; running dense-only retrieval: %s", exc)
+
+    fetch_k = int(getattr(settings, "hybrid_fetch_k", 20))
+    agent = PipelineRagAgent(
+        embedder=embedder,
+        store=store,
+        llm=llm,
+        reranker=reranker,
+        top_k=top_k,
+        fetch_k=fetch_k,
+        mode=mode,
+    )
     logger.info(
-        "Real pipeline wired: llm=%s embed=%s store=%s collection=%s top_k=%d",
+        "Real pipeline wired: llm=%s embed=%s store=%s reranker=%s collection=%s top_k=%d fetch_k=%d",
         _setting_text(settings, "llm_provider") or "unknown",
         _setting_text(settings, "embed_provider") or "unknown",
         _setting_text(settings, "vector_store_provider") or "unknown",
+        type(reranker).__name__ if reranker is not None else "none",
         _setting_text(settings, "qdrant_collection_name") or "unknown",
         agent.top_k,
+        agent.fetch_k,
     )
     return agent
 

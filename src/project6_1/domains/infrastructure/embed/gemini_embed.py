@@ -7,6 +7,11 @@ from ....core.exceptions.llm import LLMError
 from ...interfaces.embed.base import EmbedRequest
 from .base import BaseLangChainEmbed
 
+_GEMINI_TASK_TYPES: dict[str, str] = {
+    "retrieval_document": "RETRIEVAL_DOCUMENT",
+    "retrieval_query": "RETRIEVAL_QUERY",
+}
+
 
 class GeminiEmbeddingModel(BaseLangChainEmbed):
     """Adapter that generates text embeddings using Google Gemini via LangChain."""
@@ -31,6 +36,7 @@ class GeminiEmbeddingModel(BaseLangChainEmbed):
         self._client = GoogleGenerativeAIEmbeddings(
             model=self._embed_model_name,
             api_key=self._settings.gemini_api_key,
+            task_type="RETRIEVAL_QUERY",
             output_dimensionality=self._settings.qdrant_vector_size,
         )
 
@@ -50,6 +56,10 @@ class GeminiEmbeddingModel(BaseLangChainEmbed):
             # the semantic cache normalizes before comparing, so vector scale
             # never affects scores (relevant because truncated dimensions
             # below 3072 are not auto-normalized by Google).
+            task = request.get("task_type")
+            gemini_task = _GEMINI_TASK_TYPES.get(task) if task else None
+            if gemini_task is not None:
+                return self._client.embed_query(request["text"], task_type=gemini_task)
             return self._client.embed_query(request["text"])
         except Exception as provider_error:
             # One line — picks LLMAuthError / LLMRateLimitError / etc. automatically.
